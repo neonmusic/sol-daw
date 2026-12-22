@@ -4,7 +4,7 @@
 
 namespace
 {
-    constexpr auto formatKey = "exportFormat", rateKey = "exportRate", loopKey = "exportLoop", perTrackKey = "exportPerTrack";
+    constexpr auto formatKey = "exportFormat", rateKey = "exportRate", loopKey = "exportLoop", perTrackKey = "exportPerTrack", ditherKey = "exportDither";
     constexpr int labelWidth = 90, rowHeight = 26;
 
     constexpr std::array<OfflineRender::Format, 7> formats {
@@ -129,6 +129,11 @@ void RenderPanel::showExport (juce::Component& near, AudioEngine& engine, juce::
     p.formatBox.onChange = [&p] { p.showExtension(); };
     p.addAndMakeVisible (p.formatBox);
 
+    p.ditherToggle.setToggleState (user->getBoolValue (ditherKey, true), juce::dontSendNotification);
+    p.ditherToggle.setTooltip ("Dither: at 16 bit (WAV 16, FLAC 16, MP3) a tiny, even noise instead of cutting the extra bits, "
+                               "so fades and reverb tails stay smooth. Keep it on. At 24 and 32 bit it is not needed");
+    p.addAndMakeVisible (p.ditherToggle);
+
     for (auto* toggle : { &p.oneFile, &p.filePerTrack })
         toggle->onClick = [&p] { p.showExtension(); };
 
@@ -174,6 +179,7 @@ void RenderPanel::showExport (juce::Component& near, AudioEngine& engine, juce::
 void RenderPanel::showExtension()
 {
     const auto format = formats[(size_t) juce::jlimit (0, (int) formats.size() - 1, formatBox.getSelectedItemIndex())];
+    ditherToggle.setEnabled (OfflineRender::needsDither (format));
     extensionLabel.setText (oneFile.getToggleState() ? OfflineRender::extensionOf (format) : " - tracks (a folder)", juce::dontSendNotification);
     replacing = juce::File();
 }
@@ -190,11 +196,13 @@ void RenderPanel::startExport()
     user->setValue (rateKey, rate);
     user->setValue (loopKey, loopOnly.getToggleState());
     user->setValue (perTrackKey, filePerTrack.getToggleState());
+    user->setValue (ditherKey, ditherToggle.getToggleState());
 
     Job job;
     job.format = format;
     job.sampleRate = rate > 0 ? (double) rate : engine.getSampleRate();
     job.preFader = false;
+    job.dither = ditherToggle.getToggleState();
     job.withTail = wholeSong.getToggleState();
     job.startBeat = loopOnly.getToggleState() ? engine.transport.getLoopStart() : 0.0;
     job.endBeat = loopOnly.getToggleState() ? engine.transport.getLoopEnd() : songEnd (engine);
@@ -384,6 +392,7 @@ void RenderPanel::resized()
         auto formatRow = row();
         formatLabel.setBounds (formatRow.removeFromLeft (labelWidth));
         formatBox.setBounds (formatRow.removeFromLeft (240));
+        ditherToggle.setBounds (formatRow.withTrimmedLeft (10));
 
         auto rateRow = row();
         rateLabel.setBounds (rateRow.removeFromLeft (labelWidth));

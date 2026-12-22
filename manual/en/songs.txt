@@ -54,6 +54,7 @@ File → *Export audio...* ([Ctrl+Shift+E]) writes the song into an audio file, 
 - *What*: *Whole song*, from the start to the end of the last clip, with the tail (it goes on until the sound dies out, for example a reverb); or *The loop*, exact length, no tail, so it repeats without clicks.
 - *How*: *One file*, the song mixed through the Master; or *One file per track* (the "stems"): every track you can hear, with its volume and pan, in a separate file, inside a folder. They are for mixing the song elsewhere. The return reverbs are not included.
 - *Format*: WAV at 16, 24 or 32 bit, FLAC (like WAV, but smaller), OGG or MP3 (compressed, for listening and sharing). For MP3 the *lame* program must be installed on the computer. If you don't know what to choose, *WAV 24 bit*.
+- *Dither*, next to the format: with the 16-bit formats (WAV 16, FLAC 16 and MP3) Sol DAW adds a tiny, even noise instead of simply cutting the extra bits, so fades and reverb tails stay smooth instead of grainy. It is on by itself; keep it on. At 24 and 32 bit it isn't needed, so the box is grey.
 - *Sample rate*: the same as the audio interface, or 44.1 kHz (the CD one), 48 or 96 kHz.
 - *Where*: at first the *Exports* folder next to the song; *Change...* to choose another. If a file with that name already exists, Sol DAW tells you: press *Export* again to replace it, or change the name.
 

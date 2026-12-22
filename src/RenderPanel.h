@@ -43,6 +43,7 @@ private:
 
     juce::ToggleButton wholeSong { "Whole song" }, loopOnly { "The loop" };
     juce::ToggleButton oneFile { "One file" }, filePerTrack { "One file per track" };
+    juce::ToggleButton ditherToggle { "Dither" };
     juce::ComboBox formatBox, rateBox;
     juce::TextEditor nameEditor;
     juce::Label nameLabel, extensionLabel, whatLabel, howLabel, formatLabel, rateLabel, whereLabel, folderLabel, message;

@@ -30,6 +30,7 @@ namespace OfflineRender
         Format format = Format::wav24;
         bool withTail = true;   // dopo la fine, finché il suono non si spegne (al massimo 10 secondi)
         bool preFader = false;  // le tracce prima del volume (Converti in audio) o dopo volume e pan (le tracce dell'esportazione)
+        bool dither = true;     // nei formati a 16 bit un rumore piccolissimo (TPDF) al posto del taglio dei bit
         std::vector<Output> outputs;
     };
 
@@ -38,6 +39,11 @@ namespace OfflineRender
         std::atomic<float> done { 0.0f };       // da 0 a 1
         std::atomic<bool> cancelled { false };  // Annulla: i file a metà si cancellano
     };
+
+    // Il dithering serve solo dove il file ha 16 bit (WAV 16, FLAC 16 e l'MP3, che lame riceve a 16 bit)
+    bool needsDither (Format format);
+    // TPDF: ±1 bit di 16, la differenza di due numeri a caso; il suono non cambia, il fruscio granuloso del taglio sparisce
+    void addDither (juce::AudioBuffer<float>& audio, int length, juce::Random& random);
 
     // Suona e scrive. Errore (con il motivo in italiano) se un file non si scrive o se si annulla
     juce::Result render (AudioEngine& engine, const Job& job, Progress& progress);

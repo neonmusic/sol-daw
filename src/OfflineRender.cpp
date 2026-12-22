@@ -118,6 +118,24 @@ namespace OfflineRender
         return std::floor (start / Transport::beatsPerBar) * Transport::beatsPerBar;
     }
 
+    bool needsDither (Format format)
+    {
+        return format == Format::wav16 || format == Format::flac16 || format == Format::mp3;
+    }
+
+    void addDither (juce::AudioBuffer<float>& audio, int length, juce::Random& random)
+    {
+        constexpr auto lsb = 1.0f / 32768.0f;
+
+        for (int c = 0; c < audio.getNumChannels(); ++c)
+        {
+            auto* data = audio.getWritePointer (c);
+
+            for (int i = 0; i < length; ++i)
+                data[i] += (random.nextFloat() - random.nextFloat()) * lsb;
+        }
+    }
+
     juce::Result render (AudioEngine& engine, const Job& asked, Progress& progress)
     {
         auto job = asked;
@@ -160,6 +178,9 @@ namespace OfflineRender
             session.capture (trackIds, job.preFader);
 
             juce::AudioBuffer<float> mix (2, AudioEngine::OfflineSession::blockSize);
+            juce::AudioBuffer<float> dithered;
+            juce::Random random (1); // sempre lo stesso rumore: due esportazioni uguali danno file uguali
+            const auto dither = job.dither && needsDither (job.format);
             juce::int64 done = 0, silentFor = 0;
 
             while (done < maxSamples)
@@ -179,7 +200,17 @@ namespace OfflineRender
                 for (size_t i = 0; i < job.outputs.size(); ++i)
                 {
                     const auto& audio = job.outputs[i].trackId < 0 ? mix : session.captured()[captured++];
-                    writers[i]->writeFromAudioSampleBuffer (audio, 0, length);
+                    if (dither)
+                    {
+                        dithered.makeCopyOf (audio, true);
+                        addDither (dithered, length, random);
+                        writers[i]->writeFromAudioSampleBuffer (dithered, 0, length);
+                    }
+                    else
+                    {
+                        writers[i]->writeFromAudioSampleBuffer (audio, 0, length);
+                    }
+
                     loudest = std::max (loudest, audio.getMagnitude (0, length));
                 }
 

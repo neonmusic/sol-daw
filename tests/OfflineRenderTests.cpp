@@ -44,6 +44,27 @@ namespace
 
 void runOfflineRenderTests()
 {
+    {
+        // Il dithering: solo a 16 bit, un rumore di ±1 bit di 16 (TPDF), in media zero
+        using F = OfflineRender::Format;
+        check (OfflineRender::needsDither (F::wav16) && OfflineRender::needsDither (F::flac16) && OfflineRender::needsDither (F::mp3)
+               && ! OfflineRender::needsDither (F::wav24) && ! OfflineRender::needsDither (F::wav32) && ! OfflineRender::needsDither (F::flac24),
+               "Dither: solo nei formati a 16 bit");
+
+        juce::AudioBuffer<float> silent (2, 48000);
+        silent.clear();
+        juce::Random random (1);
+        OfflineRender::addDither (silent, silent.getNumSamples(), random);
+        const auto peak = silent.getMagnitude (0, silent.getNumSamples());
+        double sum = 0.0;
+
+        for (int i = 0; i < silent.getNumSamples(); ++i)
+            sum += silent.getSample (0, i);
+
+        check (peak > 0.5f / 32768.0f && peak <= 1.0f / 32768.0f && std::abs (sum / silent.getNumSamples()) < 0.02 / 32768.0,
+               "Dither: al massimo 1 bit di 16, in media zero");
+    }
+
     const auto folder = juce::File::getSpecialLocation (juce::File::tempDirectory).getNonexistentChildFile ("SolDawEsporta", "", false);
 
     std::cout << "Esporta audio: il brano in un file\n";

@@ -9,8 +9,12 @@ class SolDawApplication final : public juce::JUCEApplication
 public:
     const juce::String getApplicationName() override    { return JUCE_APPLICATION_NAME_STRING; }
     const juce::String getApplicationVersion() override { return JUCE_APPLICATION_VERSION_STRING; }
-    // Il processo a parte che esamina un plugin gira accanto a Sol DAW già aperto
-    bool moreThanOneInstanceAllowed() override { return PluginLibrary::isScanCommand (getCommandLineParameterArray()); }
+    // Il processo a parte che esamina un plugin (e quello che fa una foto) gira accanto a Sol DAW già aperto
+    bool moreThanOneInstanceAllowed() override
+    {
+        const auto arguments = getCommandLineParameterArray();
+        return PluginLibrary::isScanCommand (arguments) || arguments[0] == "--screenshot";
+    }
 
     void initialise (const juce::String&) override
     {
@@ -22,12 +26,20 @@ public:
         }
 
         juce::LookAndFeel::setDefaultLookAndFeel (&lookAndFeel); // l'aspetto rosso e nero, per tutte le finestre
+
+        if (const auto arguments = getCommandLineParameterArray(); arguments[0] == "--screenshot")
+        {
+            takeScreenshot (arguments);
+            return;
+        }
+
         InstalledLibrary::copyPresets(); // i kit messi dall'installer, nella cartella Preset (una volta, poi ci sono)
         mainWindow = std::make_unique<MainWindow> (getApplicationName());
     }
 
     void shutdown() override
     {
+        screenshotContent = nullptr;
         mainWindow = nullptr;
         juce::LookAndFeel::setDefaultLookAndFeel (nullptr);
     }
@@ -75,8 +87,35 @@ public:
     };
 
 private:
+    // Sol DAW --screenshot <brano.soldaw> <foto.png> [larghezza altezza]: apre il brano senza finestra, aspetta che
+    // tutto sia disegnato e salva la foto (per il sito e il manuale), poi se ne va
+    void takeScreenshot (const juce::StringArray& arguments)
+    {
+        const juce::File song (arguments[1]), picture (arguments[2]);
+        const auto width = arguments.size() > 4 ? arguments[3].getIntValue() : 1280;
+        const auto height = arguments.size() > 4 ? arguments[4].getIntValue() : 800;
+
+        screenshotContent = std::make_unique<MainComponent> (true);
+        screenshotContent->setSize (width, height);
+        screenshotContent->setArrangementHeight (height * 55 / 100); // più tracce che pannello in basso
+
+        if (song.existsAsFile())
+            screenshotContent->openSong (song);
+
+        juce::Timer::callAfterDelay (4000, [this, picture]
+        {
+            const auto image = screenshotContent->createComponentSnapshot (screenshotContent->getLocalBounds(), true, 2.0f);
+            picture.deleteFile();
+            juce::FileOutputStream out (picture);
+            juce::PNGImageFormat png;
+            setApplicationReturnValue (out.openedOk() && png.writeImageToStream (image, out) ? 0 : 1);
+            quit();
+        });
+    }
+
     SolLookAndFeel lookAndFeel; // prima della finestra: deve durare più di lei
     std::unique_ptr<MainWindow> mainWindow;
+    std::unique_ptr<MainComponent> screenshotContent;
 };
 
 START_JUCE_APPLICATION (SolDawApplication)

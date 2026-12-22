@@ -73,7 +73,7 @@ namespace
     }
 }
 
-MainComponent::MainComponent()
+MainComponent::MainComponent (bool forPicture)
 {
     settings.setStorageParameters (settingsOptions());
 
@@ -478,6 +478,9 @@ MainComponent::MainComponent()
     applyGeneralSettings (AppSettings::readGeneral (*settings.getUserSettings()));
 
     // A finestra aperta: prima l'introduzione (se accesa), poi il recupero dopo un crash o l'ultimo progetto
+    if (forPicture)
+        return;
+
     if (AppSettings::readGeneral (*settings.getUserSettings()).showIntro)
         playIntro (true);
     else
@@ -1731,7 +1734,7 @@ void MainComponent::showInputMenu (int trackId)
     const auto hasInputDevice = device != nullptr && deviceManager.getAudioDeviceSetup().inputDeviceName.isNotEmpty();
     const auto numInputs = hasInputDevice ? std::min (AudioEngine::maxInputs, device->getInputChannelNames().size()) : 0;
     const auto left = track->inputLeft.load(), right = track->inputRight.load();
-    constexpr int monoId = 1, stereoId = 100, listenId = 500, tunerId = 600, settingsId = 1000;
+    static constexpr int monoId = 1, stereoId = 100, listenId = 500, tunerId = 600, settingsId = 1000;
 
     juce::PopupMenu menu;
     menu.addSectionHeader ("Record from input");
@@ -2448,11 +2451,15 @@ void MainComponent::showVideoMonitor()
     };
 
     videoMonitor = std::make_unique<VideoMonitorWindow> (engine, latency, settings.getUserSettings(), *this);
-    videoMonitor->onCloseRequested = [this] { juce::MessageManager::callAsync ([safeThis = juce::Component::SafePointer<MainComponent> (this)]
+    videoMonitor->onCloseRequested = [this]
     {
-        if (safeThis != nullptr)
-            safeThis->videoMonitor.reset();
-    }); };
+        const juce::Component::SafePointer<MainComponent> safeThis (this); // fuori dalla cattura: Visual Studio non capisce "this" dentro una lambda in una lambda
+        juce::MessageManager::callAsync ([safeThis]
+        {
+            if (safeThis != nullptr)
+                safeThis->videoMonitor.reset();
+        });
+    };
 }
 
 // Il video su cui comporre: la corsia PICTURE (FFmpeg prepara la copia leggera)

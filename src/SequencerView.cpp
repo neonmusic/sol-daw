@@ -2335,7 +2335,7 @@ void SequencerView::resized()
     const auto width = area.getWidth() - 16;
     const auto evolutionRows = flow (evolutionPieces, width, nullptr);
     const auto bottomRows = flow (bottomPieces, width, nullptr);
-    constexpr auto rowHeight = 30;
+    static constexpr auto rowHeight = 30;
 
     bottomArea = area.removeFromBottom (bottomRows * rowHeight + 4);
     evolutionArea = area.removeFromBottom (evolutionRows * rowHeight + 4);

@@ -155,8 +155,9 @@ SolSynthEditor::SolSynthEditor (SolSynthProcessor& synthProcessor)
     savePresetButton.setTooltip ("Save this sound as a preset: you find it in Load preset, in the menu of the name (Mine) and in the Library, under Instruments");
     savePresetButton.onClick = [this]
     {
+        const juce::Component::SafePointer<SolSynthEditor> safeThis (this); // fuori dalla cattura: Visual Studio non capisce "this" dentro una lambda in una lambda
         SynthPresets::saveWithDialog (*this, SynthPresets::defaultFolder(), [this] { return synth.parameters.copyState().createXml(); },
-                                      [safeThis = juce::Component::SafePointer<SolSynthEditor> (this)] (const juce::String& name)
+                                      [safeThis] (const juce::String& name)
                                       {
                                           if (safeThis != nullptr)
                                           {

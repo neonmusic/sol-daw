@@ -1344,11 +1344,15 @@ void PictureLane::showMenu()
     menu.addSubMenu ("Start of the video", start);
 
     if (! Video::isAvailable())
-        menu.addItem ("Install FFmpeg...", [this] { Video::showMissingWindow (this, [safeThis = juce::Component::SafePointer<PictureLane> (this)]
+        menu.addItem ("Install FFmpeg...", [this]
         {
-            if (safeThis != nullptr)
-                safeThis->refresh();
-        }); });
+            const juce::Component::SafePointer<PictureLane> safeThis (this); // fuori dalla cattura: Visual Studio non capisce "this" dentro una lambda in una lambda
+            Video::showMissingWindow (this, [safeThis]
+            {
+                if (safeThis != nullptr)
+                    safeThis->refresh();
+            });
+        });
 
     menu.addSeparator();
     menu.addItem ("Hide the picture lane", [this]

@@ -39,8 +39,11 @@ class MainComponent final : public juce::AudioAppComponent,
                             private juce::Timer
 {
 public:
-    MainComponent();
+    explicit MainComponent (bool forPicture = false); // per una foto (--screenshot): niente introduzione né recupero
     ~MainComponent() override;
+
+    void openSong (const juce::File& song) { projects.openProjectFile (song); }
+    void setArrangementHeight (int height) { arrangementHeight = height; resized(); } // senza ricordarlo (per la foto)
 
     void prepareToPlay (int samplesPerBlockExpected, double sampleRate) override;
     void getNextAudioBlock (const juce::AudioSourceChannelInfo& bufferToFill) override;

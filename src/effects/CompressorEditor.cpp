@@ -117,8 +117,9 @@ CompressorEditor::CompressorEditor (CompressorProcessor& processorToShow)
     presetButton.setTooltip ("Presets: ready-made ones (pumping, glue, drums...) and yours. \"Save preset...\" keeps the knobs of now");
     presetButton.onClick = [this]
     {
+        const juce::Component::SafePointer<CompressorEditor> safeThis (this); // fuori dalla cattura: Visual Studio non capisce "this" dentro una lambda in una lambda
         EffectPresets::showMenu (presetButton, compressor.parameters, "Compressor", CompressorProcessor::factoryPresets(),
-                                 [safeThis = juce::Component::SafePointer<CompressorEditor> (this)]
+                                 [safeThis]
         {
             if (safeThis != nullptr)
             {

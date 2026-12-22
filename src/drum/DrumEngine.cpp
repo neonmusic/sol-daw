@@ -1603,8 +1603,9 @@ DrumEngineView::DrumEngineView (SolDrumProcessor& drumToEdit, int padToEdit)
             for (int i = 0; i < DrumWavetables::numTables; ++i)
                 menu.addCustomItem (i + 1, std::make_unique<TableMenuItem> (i, i == chosen), nullptr, DrumWavetables::names()[i]);
 
+            const juce::Component::SafePointer<DrumEngineView> safeThis (this); // fuori dalla cattura: Visual Studio non capisce "this" dentro una lambda in una lambda
             menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&under),
-                                [safeThis = juce::Component::SafePointer<DrumEngineView> (this), tableOf, second] (int result)
+                                [safeThis, tableOf, second] (int result)
             {
                 if (safeThis == nullptr || result <= 0)
                     return;

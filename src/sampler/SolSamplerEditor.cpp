@@ -506,8 +506,9 @@ SolSamplerEditor::SolSamplerEditor (SolSamplerProcessor& samplerProcessor)
     savePresetButton.setTooltip ("Save this sound as a preset (with the sample): you find it in Load preset and in the Library, under Instruments");
     savePresetButton.onClick = [this]
     {
+        const juce::Component::SafePointer<SolSamplerEditor> safeThis (this); // fuori dalla cattura: Visual Studio non capisce "this" dentro una lambda in una lambda
         SynthPresets::saveWithDialog (*this, SynthPresets::samplerFolder(), [this] { return sampler.getStateXml(); },
-                                      [safeThis = juce::Component::SafePointer<SolSamplerEditor> (this)] (const juce::String& name)
+                                      [safeThis] (const juce::String& name)
                                       {
                                           if (safeThis != nullptr)
                                               safeThis->sampler.parameters.state.setProperty (presetNameProperty, name, nullptr);

@@ -1,0 +1,41 @@
+# Sol DAW per Windows, per tutti: GitHub lo compila sui suoi computer Windows e fa l'installer (senza firma digitale,
+# senza Sol Voice né voci). L'installer resta tra gli "artifacts" della corsa: nei download lo si mette a mano dopo la prova.
+name: Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JUCE 9.0.6
+        run: git clone --depth 1 --branch 9.0.6 https://github.com/juce-framework/JUCE.git third_party/JUCE
+
+      - name: Configure
+        run: cmake -S . -B build-windows -A x64 -DSOL_PERSONAL_VOICE=OFF
+
+      - name: Build
+        run: cmake --build build-windows --config Release --target SolDaw -- /m
+
+      - name: Installer
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path CMakeLists.txt -Pattern 'project\(SOL_DAW VERSION ([0-9.]+)\)').Matches[0].Groups[1].Value
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DAppVersion=$version" "/Fsol-daw-$version-windows-beta-setup" packaging\windows\SolDaw.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sol-daw-windows-beta
+          path: installer/*.exe
+          if-no-files-found: error

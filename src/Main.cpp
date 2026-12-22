@@ -3,6 +3,7 @@
 #include "SolLogo.h"
 #include "InstalledLibrary.h"
 #include "PluginLibrary.h"
+#include "synth/SynthEngine.h"
 
 class SolDawApplication final : public juce::JUCEApplication
 {
@@ -39,6 +40,7 @@ public:
 
     void shutdown() override
     {
+        screenshotEngine = nullptr;
         screenshotContent = nullptr;
         mainWindow = nullptr;
         juce::LookAndFeel::setDefaultLookAndFeel (nullptr);
@@ -87,13 +89,16 @@ public:
     };
 
 private:
-    // Sol DAW --screenshot <brano.soldaw> <foto.png> [larghezza altezza]: apre il brano senza finestra, aspetta che
-    // tutto sia disegnato e salva la foto (per il sito e il manuale), poi se ne va
+    // Sol DAW --screenshot <brano.soldaw> <foto.png> [larghezza altezza] [--track <nome>] [--engine <nome> <foto.png>]:
+    // apre il brano senza finestra, aspetta che tutto sia disegnato e salva la foto (per il sito e il manuale), poi se
+    // ne va. --track sceglie la traccia mostrata in basso; --engine fotografa anche l'ENGINE del Sol Synth di una traccia
     void takeScreenshot (const juce::StringArray& arguments)
     {
         const juce::File song (arguments[1]), picture (arguments[2]);
-        const auto width = arguments.size() > 4 ? arguments[3].getIntValue() : 1280;
-        const auto height = arguments.size() > 4 ? arguments[4].getIntValue() : 800;
+        const auto sized = arguments[3].containsOnly ("0123456789") && arguments[3].isNotEmpty();
+        const auto width = sized ? arguments[3].getIntValue() : 1280;
+        const auto height = sized ? arguments[4].getIntValue() : 800;
+        const auto trackIndex = arguments.indexOf ("--track"), engineIndex = arguments.indexOf ("--engine");
 
         screenshotContent = std::make_unique<MainComponent> (true);
         screenshotContent->setSize (width, height);
@@ -102,20 +107,47 @@ private:
         if (song.existsAsFile())
             screenshotContent->openSong (song);
 
-        juce::Timer::callAfterDelay (4000, [this, picture]
+        juce::Timer::callAfterDelay (1500, [this, arguments, trackIndex, engineIndex]
         {
-            const auto image = screenshotContent->createComponentSnapshot (screenshotContent->getLocalBounds(), true, 2.0f);
-            picture.deleteFile();
-            juce::FileOutputStream out (picture);
-            juce::PNGImageFormat png;
-            setApplicationReturnValue (out.openedOk() && png.writeImageToStream (image, out) ? 0 : 1);
+            if (trackIndex > 0)
+                screenshotContent->chooseTrackNamed (arguments[trackIndex + 1]);
+
+            if (engineIndex > 0)
+                if (auto* synth = screenshotContent->chooseTrackNamed (arguments[engineIndex + 1]))
+                {
+                    screenshotEngine = std::make_unique<SynthEngineView> (*synth);
+                    screenshotEngine->setSize (920, 680); // come si apre la sua finestra
+
+                    if (trackIndex > 0)
+                        screenshotContent->chooseTrackNamed (arguments[trackIndex + 1]); // in basso resta quella scelta
+                }
+        });
+
+        juce::Timer::callAfterDelay (4000, [this, picture, arguments, engineIndex]
+        {
+            auto ok = savePicture (*screenshotContent, picture);
+
+            if (screenshotEngine != nullptr)
+                ok = savePicture (*screenshotEngine, juce::File (arguments[engineIndex + 2])) && ok;
+
+            setApplicationReturnValue (ok ? 0 : 1);
             quit();
         });
+    }
+
+    static bool savePicture (juce::Component& component, const juce::File& picture)
+    {
+        const auto image = component.createComponentSnapshot (component.getLocalBounds(), true, 2.0f);
+        picture.deleteFile();
+        juce::FileOutputStream out (picture);
+        juce::PNGImageFormat png;
+        return out.openedOk() && png.writeImageToStream (image, out);
     }
 
     SolLookAndFeel lookAndFeel; // prima della finestra: deve durare più di lei
     std::unique_ptr<MainWindow> mainWindow;
     std::unique_ptr<MainComponent> screenshotContent;
+    std::unique_ptr<SynthEngineView> screenshotEngine; // dopo screenshotContent, così se ne va prima: guarda un suo synth
 };
 
 START_JUCE_APPLICATION (SolDawApplication)

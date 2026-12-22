@@ -491,6 +491,23 @@ MainComponent::MainComponent (bool forPicture)
         });
 }
 
+SolSynthProcessor* MainComponent::chooseTrackNamed (const juce::String& name)
+{
+    for (int i = 0; i < engine.getNumTracks(); ++i)
+    {
+        auto& track = engine.getTrack (i);
+
+        if (track.midi.name.equalsIgnoreCase (name))
+        {
+            arrangement.selectTrack (track.midi.getId());
+            detail.showPage (DetailPanel::Page::instrument);
+            return &track.synth;
+        }
+    }
+
+    return nullptr;
+}
+
 MainComponent::~MainComponent()
 {
     PluginWindow::onAutomate = nullptr;

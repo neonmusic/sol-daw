@@ -205,8 +205,9 @@ namespace
                 for (int i = 0; i < names.size(); ++i)
                     menu.addItem (i + 1, names[i], true, i == chosen);
 
+                const juce::Component::SafePointer<TargetButton> safeThis (this); // fuori dalla cattura: Visual Studio non capisce "this" dentro una lambda in una lambda
                 menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&button),
-                                    [safeThis = juce::Component::SafePointer<TargetButton> (this)] (int result)
+                                    [safeThis] (int result)
                 {
                     if (safeThis != nullptr && result > 0)
                     {

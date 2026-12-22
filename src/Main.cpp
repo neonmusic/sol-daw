@@ -97,7 +97,7 @@ private:
 
         screenshotContent = std::make_unique<MainComponent> (true);
         screenshotContent->setSize (width, height);
-        screenshotContent->setArrangementHeight (height * 55 / 100); // più tracce che pannello in basso
+        screenshotContent->setArrangementHeight (height * 45 / 100); // più tracce del solito (di solito 35 %)
 
         if (song.existsAsFile())
             screenshotContent->openSong (song);

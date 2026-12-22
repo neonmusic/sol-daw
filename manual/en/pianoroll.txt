@@ -1,0 +1,46 @@
+title: The Piano roll
+where: Bottom panel → Notes
+see: tracker, tracks, shortcuts
+
+The piano roll shows the open clip like a player-piano roll: vertically the pitch of the notes, with the small keyboard on the left; horizontally time, with the bars at the top. Every note is a rectangle: the longer it is, the longer it lasts. The brighter red it is, the louder it is.
+
+They are the same notes as in the {Tracker|tracker}: what you change here you also see there.
+
+## Drawing notes
+- *Click* on an empty spot: a new note. It's as long as the last note you lengthened or shortened (at first a sixteenth).
+- *Double-click* on a note: deletes it.
+- *Drag* a note to move it, in time or in pitch. While you hold it you hear it.
+- *Drag the right edge* of a note to lengthen or shorten it.
+- Click on the keys of the small keyboard: you hear the note.
+
+At the top choose the *Grid*: 1/4, 1/8, 1/16, 1/32 or *Free*. Notes snap to the grid; with Free they go where you drop them.
+
+## Selecting several notes
+- Drag on an empty spot: a rectangle selects all the notes it touches. With [Shift] it adds them to the ones already selected.
+- [Shift] and click on a note: adds it to or removes it from the selection.
+- [Ctrl+A] selects everything, [Esc] selects nothing.
+
+Dragging one of the selected notes moves them all together.
+
+## Changing the selected notes
+- [Arrows] up and down: one semitone. With [Shift]: one octave.
+- [Arrows] right and left: one grid step.
+- [Q] *quantize*: puts the start of the notes on the grid. Useful after recording.
+- [Ctrl+C], [Ctrl+X], [Ctrl+V]: copy, cut, paste.
+- [Ctrl+D] duplicate: a copy right after. [Del] deletes.
+
+You find the same things with a right-click, including *Transpose* by a semitone or an octave.
+
+> *Try it:* write four notes, select them with [Ctrl+A] and press [Ctrl+D]: the pattern doubles. Then press [Shift] and [Arrow up]: the copy goes up an octave.
+
+## Velocity
+Below the notes there is the *Velocity* strip: one bar per note, as tall as the note is loud. Drag it up or down to change it. If you selected several notes, they all change by the same amount.
+
+## The clip loop
+At the top, on the ruler, the coloured zone is the part of the clip that repeats. Drag its end to change how long the loop is.
+
+## Zoom and scrolling
+- *Zoom* at the top, with [−] and [+], or [Ctrl] and the mouse wheel.
+- The wheel scrolls up and down; with [Shift] it scrolls in time.
+
+[Ctrl+Z] undoes and [Ctrl+Y] redoes. The keys work when the piano roll is the active view, with the red border.

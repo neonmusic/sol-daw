@@ -1,0 +1,67 @@
+title: AI, the teacher
+where: AI window (F2)
+see: reference, settings, getting-started
+
+The AI is your teacher inside Sol DAW: a chat where you ask for advice on your song, on chords, on the mix or on how to use the DAW, and where the AI proposes notes for you to listen to. You choose which AI answers in {Settings|settings}, AI page: Claude by Anthropic, or a service that speaks the OpenAI format (ChatGPT, Grok, Mistral, DeepSeek, OpenRouter, or Ollama, free on your own computer).
+
+With the AI you can talk (questions, advice, explanations) and get notes proposed: a bassline, a melody, chords, a beat. You listen to the proposals with your song before deciding.
+
+The AI answers in the language you write in: write in Italian and it answers in Italian, write in English and it answers in English.
+
+## Opening the AI
+Press [F2], or View → *AI*. A window of its own opens: move it and resize it as you like, Sol DAW remembers where you put it. Its title says which model is answering, for example *AI · Claude Opus 5.5*. [F2] again (or the X) closes it.
+
+## The reference artist
+At the top type the artist whose style you're after, for example *Aphex Twin*. The AI keeps it in mind in every piece of advice. It's saved with the song: every song can have its own.
+
+Together with the {reference track|reference}, it's the best way to make the AI understand the sound you're after: it doesn't hear the audio, but knows the style of a great many artists and reads the reference's measurements.
+
+## What the AI sees
+*What the AI sees* opens the exact text Sol DAW will send to the AI service when you talk to it. Inside there is:
+- the tempo, the Loop and the artist;
+- the estimated key of your notes;
+- the reference track with its measurements, and the measurements of your song if it has played;
+- every track with its instrument, the mixer and the clips, with all the notes (start, length, name, velocity).
+
+*Never the audio*: neither your song nor the reference leaves the computer.
+
+> *Try it:* open one of your songs, press [F2] and then *What the AI sees*. Look for the clip you have open: it's marked *[open now]*.
+
+## Talking to the AI
+Type in the box at the bottom and press [Enter] (or *Ask*). The AI reads your song as it is at that moment and answers: the answer appears bit by bit, while it's written. Before writing, the AI sometimes thinks a little: you see the model's name and *is thinking...*.
+- *Stop* interrupts the answer; the question goes back into the box, if you want to ask it again.
+- Right-click on a message: *Copy the text*, for example to keep a list of notes.
+- The conversation is saved with the song: when you reopen it you find it again, and the AI remembers what you talked about. You can even change AI in the middle: the new one reads the whole conversation.
+- *Start over* makes the AI forget this conversation (the song stays as it is). It's worth doing when you change topic: a long conversation costs a little more.
+
+You can ask anything, for example:
+- "what chords do I put after this progression?"
+- "make me a bassline for the drum loop"
+- "why does my mix sound muddy compared to the reference?"
+- "how do I cut slices in the Sampler?"
+
+## The AI's proposals
+When you ask for notes ("make me a bass for this loop", "suggest a beat"), the AI writes a couple of words and below the chat the red *proposal* box appears: the title, how many bars, the instrument and the notes in small. Below, four buttons:
+- *Listen*: the proposal plays together with your song, from its bar. It doesn't go into the song: it's a temporary track you don't see. *Stop* (or [Space]) stops it.
+- *Accept*: puts it into the song, on a new track called "AI – " and the title, with the same sound you heard. The notes are a normal clip: change them as you like, and [Ctrl+Z] removes them (delete the empty track with a right-click on its name).
+- *Redo*: the AI prepares another, different version.
+- *Reject*: throws it away.
+
+The AI never touches your tracks: it only writes proposals, and only what you accept goes into the song. If you write something else without deciding, the proposal disappears and the AI knows you moved on.
+
+Proposals need a model that can use *tools*: Claude can, and so can ChatGPT and most big models. With small models on Ollama the chat works, but the proposals may not arrive.
+
+With *Ollama* the AI runs on your computer: it's free and nothing leaves the computer, but a small model knows less music and is slow without a strong graphics card (an answer can take a couple of minutes). So Sol DAW sends it a *short version*: the AI's character and the list of the manual's chapters, instead of the whole manual. When you ask how to do something, it tells you which chapter to read.
+
+For beats the AI uses Sol Drum, with your kit if the song already has drums; for basslines, melodies and chords it uses Sol Synth, with the sound of the selected track if it's a Sol Synth.
+
+> *Try it:* open the song with the drum loop, press [F2] and type "make me a dark bass for this loop". Press *Listen*: if you like it *Accept*, if not *Redo*.
+
+## What it costs
+The AI uses your key, and the service charges you for it. With Anthropic and Claude Opus 5.5 every answer costs a few cents (usually 2-6 cents, a note proposal a bit more, the first answer of a conversation a bit more still). At the bottom of the window you see *this song*: what the AI has cost for the open song; the total for the month and for all time is in {Settings|settings}, AI page. With the other services the spending is on their site. Ollama is free: it runs on your computer.
+
+If something goes wrong, the AI window says so in simple words: the key is missing, the key doesn't work, the credit has run out, there's no internet, the service is overloaded, the model or the address is wrong. In those cases the question goes back into the box.
+
+## The AI's rules
+- The AI *never touches your tracks*: it only proposes, and proposals go into the song only if you press *Accept*, on a new track.
+- The AI has its own character: sweet and sharp, with its own opinions about music. If an idea doesn't convince it, it tells you.

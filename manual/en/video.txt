@@ -1,0 +1,93 @@
+title: The video track
+where: File → Import video..., or right-click the ruler → Import video...
+see: tracks, songs, sol
+
+Sol DAW can show a video at the top of the track view, so you can compose music on the pictures: a film, a trailer, a music video, your synthwave visuals. It's one video per song, to look at and compose on: Sol DAW stays a music workstation, it doesn't edit the video.
+
+## FFmpeg
+To read video Sol DAW uses *FFmpeg*, a free program that lives on your computer next to Sol DAW (it isn't inside Sol DAW). If it isn't there yet, a small window tells you how to install it. On Linux Mint and Ubuntu it's one line in a terminal:
+
+    sudo apt install ffmpeg
+
+Then press *Check again*: there is no need to restart Sol DAW.
+
+## Importing a video
+*File → Import video...* (or right-click the ruler → *Import video...*) and choose the file: mp4, mov, mkv, webm, avi and the others FFmpeg knows.
+
+The *PICTURE* lane appears under the ruler (and under the song structure, if it's open). The first time, FFmpeg prepares a light copy of the video: small frames, ready to show at any point without waiting. A violet bar shows how far it has got; you can keep working meanwhile. The light copy stays in *Music → Sol DAW → Video cache*: opening the song again it's already there. Your video file is never touched.
+
+## The PICTURE lane
+- On the left: the name of the file, its size and frames per second.
+- The frames of the film one after the other, as one continuous strip; zooming in you see more of them.
+- Make the lane taller by dragging its bottom edge, like the tracks: the frames grow with it, and cutting is easier.
+- The amber lines *CUT 1, CUT 2...* are the scene cuts, found by FFmpeg by itself: the moments where the picture changes. Put the kick, the crash or the chord change right on a cut and the music "hits" with the picture. Right-click on a cut: *Land bar ... on the cut* changes the tempo of the bars before it a little, so that the nearest bar falls exactly on the cut (see {Tempo changes|tracks}).
+- The violet line is the playhead, as in all the tracks.
+- Hover the frames: the tooltip says the timecode of the video (hours:minutes:seconds:frames) and the frame number.
+
+The video lives in seconds: if you change the BPM, or add {tempo changes|tracks} in the TEMPO lane, the music moves and the pictures stay where they are.
+
+## Moving the video
+- Drag the film strip left or right to choose where the video starts in the song. Hold [Shift] to put it on a beat.
+- Right-click → *Start of the video*: at the start of the song, where Play starts, or at the playhead. With an edit, all the pieces move together.
+
+## Light editing
+You can cut the video into pieces and put them where the music wants them. It's a light edit, for composing on pictures: no titles, no colour, no effects. Your original video is never touched.
+
+- *Split*: right-click the film strip → *Split here* (where you clicked) or *Split at the playhead*. The cut always falls between two frames.
+- *Move a piece*: drag it left or right (with [Shift] to the beat). Between two pieces that don't touch there is black.
+- *Trim*: drag the left or right edge of a piece to take away (or give back) its start or its end.
+- *Fades*: the small white squares at the top corners of each piece. Drag them to make the piece come in from black or go out to black; or right-click → *Fade in (from black)* / *Fade out (to black)*.
+- *Dissolve*: if a piece starts on top of the one before, where they overlap the new piece slowly appears over the old one (a violet X shows it). Right-click → *Dissolve into the next piece* makes one by itself: the piece grows under the start of the next one.
+- *Speed*: slow motion or faster, piece by piece. Right-click → *Speed*: 25%, 50%, 75%, 100% (normal), 150%, 200%, or *Other speed...* (from 10% to 400%). At 50% the piece lasts twice as long, at 200% half. With the mouse: hold [Alt] and drag the right edge of the piece: longer is slower, shorter is faster. A violet label (*50%*) shows the speed. The guide audio of that piece slows down or speeds up with it, at the same pitch; or choose *Guide audio silent on this piece*. To slow down only a moment, split around it first (without any split, the speed is for the whole video).
+- *Delete this piece*, and *Back to the whole video* to forget the edit.
+- *Undo* and *Redo* are in the same menu.
+
+The small toolbar at the bottom left of the lane has the same tools, one click each: the *scissors* (split at the playhead), *fade in* and *fade out* (1 s; click again to take it away), *dissolve* into the next piece (1 s), the *gauge* (the speed menu), the *bin* (delete the piece), *Undo*, *Redo* and the *monitor*. They work on the piece you clicked, or on the one under the playhead.
+
+The lane shows *EDIT* and how many pieces; the MONITOR plays the edit with its fades and dissolves; the guide track (the video's audio) is cut and faded the same way, by itself. With an edit, exporting rebuilds the pictures (H.264, high quality, an .mp4 file): it takes a little longer than copying them.
+
+## The monitor
+The *MONITOR* is the window where the video plays with the music. Open it with a double-click on the film strip, from the right-click menu (*Show the monitor*), from the ruler's menu or from *View → Video monitor*.
+
+- It follows the song: Play, Stop, the loop, a click on the ruler. Stopped, it shows the frame where Play starts, so you can look for the right point frame by frame.
+- While it plays, the picture goes with what you hear: Sol DAW takes away the delay of the sound card.
+- At the bottom: the big timecode of the video (hours:minutes:seconds:frames), the frame number (*F 291*) and the bar of the song (*BAR 7.2*: bar 7, beat 2).
+- *Fit* shows the whole picture with black bands; click it for *Fill*: the screen full, the edges cut.
+- *Guides* shows the safe areas: inside the outer dashed line everything stays visible on every screen, inside the inner one titles are safe.
+- *Top* keeps the monitor above the other windows (at first it's on). Drag its edges to make it bigger: put it on a second screen if you have one.
+
+The monitor remembers where it was and how big.
+
+## The video's audio as a guide
+Right-click the film strip → *Import its audio as a guide track* (or from the ruler's menu): FFmpeg takes the audio out of the video and a new audio track *Picture audio* appears at the bottom, with the clip *Picture audio (guide)* exactly under the pictures. You hear the dialogue, the effects, the original music of the scene while you compose, and you can turn it down or mute it with the track's knobs and *M*.
+
+The guide follows the video by itself: move the video, or change the BPM, and the guide moves with it, always in seconds and at its own speed.
+
+## Timecode on the ruler
+Right-click the ruler → *Timecode on the ruler*: next to the bar numbers the ruler writes the timecode, small. With a video it's the timecode of the video (before the video starts it has a minus sign); without a video it's the time of the song in minutes and seconds. When the bars are close together it writes it only every few bars, so it stays readable.
+
+## Exporting the video with your mix
+*File → Export video with the mix...* (also in the right-click menu of the film strip and of the ruler) makes a new video file: the original pictures with your music in place of their audio.
+
+- The pictures are copied as they are, not compressed again: the video is identical to the original, and exporting is quick. With an edit (pieces, fades) the pictures are rebuilt instead, in H.264 at high quality.
+- *Audio*: *AAC 320 kbps* plays everywhere (phones, YouTube, social networks); *Uncompressed (PCM)* is the audio exactly as Sol DAW makes it, for a video editor or a mastering studio (the file becomes a .mov, or stays .mkv).
+- The video has what you hear: if the guide track (the video's own audio) is on, the original sound is there under your music. Tick *Leave out the video's own audio* to have only your music.
+- *Slow motion* (only when a piece is slowed down): at first every frame of a slowed piece is simply shown longer, which can look a little jerky. Tick *Smooth slow motion* and FFmpeg invents the frames in between: the movement is smooth, but exporting takes much longer. Real slow motion looks best when the video was filmed at a high frame rate.
+- *Where*: at first the *Exports* folder next to the song. The file keeps the kind of the original (.mp4, .mov, .mkv, .webm), or becomes .mkv if that kind can't hold the new audio.
+
+Sol DAW plays the song from its start to the end of the video, so notes held from before and reverb tails are already there when the video begins; then FFmpeg takes exactly the stretch that goes with the pictures, sample by sample. The bar shows how far it has got; *Cancel* stops it and leaves no half file. Your original video is never touched.
+
+## The right-click menu
+- On a piece: *Split here*, *Split at the playhead*, *Fade in*, *Fade out*, *Dissolve into the next piece*, *Speed*, *Delete this piece*, *Back to the whole video*.
+- *Undo*, *Redo*.
+- *Show the monitor*.
+- *Import its audio as a guide track*.
+- *Export video with the mix...*.
+- *Import another video...*: it takes the place of this one.
+- *Start of the video*.
+- *Hide the picture lane*: it comes back from the ruler's menu (*Show the picture lane*).
+- *Remove the video from the song*.
+
+Sol reads the video too: where it starts and where the scene cuts fall in bars, so you can ask for help with the hits.
+
+> *Try it:* split the video on a scene cut, move the second piece one bar later and give it a 1 s fade in: on the black, put a big crash and a riser. Then export.

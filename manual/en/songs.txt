@@ -1,0 +1,63 @@
+title: Songs and saving
+where: File menu
+see: getting-started, library, settings
+
+A *song* is a file ending in *.soldaw*: inside are the tracks, the clips with their notes, the instruments with their sounds and the mixer. Audio samples are not: the song only remembers where they are on the computer. The files of audio clips, on the other hand, are copied into the *Audio* folder next to the song when you save (see {Tracks and clips|tracks}).
+
+## New, open, save
+- [Ctrl+N] *New*: an empty song, with one track.
+- [Ctrl+O] *Open*: choose a song from the computer.
+- [Ctrl+S] *Save*. The first time it asks for the name and where to put it; after that it saves right away.
+- [Ctrl+Shift+S] *Save as*: a copy with a new name. From then on you work on the copy.
+
+If the song has unsaved changes, an asterisk appears before the name in the window title. Before opening another one or closing, Sol DAW asks whether to save: *Save*, *Don't save* or *Cancel*.
+
+## New from template
+File → *New from template* starts a song in a genre, already playing: press Play and you hear it. There are 15: *Synthwave*, *Outrun*, *Darksynth*, *Techno*, *Acid techno*, *Industrial*, *Minimal*, *House*, *Deep house*, *UK garage*, *Drum and bass*, *Trance*, *Electro*, *Lo-fi hip-hop*, *IDM* (the menu shows the tempo of each).
+A template gives you:
+- The tempo of the genre, its swing (UK garage, deep house and lo-fi swing) and a scale.
+- 4 or 5 tracks (*Drums*, *Bass*, *Chords*, *Arp*, *Lead*... depending on the genre), each with its sound (a Sol Drum kit or a Sol Synth factory sound) and a {Sol Sequencer|sequencer} pattern made with Generate in the style of the genre. Some patterns have Evolution on, so they change a little every few bars. The *Lead* is there but muted: turn it on with M when you want the melody.
+- The returns ready: A *Reverb*, B *Delay*, with the sends already set (pads and arpeggios wet, the drums almost dry), a few effects on the tracks (Drum Bus on the drums, Saturation on the bass...) and the *Limiter* on the Master, so the song never goes over 0.
+- The *STRUCTURE* lane already divided into parts (Intro, Groove, Breakdown, Drop... or Verse and Chorus).
+
+Every time you choose a template the patterns are different. From there change anything: another kit or sound, ↻ on a track for a new pattern, *Print* to turn the patterns into clips. The template uses only the sounds inside Sol DAW. The new song isn't saved yet: save it with [Ctrl+S].
+
+> *Try it:* File → *New from template* → *Synthwave*, press Play. Then unmute the Lead and press ↻ on the Arp until you like it.
+
+## Where songs go
+At first into the *Music/Sol DAW* folder. To change it go to {Settings|settings}, General page, *Songs folder*.
+
+You also see the songs in that folder in the {Library|library}, *Songs* section: double-click to open them.
+
+## Open recent
+File → *Open recent* shows the last 10 songs you opened or saved, the newest at the top. A song you deleted from the computer disappears from the list by itself. At the bottom there is *Clear the list*.
+
+At startup Sol DAW starts from an empty, clean song. If you prefer to start again from the last song you worked on, turn on *Reopen the last song at startup* in Settings, General page. Only if Sol DAW closed because of an error does it ask, when it reopens, *Continue where you left off?*: *Continue* reopens the last song, *Start empty* doesn't.
+
+## Auto-save
+While you work, Sol DAW makes a safety copy of the unsaved song by itself, every minute (you change it in Settings, General page: 1, 2, 5 or 10 minutes). It doesn't touch your file: it's a separate copy.
+
+If Sol DAW closes because of an error, when it reopens it asks *Recover your work?* and tells you when the copy was made. *Recover* reopens the song as it was; *Discard* throws it away and you start from an empty song.
+
+> *Remember:* the safety copy is only for accidents. The real song is saved with [Ctrl+S].
+
+## Importing a MIDI file
+File → *Import MIDI file* ([Ctrl+I]) creates a new track, with the file's name, and puts all the notes in a clip from the first bar. You can also drag a MIDI file from the Library onto a track: it becomes a clip from the bar where you drop it. If the file is at another tempo, Sol DAW asks whether the notes follow the song tempo or the song takes the file's tempo; if the file has several tempos, you can also take all its tempo changes into the TEMPO lane.
+
+File → *Export MIDI...* writes the song's notes into a .mid file, to open in another program: one track for every MIDI track (Sol Drum on channel 10), with the tempo changes. MIDI files have no ramps, so a ramp becomes many tiny steps, one every eighth of a beat: every beat still falls at the same moment. To export a single clip: right-click on it → *Export clip as MIDI...* (its loops become real notes). The file goes into the song's *Exports* folder unless you choose another place.
+
+MIDI notes always follow your song's tempo. If the file says a different tempo (for example 166 BPM), Sol DAW asks: *Follow the song tempo* (the notes play at your song's tempo) or *Set the song to 166 BPM* (the song takes the file's tempo).
+
+## Exporting the song to audio
+File → *Export audio...* ([Ctrl+Shift+E]) writes the song into an audio file, to listen to anywhere or send to someone. Sol DAW plays it "behind the scenes", faster than real time: for a few seconds you hear nothing, and a red bar shows how far along it is. *Cancel* stops it and leaves no half-written files.
+- *Name*: the file name. At first it's the song's name; type whatever you like (the extension, such as .wav or .mp3, is added by Sol DAW).
+- *What*: *Whole song*, from the start to the end of the last clip, with the tail (it goes on until the sound dies out, for example a reverb); or *The loop*, exact length, no tail, so it repeats without clicks.
+- *How*: *One file*, the song mixed through the Master; or *One file per track* (the "stems"): every track you can hear, with its volume and pan, in a separate file, inside a folder. They are for mixing the song elsewhere. The return reverbs are not included.
+- *Format*: WAV at 16, 24 or 32 bit, FLAC (like WAV, but smaller), OGG or MP3 (compressed, for listening and sharing). For MP3 the *lame* program must be installed on the computer. If you don't know what to choose, *WAV 24 bit*.
+- *Sample rate*: the same as the audio interface, or 44.1 kHz (the CD one), 48 or 96 kHz.
+- *Where*: at first the *Exports* folder next to the song; *Change...* to choose another. If a file with that name already exists, Sol DAW tells you: press *Export* again to replace it, or change the name.
+
+When it's done, *Open the folder* shows you the file. Sol DAW remembers your choices for next time.
+
+## Missing samples
+If a song uses a sample (in {Sol Sampler|sampler} or in {Sol Drum|drum}) and the file is no longer there, a warning with the file name appears when you open it. The instrument stays silent until you give it another sample. If you only moved the file, put it back where it was and reopen the song.

@@ -1,0 +1,257 @@
+title: Tracks and clips
+where: In the middle of the window
+see: getting-started, pianoroll, tracker, mixer
+
+The tracks view is the heart of the song: on the left there is one row per track with its name, on the right the timeline with the *clips*. A clip is a piece of notes (on MIDI tracks) or a piece of an audio file (on audio tracks): you move it, shorten it and copy it wherever you like.
+
+## Tracks
+Every track has an instrument and a channel in the {Mixer|mixer}. In the track name you find:
+- *M* (mute): the track is silent.
+- *S* (solo): only the soloed tracks play.
+- The *dot*: arms the track. The MIDI keyboard plays its instrument and [R] records here. With [Ctrl] and click you arm that track *too*: that way you record several audio tracks together, or the keyboard and an audio input.
+- The button with the *wave*: opens the instrument in a separate window. With a right-click you change instrument: {Sol Synth|synth}, {Sol Sampler|sampler} or {Sol Drum|drum}.
+- A thin bar, the meter, that moves when the track plays.
+
+A new MIDI track is added with [Ctrl+T] or with *+ MIDI*, below the last one. It starts without an instrument (silent): choose Sol Synth, Sol Sampler or Sol Drum in the *Instrument* page of the bottom panel, or click the *+* in its name. Also from the right-click menu: on a track name, *New MIDI track* or *New audio track* put it right below that one; in the empty space below the tracks, at the bottom. Right-click on the name also gives *Rename...* or *Delete track*. If the track has notes, Sol DAW asks for confirmation before deleting it.
+
+*Duplicate track* (right-click on the name) makes a copy right below, called like the original with "copy" at the end ("Bass" → "Bass copy"): the same clips, the same instrument with its sound, the same effects with their knobs, the same volume, pan and sends, the same automation and the same group. The copy is a track of its own: changing one doesn't change the other. With several tracks selected (Ctrl+click) it becomes *Duplicate the selected tracks*: each gets its copy below it.
+
+Click on the name: you select the track. The selected track is where things from the {Library|library} and *Paste* go.
+
+## Audio tracks
+An audio track plays audio files (wav, mp3, flac...) instead of an instrument. You add one with [Ctrl+Shift+T] or with *+ Audio*. Instead of the instrument button it has the *input* button (for example *1+2*): that's where you record from, see below.
+- Drag an audio file from the {Library|library} onto an audio track: it immediately becomes a clip with its waveform, no questions asked.
+- Dropped below the last track, or on a MIDI track, Sol DAW asks you what to do with it: there is also *Put it on a new audio track*.
+- An audio clip moves and shortens like the others, freely (with [Shift] it snaps to sixteenths). Shortening it from the left makes it start later in the file; stretching it past the end of the file, the file starts over (a thin line marks where).
+- It plays in the {Mixer|mixer} like the other tracks: volume, pan, M, S and sends.
+- The file is never touched. When you save the song, Sol DAW copies the files into the *Audio* folder next to the song: if you move or delete the original, the song loses nothing. To move a song, move its Audio folder too.
+- If a file can no longer be found, the clip stays, silent, with the words *missing file*.
+
+## Audio clip tempo (time-stretching)
+Every audio clip *follows the song tempo*: if you change the BPM, it squeezes or stretches and stays on the bars, without changing pitch. For a moment, while Sol DAW works out the new version, the clip plays as it was and *fitting to tempo...* appears in its name. The files are never touched.
+
+Sol DAW knows the tempo of every file:
+- a recording or a *Convert to audio* clip: the song tempo when you made it;
+- a loop dragged from the {Library|library} (up to one minute): it estimates it by listening and adjusts it so it lasts whole bars. That way a 124 BPM loop in a 120 song is in time straight away.
+
+When you drag an audio file, Sol DAW asks *How do I place...?*: *Follow the song tempo* (for loops and drums), *As it is, at its own speed* (for vocals and effects, which usually aren't stretched) or *Set the song to ... BPM*: it's the song that takes the file's tempo (a 166 BPM piece: the song goes to 166 and the file plays as it is). It marks the one it recommends, after listening to the file. Sol DAW reads the file's tempo from its name, if it's written there (for example *"... (90 bpm)"*), otherwise it estimates it by listening.
+
+Right-click on the audio clip, under *Tempo*:
+- *Follow the song tempo*: untick it for a sound you don't want touched (a spoken voice, an effect). Then it plays at the file's speed.
+- *The file is at ... BPM...*: if Sol DAW got a loop's tempo wrong, type the right one.
+- *Stretch mode*: *Automatic* (Sol DAW chooses, by listening to the clip), *Rhythm* (drums and percussion: every hit stays tight and lands in its place) or *Melodic* (vocals, bass, synth: the notes stay in tune).
+
+It works very well for small tempo changes, for example from 120 to 100 or 140; on huge changes (double, half) you can hear that the sound is stretched, as in every program.
+
+> *Try it:* press [Ctrl+Shift+T], drag a drum loop onto the new track and press [Space]. Then drag the left edge of the clip: you hear the loop start later.
+
+## Automation
+With automation, volume, pan, sends and the instrument knobs (for example the filter of {Sol Synth|synth}) move by themselves while the song plays.
+- *Opening a lane*: right-click on the track name → *Automation* → the parameter (the instrument knobs are in the submenu with its name). Below the track a lane opens with the line, in the same colour as the track's clips (if your Drum has red clips, its curve is red). The same menu, on the ticked parameter, hides it; you can open as many as you like.
+- *The drop-down at the top left* of the lane changes the parameter you see there.
+- *Points*: a click on the lane adds a point (and you can already drag it); points drag freely, with [Shift] they snap to sixteenths. While dragging you see the exact value. Double-click on a point: you remove it.
+- *Whole curve*: drag the *↕ whole curve* label on the left up and down: the whole curve goes up or down together and keeps its shape.
+
+Right-click on the lane: *Add a point here*, *Delete this point*, *Smooth curve from here* (between that point and the next the curve starts and arrives gently: a filter that opens softly) or *Straight curve*, *Raise the whole curve* and *Lower the whole curve* (one dB at a time for volume), *Write by moving the knob*, *Clear the automation*, *Hide the lane*.
+
+*Write by moving the knob*: *● writing* appears next to the name. Play the song and move the knob (the fader in the {Mixer|mixer}, the knob in the instrument): the curve draws itself while it plays. When you stop, the writing ends. With the loop, every pass rewrites its stretch.
+
+The curve moves the parameter only while the song plays. In the {Mixer|mixer} a volume, pan or send with a curve has a green dot. Everything can be undone with [Ctrl+Z] and the song remembers the curves.
+
+*Groups, returns and the Master* have their lanes too, so every knob of their effects can move by itself (a filter closing on the Master before the drop, the reverb of Return A growing at the end of a build-up):
+- *Groups*: right-click on the group's row → *Automation* → the parameter (volume, pan, sends and the knobs of the group's effects). The lanes open right under the group's row, even when the group is closed.
+- *Returns and the Master*: right-click on the empty space below the tracks → *Automation: Master* or *Automation: Return A*... → the parameter. They appear in a band at the bottom, below all the tracks, each under a row with its name (*MASTER*, *RETURN A · REVERB*); the band is there only while one of their lanes is shown. Right-click on that row: *Automation* or *Hide all its lanes* (the curves stay).
+- In the {Mixer|mixer}, right-click on the Master, a return or a group → *Automation (in the Tracks view)* does the same.
+The Master has no pan, the returns have no sends. Everything else works as on the tracks: points, smooth curves, *Write by moving the knob*, [Ctrl+Z], saved with the song.
+
+## Selecting several tracks
+Click on a track name: you select it. [Ctrl]+click on another one's name: you select it *together* with the first (they all light up); [Ctrl]+click again removes it. Then right-click on one of the selected ones: *Group the selected tracks...*, *Add to group*, *Remove from group* and *Delete the selected tracks* apply to all of them. A plain click goes back to a single track.
+
+## Group tracks
+A group gathers several tracks under one name, for example *Drum* with kick, snare and hi-hat, or *Synth* with the synths. MIDI and audio tracks can be in it together.
+- *Making a group*: right-click on a track name → *Group...*. The list of tracks opens, with the one you clicked already ticked: tick the others, type the name and press *Group*. The tracks go one below the other, below the group row, with a green stripe on the left.
+- *Add to group*: right-click on another track → *Add to group* → the group. *Remove from group*: the track goes back to normal, right below the group.
+- *Opening and closing*: click the group's small triangle, or double-click its name. Closed, it takes a single row and shows its tracks' clips in small.
+- The group row has *M* and *S*: they mute or solo the whole group. Right-click on the group: *Rename...*, *Open/Close*, *Ungroup* (the tracks stay, without a group).
+
+In the {Mixer|mixer} the tracks of a group don't go straight to the Master: they play into the *group channel* (right after them, with the green border), and the group goes to the Master. Lowering the group fader lowers the whole group, and the balance between its tracks stays as it is. A track of the group in solo is heard alone, passing through the group.
+
+## Taller tracks
+Every track (audio or MIDI) can be made taller: move the mouse to the bottom edge of its name (the pointer becomes a double arrow) and drag down. Double-click on the edge: it goes back to short. The song remembers each track's height.
+
+On audio tracks the waveform is *magnified in height*: the loudest point of the file almost reaches the edge, so even a recording at -14 dB is easy to see. It's only the drawing: the sound doesn't change.
+
+## The Audio page
+When you select an audio track, the first page of the bottom panel is called *Audio* (instead of *Notes*) and shows that track's clips in large. A click on a clip in the tracks view opens it here.
+- *Selecting a range*: drag on the waveform; it turns green. It moves freely, so you can cut precisely even a tiny bit of silence (to cut even finer, get closer with the zoom); with [Shift] it snaps to sixteenths. A plain click puts the *cursor* (a green line); double-click on a clip: the whole clip.
+- *Split* ([Ctrl+E]): splits the clip at the cursor.
+- *Cut* ([Ctrl+X]), *Copy* ([Ctrl+C]), *Paste* ([Ctrl+V], at the cursor), *Duplicate* ([Ctrl+D], a copy right after the range: press it again for another), *Delete* ([Del]: the range disappears; with no range selected, the whole clip disappears). Where you remove something silence stays: the rest doesn't move (to close the gap, move the piece by its strip, see below).
+- *Reverse*: the range (or the whole clip, if you didn't select a range) plays from the end to the start. Sol DAW writes a new file in the song's *Audio* folder.
+- *Normalize*: raises the volume of the clip (or just the range) until the loudest point reaches -0.3 dB.
+- *Fades*: on the open clip there are two orange handles at the top, in the corners. Drag them towards the middle: the sound comes in and goes out gently. Double-click on a handle: no fade.
+- *Clip volume*: the horizontal orange line. Drag it up or down (from -24 to +12 dB); the value is shown at the top right. Double-click: 0 dB. Useful when one piece came out louder than the others.
+- *Moving a piece*: the strip at the top with the name is its handle (the hand pointer appears). Drag it: the piece moves freely, with [Shift] it snaps to sixteenths. That's how you close the gap left by a cut.
+- *Crossfade*: if you drop one piece over another, in the overlapping part (in green) the first fades down while the second fades up, and you can't hear the join. To make it longer or shorter use the orange handles. If you cover it completely, the piece underneath disappears; if you drop it inside a longer piece, that one splits around it.
+- *Zoom*: [Ctrl] + mouse wheel, or *−* and *+* at the top right. The wheel alone scrolls back and forth.
+
+Right-click on the waveform: the same commands. Everything can be undone with [Ctrl+Z] and the recorded files are never touched. Splitting a clip that had takes, the pieces no longer have them.
+
+## Convert to audio
+Right-click on the name of a MIDI track → *Convert to audio*. Sol DAW plays that track alone, behind the scenes, with its instrument and its effects, and writes its sound into a file in the *Audio* folder. Below it an audio track is born with that sound, the same colour and the same volume, pan and sends: it sounds identical. The MIDI track stays there, muted and greyed out, with its notes and its sound.
+
+The audio clip is as long as the MIDI part. If an instrument still sounds a little after the last note (a tail, a reverb), that bit is in the file: drag the right edge of the clip to hear it.
+
+It's useful to lighten the load on the computer, to cut and edit the sound like audio, or to keep a sound you're happy with. If you change your mind: right-click on the audio track → *Back to MIDI*. The audio track disappears and the MIDI one plays again (the file stays in the Audio folder).
+
+## Creating and opening clips
+- Double-click on an empty spot of a MIDI track: a one-bar clip is born, already open.
+- Click on a clip: it opens in the bottom panel, in the {piano roll|pianoroll} or in the {Tracker|tracker}.
+- Double-click on a clip: opens the bottom panel, if it was closed.
+
+## Moving, lengthening, copying
+- Drag a clip to move it, also onto another track of the same kind (notes on MIDI tracks, audio on audio tracks). It moves freely; with [Shift] it snaps to sixteenths.
+- *The grid* behind the clips shows where you are: thin lines for the bars (a little lighter every 4 bars), fainter ones for the beats and, when you zoom in enough, barely visible ones for the sixteenths. The lines go on very faint inside the clips too, so you see where a hit falls.
+- With [Ctrl] held while you drag, you move a *copy* and the original stays in its place.
+- Drag the right edge to lengthen or shorten it. If you stretch it past its notes, the clip repeats like a loop: the same notes start over.
+
+## Several tracks together
+Choose the tracks with [Ctrl] and a click on their names (a drum kit recorded on four tracks, for example). Then they work as one:
+- *Split*: click on a clip where you want to cut and press [Ctrl+E] (or right-click → *Split here (all the chosen tracks)*): every chosen track is cut at the same point. The white cursor line shows it on all of them.
+- *Click a clip*: the clips playing at the same time on the other chosen tracks are taken too, with the violet border. Drag one: they all move together, by the same amount. Drag an edge: they all get shorter or longer together. With [Ctrl] held you drag copies.
+- *With the mouse*: press on an empty spot between the clips and, holding the button, drag a rectangle over the clips you want, on one track or on many. Let go: they're selected (violet border). Now grab any of them and drag: they all move together.
+- *[Ctrl] and a click on a clip* adds it to the selected ones, or takes it away (also on a track that isn't chosen).
+- Right-click on a clip → *Select from here to the end*: that clip and everything that starts after it, on the chosen tracks. Drag them later and you open a gap in the whole song, to add new bars.
+- *Consolidate* [Ctrl+J]: the selected clips become one clip, from the first to the last (see *The clip menu*).
+- *Delete* [Del] deletes all the selected clips; *Select only this clip* goes back to one. A click on an empty spot or on a track name also ends the selection.
+Everything is undone with a single [Ctrl+Z].
+
+## The clip menu
+Right-click on a clip:
+- *Rename...* and *Colour* (or *Same as track*).
+- *Cut* [Ctrl+X], *Copy* [Ctrl+C], *Paste* [Ctrl+V]. Paste puts the clip on the selected track, at the start of the bar where the playback line is. Right-click on an empty spot of a track: *Paste ... here*, from the start of that bar.
+- *Duplicate* [Ctrl+D]: a copy right after it.
+- With several clips selected (Ctrl+click, the rectangle, or *Select from here to the end*), Cut, Copy and Duplicate take them all. Duplicate puts the copies right after the last one, at the same distance from each other; press it again for more. Paste: clips from one track go on the selected track; clips from several tracks go each on its own track. The first one lands at the start of the bar, the others keep their distance. One Undo takes it all back.
+- *Split here* [Ctrl+E]: cuts the clip in two at the point where you clicked (with several tracks chosen, all of them).
+- *Delete* [Del].
+- *Consolidate the N selected clips* [Ctrl+J]: select two or more pieces (with [Ctrl] and a click, or the rectangle) and they become one clip, from the first piece to the last. Clips in between come in too, and gaps stay silent. On a MIDI track all the notes go into the new clip, and loops become real notes. On an audio track Sol DAW writes a new WAV in the song's *Audio* folder, with the volume and fades of the pieces inside; the original files are never touched. With pieces on several tracks, each track gets its own clip. One [Ctrl+Z] brings the pieces back.
+- *Select from here to the end* and *Select only this clip*: see *Several tracks together* above.
+
+The keys work when the tracks view is the active one, that is the one with the red border: one click on it is enough. [Ctrl+Z] undoes and [Ctrl+Y] redoes, for the whole song.
+
+> *Try it:* make a clip with a four-note pattern, then press [Ctrl+D] three times. You have four identical bars, ready to change one by one.
+
+## Moving around the song
+- The mouse wheel scrolls the tracks up and down.
+- [Shift] and the wheel scrolls back and forth in time.
+- [Ctrl] and the wheel zooms in or out, at the mouse position.
+- *Zoom with the mouse, as in Ableton*: hold the left button on the bar ruler at the top and drag *down* to get closer, *up* to see more of the song; dragging left and right moves along the song. You can zoom out until more than 400 bars fit on the screen.
+- *Show the whole song*: right-click on the ruler → *Show the whole song*: the zoom that shows everything, from the start to the end of the last clip.
+- *Playing from a point*: click on the bar ruler at the top. The line goes there: Play starts from there and Stop returns there (while playing, it jumps there). The point is free; with [Shift] it goes to the start of the bar. A small violet triangle on the ruler marks it. The two buttons next to *Play* send it exactly to the start of the song (1.1.000, no zooming needed) and to the end of the song (the end of the last clip, or of the video if it ends later); also with [Home] and [End], and from the right-click menu on the ruler: *Go to the start of the song*, *Go to the end of the song*. With the loop on, from a point after the end of the loop the song plays straight on. Recording without count-in starts from there; with count-in, from the start.
+- *The loop*: on the ruler it's the red zone. Grab its left or right edge (the ↔ arrow appears) and drag it: the loop starts or ends there, on the bar; with [Shift] on the beat. The number of *bars* at the top updates by itself. Also from the right-click menu on the ruler: *Loop starts here*, *Loop ends here*.
+
+## Song structure
+The structure is a map of your song: a thin lane under the bar numbers, with its parts one after the other (Intro, Verse, Chorus, Drop...) as coloured blocks. It's only a reference: it never moves anything in your tracks. Sol reads it too: ask "help me with the bridge" or "the second drop is too empty" and Sol knows which bars you mean.
+- *Open it*: right-click on the bar numbers → *Show song structure*. The first time, choose what kind of song it is, because the parts change with the style:
+  - *Song* (pop, rock, ballad, funk): Intro, Verse, Pre-Chorus, Chorus, Post-Chorus, Bridge, Solo, Outro. Templates *Pop*, *Rock*, *Ballad*, *Synthwave* (sung, with the solo before the last chorus).
+  - *Electronic* (techno, house, EDM, drum and bass, IDM, synthwave): Intro, Groove, Build-up, Drop, Breakdown, Break, Solo, Outro. Templates *Techno*, *House*, *EDM*, *Liquid DnB*, *IDM*, *Synthwave* (instrumental: the lead theme as the drop, a pad breakdown, the solo).
+  - *Hip-hop* (rap, trap, R&B): Intro, Verse, Pre-Hook, Hook, Bridge, Interlude, Outro. Templates *Rap*, *Trap*, *R&B*.
+  - *Free*: every part name together, no templates.
+  Each style lets you start *Empty* (you add the parts) or with one of its templates.
+- *The colours* say the role of a part, in any style: the peaks (Chorus, Drop, Hook) red, the parts that tell the story (Verse, Groove) green, the ones that rise (Pre-Chorus, Build-up, Pre-Hook) amber, the contrasts (Bridge, Breakdown, Break, Solo, Interlude) violet, the start and the end blue. The part that is playing has a violet line on top.
+- *Notes*: click on a part (for example the Intro) and a small sheet opens where you write ideas and things to remember. Click outside it (or press Esc) and it closes: nothing shows any more, except a small ✎ next to the name of the parts that have notes. Also from right-click → *Notes...* The notes are saved with the song, and Sol reads them too.
+- *Moving*: drag a block to move it, drag its left or right edge to make it longer or shorter. Always whole bars, and a part never goes over its neighbours. *Double-click* a part: the loop goes on it.
+- *A part that comes back* is numbered by itself: Chorus, Chorus 2, Chorus 3.
+- *Right-click on a part*: *Notes...*, *Rename...* (any name you like, for example "Drop with violin"), *Change to* (another part), *Colour* (or *By its role*), *Loop this part*, *Play from here*, *Duplicate part* (the copy goes right after it and the following parts move on), *Delete part*, *Hide the structure*.
+- *Right-click on an empty spot of the lane*: *Add a part here*, *Fill with a template* (it replaces the parts, after asking), *Style* (change the style: the parts stay, the menus change), *Remove all the parts*, *Hide the structure*.
+- *Click on STRUCTURE* (on the left): change the style or hide the lane. The structure is saved with the song, open or closed.
+
+> *Try it:* right-click on the bar numbers → *Show song structure* → *Electronic* → *Techno template*. Then double-click the *Drop*: the loop goes on it.
+
+## Tempo changes
+The tempo of a song doesn't have to stay the same: it can jump (from the chorus on, 128 instead of 120) or slow down little by little (a ritardando at the end). The tempo changes live in the *TEMPO* lane, at the bottom of the tracks view, under all the tracks: it stays there when you scroll the tracks, far from the video.
+- *Open it*: right-click on the bar numbers → *Show the tempo lane*, or right-click on the BPM box. A red line shows the tempo all along the song; on the left you read the tempo at the start and how many changes there are.
+- *Click on the lane*: a new tempo change, right there. Keep the button pressed and drag: up and down the BPM change, and you see the number while you drag. The tempo gets there gradually from the point before (a ramp), like the other automations; for a sudden change, right-click on the point → *Jump to this tempo*. A click on the red line puts a point on it, at the tempo that is there.
+- *A slow-down from bar 13 to bar 15*: click on the line at bar 13 (a point, nothing changes yet), then click at bar 15 and drag down: from 13 to 15 the song slows down little by little.
+- *Drag a point*: up or down for the BPM, sideways to move it (hold [Shift] to stop on the sixteenths). The first point is the tempo at the start: it moves only up and down.
+- *Drag the line* between two points (press on it and move): that whole part of the song gets faster or slower.
+- *Double-click a point*: it goes away. On the first point (the tempo at the start) a double-click lets you type the tempo; for the others, right-click → *Type the tempo...*.
+- *Right-click on a point*: *Type the tempo...*, *Reach it gradually* (from the point before the tempo slides there, beat after beat) or *Jump to this tempo* (the tempo changes at once at that point, a step), *Remove this tempo change*, *Undo*, *Redo*, *Hide the tempo lane*.
+- *Taller lane*: drag its top edge up. The height is saved with the song.
+- *Right-click on an empty spot of the lane*: *Add a tempo change here*, *Remove all tempo changes* (the tempo at the start stays), *Undo*, *Redo*, *Hide the tempo lane*.
+- *The BPM box*: with tempo changes it says *AUTO* and shows the tempo where you are, changing while the song plays. If you change it, the whole line moves up or down by the same amount.
+
+What follows the tempo: MIDI notes, Sol Drum and the Sol Sequencer, the metronome, the effects in time with the song (Delay, Gate, Auto Filter...). Audio clips placed *As it is* start at their bar and then play at their natural speed: a voice or a guitar never gets deformed. A loop that *follows the song tempo* follows the whole curve: over a ramp or a jump Sol DAW remakes the clip along the tempo, so every hit stays on its beat (drums) and the sound speeds up or slows down gradually without changing pitch (bass, synth, vocals). While it works the clip name says *fitting to tempo...* and it plays as before; a moment later it switches by itself. Only the clips over a tempo change are remade; the others are fitted to their tempo as always.
+The bars stay where they are; it's the seconds that bend. If the timecode is on the ruler, you see it: where the song is faster, a second covers fewer bars. The {video|video} never moves: it lives in seconds, and the bars move under it. Its guide audio stays glued to the pictures.
+
+MIDI files carry the tempo changes too: when you import or drop a .mid file that has several tempos, *How do I place...?* also offers *Take the file's tempo changes*: they go into the TEMPO lane from the bar where the file starts. File → *Export MIDI...* writes them into the file (see {Songs|songs}).
+
+*A bar on a video cut.* With a {video|video}, a bar can land exactly on a scene cut, so the music hits with the picture. Right-click on the amber cut in the PICTURE lane (or on the bar numbers → *Land bar ... on the nearest video cut*): the menu says which bar is nearest and how late or early it arrives, then offers *Land bar ... on the cut*, *over 1 bar*, *over 2*, *over 4 (gentle)* or *over 8 bars (very gentle)*, each with the tempo it needs. Sol DAW changes the tempo only for those bars before the cut (two jumps in the TEMPO lane), the bar falls exactly on the cut, and then the tempo goes back to what it was. The video never moves. *Undo* in the TEMPO lane menu takes it back, and the points can be moved by hand like any other.
+
+> *Try it:* right-click on the bar numbers → *Show the tempo lane*. Click on the line at bar 5: a point appears. Then click at bar 9 and drag up to 128. Play from bar 3: from bar 5 the song speeds up little by little until bar 9.
+
+## Moving tracks
+Drag a track name up or down: a red line shows where it will go. Or right-click on the name → *Move track* → *To the top*, *Up one*, *Down one*, *To the bottom*. Dropped among the tracks of a group, it joins the group; moved out, it leaves it.
+
+## Recording audio
+To record a voice, a guitar, a synth or a drum machine from the audio interface:
+1. In {Settings|settings} → Audio choose the *Input* interface (only once).
+2. On the audio track click the input button (at first *1+2*) and choose where the sound comes in from: a single input (*mono*, for a voice or a guitar) or a pair (*stereo*, for a synth or a drum machine).
+3. Arm the track with the dot. The small bar to the right of the name shows how much sound comes in: set the knobs on the interface. For a precise reading look at the channel in the {Mixer|mixer}: it shows the peak in dB and the right zone, from -15 to -10 dB.
+4. Press [R]. After the count-in (if it's on) a red clip is born on the track and grows, with the waveform of what comes in. [R] or [Space] to finish: the clip becomes an audio clip like the others. One [Ctrl+Z] removes it.
+
+The file is a 24-bit WAV in the song's *Audio* folder, with the track's name. Sol DAW removes the interface latency by itself, so what you play lands in time with what you hear.
+
+With *Loop* on, recording goes on pass after pass: the clip is the *last* pass, so you can try again until you like it and stop after the good one. The other passes stay in the file and are the *takes*.
+
+## Takes
+A clip recorded with the loop remembers all the passes. At the top right of the clip, in green, it says for example *take 4/4*, with arrows:
+- *‹* and *›* switch to the previous or next pass, even while the song plays: listen and choose the best;
+- right-click on the clip: the list of takes, with a tick on the one playing, and *Keep only this take* (the arrows disappear and the clip goes back to normal; the file doesn't change).
+
+Every change can be undone with [Ctrl+Z]. If the clip was shortened from the left, it stays shortened with the other take too; the end, however, goes back to the end of that pass. A clip recorded without the loop has only one pass: no arrows.
+
+## The tuner
+From the input button of an audio track → *Tuner...*, or from the *View → Tuner* menu (it listens to the selected audio track, or the first one). A small window opens that listens to that track's input, even if it isn't armed:
+- the big *note* (A, C#...) with the small octave next to it;
+- the *needle*, from -50 to +50 cents: to the left you're flat, to the right sharp. It's *green* when you're within 5 cents (in tune), orange otherwise;
+- the exact *cents* and *Hz*;
+- *A = 440 Hz*: with *−* and *+* you change it from 430 to 450 Hz (for example 432 or 442), if you tune with other instruments;
+- *Silent while tuning*: if you were monitoring the input, while you tune you don't hear it from the speakers.
+
+The A and the silence are remembered. Play one string at a time and let it ring: the note stays for a moment afterwards, then disappears. Close it with the X.
+
+In the input menu there is also *Monitor the input*: you hear what comes into the track, with its effects and its volume (the button lights up). Going through the computer it arrives with a small delay: for singing the interface's direct monitoring is often better, if it has one.
+
+## Convert an audio track to MIDI
+Right-click on the name of an audio track → *Convert to MIDI*, then choose:
+- *Drums*: the hits become notes for {Sol Drum|drum} (kick, snare, hi-hat...);
+- *Melody*: a single-voice sound (bass, synth, voice) becomes notes for {Sol Synth|synth};
+- *Harmony*: the chords of a pad or a synth progression, for {Sol Synth|synth}.
+
+Below it a new MIDI track is born, in the same colour, with a clip of notes over each audio clip: same place, same length, the notes of what the clip plays. The hits stay where you played them (they aren't moved onto the beats). The audio track stays as it is: lower it or mute it if you only want to hear the MIDI. To recognise the notes Sol DAW uses the same ear as when you convert an audio file (see below).
+
+## Recording from the MIDI keyboard
+Arm the track with the dot and press [R] (or *Rec*). If you start from stop with *Count-in* on, you first hear two bars of metronome; if the song is already playing, it records straight away. Play: the notes go into the clips already at that point, otherwise into new clips. [R] again stops recording and the music goes on; [Space] stops everything. A single [Ctrl+Z] removes the whole recording.
+
+With *Loop* on, recording goes round the same bars and every pass adds the new notes to the previous ones: you can play the left hand on the first pass and the right on the second. While recording, you can look at the notes but not change them.
+
+## From the Library
+Drag onto the tracks:
+- an instrument or a preset: it changes the track's sound. If you drop it below the last track, a new one is born;
+- an audio file (wav, mp3...): on an audio track it becomes a clip; elsewhere Sol DAW asks you what to do with it, see just below;
+- a MIDI file: it becomes a clip from the bar where you drop it.
+
+## Convert an audio file to MIDI
+When you drop an audio file on a track (or open it from the Library, or with right-click → *Convert to MIDI...*), Sol DAW listens to it for a moment and asks *What do I do with...?* It also tells you what it sounds like, for example *Sounds like drums, about 124 BPM*, and marks the choice it recommends. You decide:
+- *Play it in Sol Sampler*: the sound goes into the track's {Sol Sampler|sampler}, as a sample.
+- *Drums*: it finds the hits and recognises them (kick, snare, closed and open hi-hat; toms and other hits on a separate pad) and writes them for {Sol Drum|drum}, in a clip that opens in the {Tracker|tracker}.
+- *Melody*: the notes of a single-voice sound (a bass, a synth lead, a voice) for {Sol Synth|synth}, in a clip that opens in the {piano roll|pianoroll}. It hears when the pitch changes and when a note starts again, even the same one (the repeated notes of a bassline). With several sounds together it takes the loudest.
+- *Harmony*: the chords of a pad or a synth progression, for {Sol Synth|synth}, in the {piano roll|pianoroll}. Beat by beat it looks for the major or minor chord that's closest and writes it with three notes near middle C, each in the inversion closest to the previous one (the way a keyboard player would play it). Sevenths and odd chords become the nearest chord.
+
+The clip starts at the beginning of the bar where you dropped the file. If Sol DAW understands the file's tempo, the rhythm adapts to your song's tempo: a 90 BPM loop, in a 120 song, still lands on the bars. And if in the file the kicks start a little late (an attack, a silence at the start), Sol DAW shifts everything just enough to put them on the beats. The file is never touched. If the track already has an instrument with a sound of yours, Sol DAW asks before changing it.
+
+Sol DAW recommends *Drums* if it mostly hears hits, *Melody* if it hears a single voice, *Harmony* if it hears several notes together. The recognition isn't perfect: it works well on clean loops (on a whole song with vocals and drums it gets more confused). Afterwards, fix in the Tracker or the piano roll any hits put on the wrong pad.
+
+> *Try it:* drag a bassline below the last track and choose *Melody*: a track with Sol Synth is born that plays the same notes. The sound is Sol Synth's: choose it yourself.
+
+> *Try it:* drag a drum loop from the Library below the last track and choose *Drums*. A track with Sol Drum is born that plays your loop with the 808 sounds.

@@ -1,0 +1,57 @@
+title: The reference track
+where: Bottom panel → Reference
+see: mixer, library, tracks
+
+A *reference track* is a song by an artist you like that you use as a yardstick: you listen to how its bass sounds, how bright its highs are, how wide its mix is, and you compare it with your song at the same point and at the same loudness.
+
+The reference doesn't go into your song and doesn't pass through the {Mixer|mixer}: the song only remembers where the file is on the computer, as with samples.
+
+## Adding it
+- Drag a song from the {Library|library} onto the *Reference* page of the bottom panel.
+- Or, in the Library, right-click on the song → *Use as reference*.
+- Or, on the Reference page, press *Choose...* (or *Change...* if there's already one).
+
+wav, mp3, flac, ogg and aiff are fine; of a song longer than 10 minutes only the start is read. *Remove* takes it out of the song, without touching the file.
+
+## A/B: listening to the comparison
+At the top, next to the position, there is the *A mine | B ref* button:
+- *A*: you hear your song, as always.
+- *B*: you hear the reference instead of your song, at the same point of the song.
+
+You switch from one to the other with a click or with [Ctrl+R], even while it plays: the switch takes a moment, without clicks. You always hear only one of the two. When stopped you always hear your song, so the MIDI keyboard keeps playing.
+
+## The starting point
+The reference follows your song: when your song is at bar 1, the reference plays from the point marked in red on its waveform. A click (or a drag) on the waveform moves that point: for example to the start of the chorus, if you want to compare your chorus with theirs. With *Loop* on, the reference repeats the same section too.
+
+The line moving on the waveform is the point that's playing.
+
+## Loudness matching
+A finished, mastered song is almost always louder than the piece you're working on, and the louder sound always seems "better". That's why Sol DAW measures how loud the reference is and how loud your song is while it plays (the last 30 seconds), and lowers the reference by the difference.
+
+Below the waveform you read by how much, for example *reference lowered by 6.4 dB*, with the two measurements in LUFS: it's the unit radio and Spotify use to measure loudness. Until your song has played, the loudness can't be matched: press Play.
+
+> *Try it:* set a song you like as the reference, move the red point to a full section, turn on the Loop and press Play. Then press [Ctrl+R] several times: listen first to the lows, then to the highs, then to how wide the stereo is. Where you hear the most difference, that's where there's work to do.
+
+## The measurements
+Below the waveform there are the measurements, always in pairs: the reference and, below, your song. The reference is measured in full, as soon as you add it; your song while it plays (the last 30 seconds), so press Play.
+- *Tempo*: the reference's estimated tempo and yours. If they differ, *use 126* sets your song to the reference's tempo.
+- *Key*: the reference's estimated key; yours comes from the notes you wrote (the {Sol Drum|drum} tracks don't count). A question mark means the estimate is uncertain.
+- *Stereo*: mono, narrow, medium or wide. How different the sound is between left and right.
+- *Dynamics*: very compressed, compressed, medium or open. How far the loudest hits stand above the average loudness: a lot of electronic music is compressed, that is always loud.
+
+The reference's tempo and key are *estimates*: on a regular song they're usually right, on an odd one they can be wrong. For example the tempo can come out half or double, and A minor is easily mistaken for C major, which uses the same notes.
+
+## The five bands
+The bars say how much energy there is in each frequency band, grey for the reference and red for your song:
+- *Sub*: the very low lows you feel in your stomach (below 60 Hz);
+- *Lows*: the kick and the bass (up to 250 Hz);
+- *Mids*: the body of synths and voices (up to 2000 Hz);
+- *Presence*: what brings a sound forward (up to 6000 Hz);
+- *Air*: the bright highs.
+
+Above the bars, when the difference is big (at least 3 dB), there's the number: *+5 dB* means your song has more energy there than the reference, *−5 dB* that it has less. It's the quickest way to find where frequencies crowd together: for example too many Mids and too little Air.
+
+> *Try it:* play your song for half a minute, then look at the bars. Where there's a +, try lowering the track that plays in that band, and listen again with [Ctrl+R].
+
+## What comes next
+The {AI|sol}, the teacher, already reads these measurements (together with the name of the artist you tell it) to help you compose and mix in the style you're after. The full spectrum, with your mix over the reference's, will come with the effects.

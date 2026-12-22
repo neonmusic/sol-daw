@@ -1,0 +1,74 @@
+title: Settings
+where: Settings menu (Ctrl+,)
+see: mixer, songs, getting-started
+
+The Settings window opens with [Ctrl+,] or from the Settings menu, which also takes you straight to a page. On the left there are the pages: *Audio*, *MIDI*, *AI*, *General* and *Plugins*. The choices apply right away and stay even when you close Sol DAW.
+
+## Audio
+- *Output*: the audio interface the sound comes out of, for example the UMC404HD.
+- *Input*: the interface the sound comes in from, to record audio tracks. On Linux the interface is often already held by the system (PipeWire): then Sol DAW goes through *PipeWire Sound Server* and tells you below. In that case you choose the real interface in the Linux Sound settings, under Input, with the volume at 100%.
+- *Sample rate*: how many samples per second, for example 48000 Hz. If you don't know what to choose, leave the one that's there.
+- *Buffer*: next to it you see the latency in milliseconds. The smaller it is, the quicker the keyboard responds, but the computer works harder. If you hear clicks or crackles, raise it.
+- *Inputs*: which inputs of the interface to turn on. You don't need to do it by hand: when an audio track chooses an input, Sol DAW turns it on by itself.
+- *Master on*: which outputs of the interface the song comes out of, for example 1-2 or 3-4.
+- *Test sound*: a short beep on the Master outputs, to know whether everything is connected properly.
+
+At the bottom you see the processor *Load* and the *Dropouts*: if the dropouts go up while you play, raise the Buffer.
+
+If your interface isn't there at startup (for example the UMC is unplugged), Sol DAW warns you and plays through the computer's one. Your choice stays saved: when you plug the interface back in and reopen Sol DAW, it goes back to it.
+
+## MIDI
+The connected MIDI keyboards, each with its own switch. An enabled keyboard plays the armed track, the one with the red dot. The small light blinks when notes arrive: if you press a key and the light doesn't come on, the keyboard isn't reaching the computer.
+
+A keyboard connected while Sol DAW is open appears in the list by itself.
+
+## AI
+Here you choose which AI answers in the {AI window|sol}, and you put its *key*.
+- *Service*: *Anthropic (Claude)*; *OpenAI format*, the "dialect" of ChatGPT that many other AIs speak too (Grok, Mistral, DeepSeek, OpenRouter, and Ollama, free on your own computer); or *Claude format, at another address*, for services that speak Claude's dialect. Each service remembers its own address, model and key.
+- *Address*: where the service answers, ending in /v1. With Anthropic it's fixed. With the OpenAI format, *Ready* has the addresses already written: choose one and it's done.
+- *Model*: the model that answers. *Refresh list* asks the service which models you can use (it costs nothing); you can also type the name. With Anthropic it starts on Claude Opus 5.5, the best for composing.
+- *Key*: paste it in the box, it saves by itself. *Show* displays it in full, to check it. *Get a key* opens the page of the service where you create it. Ollama doesn't need one.
+- *Test the key* asks the service whether it works. It costs nothing.
+- *Spending*: how much you spent this month and in total, in dollars, as Anthropic counts them (only with Anthropic and Claude Opus 5.5; the other services show it on their site).
+
+The keys stay only on this computer, each in a file only your user can read. When the AI works, the service receives the description of the song (notes, tracks, names), never the audio.
+
+> *Try it:* choose *OpenAI format*, press *Ready* and pick *Ollama* (if you have it installed), then *Refresh list*: your local models appear, and the AI works without a key and without paying.
+
+## General
+- *Songs folder*: where new songs go and which songs you see in the Library. *Change...* chooses another one; *Default* goes back to Music/Sol DAW.
+- *Auto-save*: how often Sol DAW makes the safety copy of the unsaved song (1, 2, 5 or 10 minutes). See {Songs and saving|songs}.
+- *Reopen the last song at startup*: if it's on, Sol DAW starts again from where you left off. It's off at first: Sol DAW starts from an empty song (after an error it asks whether to continue).
+- *Intro*: *Show the intro at startup* plays the short intro when Sol DAW opens (the logo bars dance on a sunrise made with Sol Synth, then the logo flies to its place). *Sound* turns its sound on or off. Help → *Play the intro* shows it again whenever you like.
+
+> *Try it:* open the Audio page and press *Test sound*. If you hear the beep, the output is right.
+
+## Plugins
+Sol DAW can use plugins made by others, in the *VST3* and *LV2* formats (the ones used on Linux). This page finds them.
+- *Folders to look in*: where Sol DAW looks for plugins. At first these are the usual folders (~/.vst3, /usr/lib/vst3, ~/.lv2, /usr/lib/lv2 and similar). *Add folder...* adds another one, *Remove folder* takes away the chosen one, *Usual folders* goes back to the usual ones. Right-click the list for the same commands.
+- *Scan for plugins*: looks in the folders and tries each new or changed plugin. Each plugin is tried on its own, outside Sol DAW: if one crashes or takes more than a minute, it is *skipped* (its line is red, with the reason) and Sol DAW stays open. While it scans, the button becomes *Stop scan*. Plugins already seen are not tried again, so the next scan is quick.
+- The list shows every plugin with its *Name*, *Maker*, *Format*, *Kind* (instrument or effect) and *State*. Right-click a plugin: *Hide from menus* (it stays in the list but you won't see it when you choose an effect or an instrument), *Scan again*, *Show in folder*. *Scan everything again* tries all of them, also the skipped ones.
+- A plugin removed from its folder leaves the list at the next scan.
+
+### Using a plugin on a track
+The bottom panel has a *Plugins* page, next to *Effects*. It shows the plugins of the selected track, left to right in the order the sound goes through them. The sound of the track goes through its plugins *first*, then through the Sol DAW effects of the *Effects* page.
+- *+ plugin* (top right), or right-click the empty space: choose a plugin from the list (or *By maker*). Its window opens at once. At the bottom of the same menu, under *Synths*, there are the plugin synths (Surge XT, OB-Xd...): choosing one there makes it the instrument of the track, as from the Instrument page.
+- Each plugin is a box with its name, maker and format, the on/off button and *Open*. *Open* (or a double-click on the box) opens the plugin's window: on top a Sol DAW strip with *Bypass*, the plugin's own *Presets* and its latency, below the plugin as its makers drew it.
+- Right-click a plugin: open its window, bypass it, move it left or right, add another plugin after it, copy it with its settings and paste it on another track, remove it.
+- The plugins and their settings are saved in the song. If you open the song on a computer where a plugin is not installed, its box is red and dashed (*missing*): the sound passes through unchanged and its settings stay in the song. Install the plugin, scan again, then right-click the box → *Try loading it again*.
+
+> *Try it:* install a free plugin (for example Surge XT or Dragonfly Reverb), open this page and press *Scan for plugins*.
+
+### A plugin synth as the instrument
+A MIDI track can be played by a synth made by others (for example Surge XT or OB-Xd) instead of a Sol DAW instrument.
+- In the *Instrument* page of the bottom panel, press *Plugin* (after Sol Pad) and choose the synth. The same list is in the track's right-click menu → *Instrument* → *Plugin*.
+- The synth's window opens at once. The Instrument page then shows its name and *Open the plugin window*; a double-click on the track's instrument button opens it too.
+- The notes of the clips, the Tracker, Sol Sequencer and your MIDI keyboard play the synth. Its sound then goes through the track's Plugins, Effects and Mixer like any other instrument.
+- The synth and its settings are saved in the song. On a computer where it is not installed the track stays silent and says so in the Instrument page; its settings stay in the song.
+
+### Automating a plugin
+The knobs of the plugins (the synth of the track and the plugins of its Plugins page) can have automation lanes in the Tracks view, like the Sol DAW effects.
+- In the plugin's window press *Automate*. On top there is the *last touched* knob: move a knob in the plugin, then press *Automate* and choose it. *Write it by moving the knob* opens the lane ready to write: press Play and move the knob.
+- Below there are all the knobs, in groups of 40 (Surge XT has more than 700).
+- The same knobs are in the track's automation menu, each plugin in its own submenu.
+- If a plugin is slow and says so (latency), Sol DAW waits for it: the other tracks are delayed by the same amount and everything stays in time. The plugin window shows its latency.

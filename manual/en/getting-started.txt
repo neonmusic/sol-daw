@@ -1,0 +1,45 @@
+title: Getting started
+where: The whole window
+see: tracks, tracker, drum, shortcuts
+
+Welcome to Sol DAW. In this chapter you make your first song from start to finish: a track, a clip, a few notes, play and save. It takes five minutes.
+
+When Sol DAW opens, a short intro plays: a few calm seconds while a violet glow rises, then the bars of the logo dance on a sunrise made with Sol Synth, settle into the sun and fly to the top of the window. A click or any key skips it; to turn it off, see {Settings|settings}, General.
+
+## How the window is laid out
+- *At the top* there is the menu bar (File, Edit, View, Settings, Help) and, below it, the transport: the start button, Play, the end button, Rec, the tempo in BPM, the metronome, the Loop and the position.
+- *On the left* there is the {Library|library}: instruments, presets, songs and your sample folders.
+- *In the middle* there is the {tracks|tracks} view: the names on the left and the clips on the timeline.
+- *At the bottom* there is the panel with its pages: Notes ({piano roll|pianoroll}), {Tracker|tracker}, Instrument, Effects, {Mixer|mixer} and {Reference|reference}.
+
+The part you clicked last has a red border: that's where keys like [Del] or [Ctrl+D] go.
+
+## 1. A track with an instrument
+Every new song starts with a track. To add another one press [Ctrl+T], or right-click a track name and choose *New MIDI track*. Every track has its own instrument. A new MIDI track starts without one (the first track of a new song too): it stays silent, the button in the track name shows a *+*, and the *Instrument* page of the bottom panel shows the row of instruments with nothing lit and empty space below. Choose one there, or click the *+*. (Songs you already have, imported MIDI files and templates keep their instrument.)
+
+To change it, open the *Instrument* page of the bottom panel and click *Sol Synth*, *Sol Sampler* or *Sol Drum* in the row at the top (the lit one is the track's instrument; none lit: the track has no instrument yet). Or right-click on the track name → *Instrument*, or right-click the button with the wave in the track name. You can also drag an instrument or a preset from the Library, Instruments section, onto the track.
+
+## 2. A clip
+Notes live inside *clips*. Double-click a track, on an empty spot of the timeline: a one-bar clip is born and opens in the bottom panel. To make it longer, drag its right edge.
+
+## 3. The notes
+In the bottom panel choose the Notes page or the Tracker page.
+- In the *piano roll* (Notes) you draw notes with the mouse.
+- In the *Tracker* you type them with the computer keyboard: press [Esc], then [Z] [X] [C] and the other letters play like a piano.
+
+> *Try it:* double-click the first track, open the Tracker page, press [Esc] and play [Z], [C], [B]. You have written C, E and G, one note per row.
+
+## 4. Listen
+Press [Space] for Play and Stop. Turn on Loop in the top bar to repeat a section (the red zone on the ruler: its edges can be dragged), and Metronome if you want the click. The metronome is always off when a song opens: you turn it on by hand.
+
+Do you have a MIDI keyboard? Arm the track with the dot in its name: the keyboard plays that track's instrument, and [R] records.
+
+## 5. Save
+Press [Ctrl+S]. The first time it asks for a name; the song goes into the songs folder (at first Music/Sol DAW, you change it in Settings, General page). Every few minutes Sol DAW also makes a safety copy by itself.
+
+The songs you opened recently are in File → Open recent.
+
+## When you don't know how to do something
+- Press [F1]: this manual opens, already at the chapter of the part you're using.
+- Hold the mouse still over a button: a short explanation appears.
+- All the keys are in Help → {Keyboard shortcuts|shortcuts}.

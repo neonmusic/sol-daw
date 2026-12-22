@@ -1,0 +1,47 @@
+title: Sol Sampler
+where: Track instrument → Sol Sampler
+see: drum, library, tracker
+
+Sol Sampler plays an audio sample (wav, aiff, flac, ogg or mp3) on the keyboard: every key plays it higher or lower. It can also cut a drum loop into *slices*, one per key.
+
+## Giving the Sampler a sample
+- Drag a sample from the {Library|library} onto a track and choose *Play it in Sol Sampler*: the track switches to Sol Sampler with that sample.
+- Or drag it onto the Sampler's waveform, or use *Change...*.
+
+The song remembers where the file is, it doesn't copy it: if you move or delete it, a warning appears when you open the song and the Sampler is silent.
+
+## The three modes
+- *Classic*: plays while you hold the key. With *Loop* on it repeats the stretch between the two red lines.
+- *One shot*: plays to the end even if you release the key. For drum hits and effects.
+- *Slices*: the sample is split into pieces, one per key from C-3 upwards.
+
+## The waveform
+- Drag *Start* and *End* to choose the part that plays.
+- In Classic, with Loop on, the two red lines say where the loop starts again.
+- *Reverse* plays the sample from the end to the start.
+- Zoom with [−], [+] and *All*, or [Ctrl] and the mouse wheel on the spot you care about. The small bar below scrolls.
+
+## The knobs
+- *Root note*: the note that plays the sample at its real pitch. At first it's C-4.
+- *Volume*, *Semitones* and *Cents* (the small pitch corrections).
+- *Attack*, *Decay*, *Sustain* and *Release*: the envelope, as in {Sol Synth|synth}.
+- *Cutoff* and *Resonance*: a filter that removes the highs; resonance makes the cutoff point "sing".
+- *Vel → vol*: how much the strength of the note changes the volume.
+
+Double-click on a knob: it goes back to its starting value.
+
+## Slices
+Choose *Slices*. Then, in *Split*:
+- *By hits*: one slice for every hit found in the sample. The *Sensitivity* knob decides how many: the higher it is, the more hits it finds, even the soft ones.
+- *4*, *8*, *16* or *32*: equal parts. Perfect for loops in time.
+
+The red lines are the cuts: drag them to move them; double-click adds or removes a slice. The first slice plays with C-3, the second with C#3, and so on.
+
+*To the end*: if it's on, every slice plays whole even if you release the key. If it's off, releasing the key or an *OFF* in the {Tracker|tracker} stops it.
+
+*Clip from slices* puts on the track a clip that plays the slices in order, at the song tempo, and opens it in the Tracker. From there you change the order of the hits however you like.
+
+> *Try it:* drag a drum loop, choose Slices, Split into 16, then *Clip from slices*. In the Tracker swap a few slices: the loop has become a new beat.
+
+## Presets
+*Save preset* saves the whole sound, sample included. You find it in the Library, Instruments section, inside Sol Sampler.

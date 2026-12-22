@@ -1,0 +1,28 @@
+// The manual index: "# Group", then one line per chapter "id | Title".
+// The chapter is the file id.txt in this folder; if it's missing, the chapter is still to be written (in grey).
+
+# To begin
+getting-started | Getting started
+songs | Songs and saving
+
+# Writing music
+tracks | Tracks and clips
+pianoroll | Piano roll
+tracker | Tracker
+sequencer | Sol Sequencer
+video | The video track
+
+# Instruments
+synth | Sol Synth
+sampler | Sol Sampler
+drum | Sol Drum
+pad | Sol Pad
+
+# AI
+sol | AI, the teacher
+
+# The rest
+mixer | Mixer
+reference | Reference
+library | Library
+settings | Settings

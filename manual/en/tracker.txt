@@ -1,0 +1,83 @@
+title: The Tracker
+where: Bottom panel → Tracker
+see: pianoroll, drum, getting-started, shortcuts
+
+The Tracker shows the open clip as a column of rows running from top to bottom. Every row is a step of time; every cell says which note plays, how loud, with how much delay and with which effect command (FX).
+
+They are the same notes as in the {piano roll|pianoroll}: what you change here you also see there, and vice versa. Every clip remembers whether you opened it in Notes or in Tracker.
+
+## How to read it
+- On the left there is the bar and beat of the row, for example *3.2* (bar 3, beat 2).
+- Every note column has three parts: *Note* (for example C-4), *Vel* (how loud, from 1 to 127) and *Dly* (the delay).
+- A note plays until the next note in the same column, or until an *OFF*.
+- While the song plays, the playing row lights up and the view follows it.
+
+At the top choose the *Step*, that is how long one row is: 1/8, 1/16 or 1/32. With 1/16 a bar is made of 16 rows.
+
+## Moving around
+- [Arrows] up and down: one row. Right and left: Note, Vel, Dly and then the next column.
+- [Page Up] and [Page Down]: a whole bar.
+- [Home] and [End]: the start and the end of the clip.
+- A click on a cell brings the cursor there. The mouse wheel scrolls, with [Shift] it scrolls sideways.
+
+## Writing notes
+Press [Esc] (or the Write button): the border turns red and the computer keyboard plays like a piano. Press [Esc] again to go back to just looking.
+
+- The bottom row starts from C: [Z] [S] [X] [D] [C] [V] [G] [B] [H] [N] [J] [M] are C, C#, D, D#, E, F, F#, G, G#, A, A#, B.
+- The top row is the octave above: [Q] [2] [W] [3] [E] [R] [5] [T] [6] [Y] [7] [U].
+- [A] writes *OFF*: the previous note stops there.
+- [Del] clears the cell.
+- After every note the cursor goes down one row, so you write one after the other.
+
+The *Octave* at the top, with [−] and [+], says where the C of [Z] is. At first it's 4: [Z] is C-4, middle C.
+
+> *Try it:* open an empty clip, press [Esc] and play [Z], [C], [B]. You have written C, E and G, one note per row. Then press [Space] and listen.
+
+## Velocity and delay
+Bring the cursor onto *Vel* or *Dly* with the arrows and type the number, one digit at a time: [8] and then [0] make 80.
+- *Vel* goes from 1 to 127: the higher it is, the louder the note.
+- *Dly* goes from 0 to 99 and moves the note a little later, in hundredths of a row. It's for swing and for "human" notes, not all perfectly precise.
+
+## The FX column: effect commands
+Next to *Dly* every column has *FX*, in violet: a letter and two numbers that make the note do something special, like in the classic trackers. Right-click on a cell and choose the command from the menu, or press *FX list* in the Tracker bar: it lists every command with an example, and a click on one writes it in the cell under the cursor (you don't need to remember the letters). Or bring the cursor onto *FX*, with writing on, and type the letter and then the numbers. The line under the grid says in words what the command under the cursor does.
+
+- *R* Repeat: the note plays several times inside its row, for rolls and ratchets. *R04* = 4 hits.
+- *V* Volume fade: while it plays, the note's volume goes slowly to the number, from 00 (silent) to 99 (full). It goes down or up: *V00* on a long pad is a fade out.
+- *C* Cut: the note stops early. *C50* = it stops at half the row (short, dry hi-hats).
+- *%* Chance: the note plays only some of the times. *%50* = half of the times; every loop of the clip picks again.
+- *A* Arpeggio: the note jumps quickly between itself and two notes above. *A37* = +3 and +7 semitones, a minor chord; *A47* a major one.
+These work on one hit only, made for drums: with {Sol Drum|drum} and {Sol Sampler|sampler} (a sliced break too). *U* and *D* also work with {Sol Synth|synth}.
+- *B* Backwards: this hit plays reversed. *B00*.
+- *O* Offset: the sound starts from a point. *O50* = from half of it, the classic jungle trick on breaks.
+- *U* Slide up and *D* Slide down: the hit goes up or down while it plays. *D12* = the 808 kick that "falls" an octave.
+- *Y* Rising roll: like *R*, but every hit is a semitone higher. *Y08* = 8 hits rising, the rush before the drop.
+- *P* Pan: this hit to the left or right. *P00* = left, *P50* = centre, *P99* = right.
+- *F* Filter: this hit darker. *F20* = very dark; *F99* = as it is.
+- *X* Crush: this hit dirty, few bits, like the old machines. *X40*; *X99* = very dirty.
+- *Q* Gate: the hit switches on and off inside its row, a stutter. *Q06* = 6 times.
+
+For the pitch of synths too ({Sol Synth|synth}, and drums and samples as well):
+- *G* Glide: the note starts from the pitch of the note before in its column and slides to its own. *G50* = it gets there at half the note; *G10* almost at once, *G99* at the end.
+- *W* Vibrato: the note wobbles. The first number is the speed, the second the depth: *W46*. It comes in slowly and follows the tempo of the song.
+
+Every hit carries its own effect: when two snares play together, only the one with the command changes. They mix well with the others: a roll with *R08* and, on the next row, the same snare with *B00*; a break sliced with *O* and *%* that changes groove at every loop.
+
+- *T* Song tempo: from this row the whole song plays at that tempo. *T090* = 90 BPM. It's a point in the TEMPO lane of the {tracks|tracks} view (it opens by itself): you can see it there, make it a ramp for a slow-down, and Undo it there. T works on any row, even without a note.
+
+The commands go on a note (only T doesn't): on an empty cell write the note first. [Del] on *FX* clears only the command; the note stays. R, C and A work inside the row as long as it was when you wrote them (1/8, 1/16 or 1/32). The commands are saved with the song; R, V, C, % and A work with every instrument. The notes look the same in the piano roll: you hear the effect when it plays, and *Export MIDI* writes it as you hear it.
+
+> *Try it:* on a Sol Drum clip, put a snare on a row, right-click its *FX* and choose *Repeat*: *R04* plays a quick roll. Then write *T* on the last row of the clip: the song slows down there.
+
+## Several notes together: the columns
+A chord needs several columns, one per note. The *+ Column* button adds one, *− Column* removes the last one if it's empty.
+
+The MIDI keyboard also writes into the Tracker, with writing on: if you play a chord, the notes go into the neighbouring columns by themselves.
+
+At the top of every column there are *M* (mute) and *S* (solo), to hear a column alone or silence it.
+
+## With Sol Drum
+On a track with {Sol Drum|drum} the Tracker writes the pad name instead of the note: *KCK* for the kick, *SNR* for the snare, *CHH* for the closed hi-hat.
+
+The pads start from C-2. Set the Octave to 2: then [Z] is the kick, [X] the snare, [D] the clap, [G] the closed hi-hat and [J] the open one.
+
+> *Try it:* on a Sol Drum track, Octave 2 and Step 1/16. Write [Z] on rows 1, 5, 9 and 13 and [X] on 5 and 13: it's a straight beat, ready to listen to.

@@ -1,0 +1,158 @@
+title: Sol Sequencer
+where: Bottom panel → Sequencer
+see: drum, synth, tracker, tracks
+
+Sol Sequencer is the classic step sequencer with squares. Every row is a sound (a pad of {Sol Drum|drum}) or a note of the scale (with {Sol Synth|synth} and {Sol Sampler|sampler}); every column is a step. A lit square plays.
+
+Every MIDI track has its own. When it's on, it plays the track's instrument together with the clips, always in time: the pattern starts at bar 1 and goes round and round as long as the song plays.
+
+## Turning it on
+- Light the first square: the sequencer turns itself on.
+- The *On* / *Off* button at the top turns it on and off. Off, the squares stay where they are, silent.
+
+## The two views
+The view changes by itself with the track's instrument:
+- *Drum view* (Sol Drum): one row per pad, with its name and colour. Kick at the top.
+- *Notes view* (Sol Synth, Sol Sampler): one row per note of the scale, the highest at the top. The root notes are brighter. Since the rows are only the notes of the scale, you can't play a wrong note.
+
+Several squares in the same column play together: in the Notes view that's a chord.
+
+## Lighting the squares
+- A click lights a square, another click turns it off.
+- Dragging with the button held down lights (or turns off) all the squares you pass over.
+- A click on a row's name lets you hear its sound.
+- *M* silences a row, *S* leaves only the rows with S playing.
+
+## Velocity, Gate, Chance, Repeat and Nudge
+The buttons at the top choose what the squares show:
+- *Note*: lit or off.
+- *Velocity*: how hard each note plays (1 to 127). The square fills from the bottom.
+- *Gate*: how long each note lasts, as a part of the step. The square fills from the left.
+- *Chance*: how often the note plays. At 50% it plays one time out of two, so the pattern breathes and changes by itself. In the Note view a square with Chance below 100% has a dark corner.
+- *Repeat*: how many hits in the step, from 1 to 8 (the "ratchets"). ×2 and ×3 on a hi-hat make the classic rolls of trap and techno; ×4 on the last snare before a drop is a little build-up. In the Note view the square has thin lines dividing it.
+- *Nudge*: a little earlier or later than the step, up to half a step. A snare a bit late sounds lazy and human; a hi-hat a bit early pushes forward. Here you drag the square left (earlier) or right (later). In the Note view a white mark at the top shows where it moved.
+
+In Velocity, Gate, Chance and Repeat mode drag a lit square up (more) or down (less). A double-click brings it back to its start value. The values are also in the right-click menu of the square.
+
+In every mode a click lights a square or turns it off, just like in *Note*. Click and drag instead changes its value: on an empty square it lights it and sets the value straight away.
+
+Chance is not blind luck: the same song always plays the same way, so what you hear is what you export.
+
+## Patterns, steps and pages
+- *A* to *H* are eight patterns. A click chooses the one that plays. The letters of the patterns with something lit are red.
+- *Steps* says how many steps the pattern has, from 1 to 64. Odd lengths like 3, 5 or 7 go round against the bar: polyrhythms for techno and minimal.
+- The grid shows 16 steps at a time: with more steps use the *Page* buttons. With *Follow* on, the page follows the step that plays.
+- *Rate* says how long a step is: from 1/4 to 1/32, triplets too.
+- *Swing* makes the even steps arrive a little late, like a shuffle. At 50% it's straight.
+
+While the song plays, the column that plays lights up violet.
+
+## The scale
+In the Notes view the scale button (for example *A minor*) chooses the root and the scale: major, minor, the modes, the pentatonics, blues, or chromatic for all the notes.
+
+Changing it, the lit notes follow: the same melody moves into the new scale. From A minor to A major the C becomes C#; changing the root, the whole melody moves.
+
+## Poly, Mono and Chord
+The button next to the scale (Notes view) says how the lit squares play:
+- *Poly*: every lit square plays. Several in the same column make a chord.
+- *Mono*: one note per step, like an old bass synth. Lighting a square turns off the others in its column; if a column already has more than one, the highest plays.
+- *Chord*: every lit square plays a whole chord of the scale built on it: *Triad* (three notes), *Seventh* (four), *Fifth* (the power chord, two notes) or *Octave*. The other notes of the chord are shown as outlined squares. One square per step and you have the chords of the song: in A minor, A, F, C and G on the first step of every bar.
+
+## Chain: patterns one after the other
+The *Chain* button at the top plays the patterns one after the other: for example *A A A B*, three bars of the groove and one with the fill. Every pattern plays all its steps, then the next comes, and at the end it starts again.
+- *Add at the end* adds a pattern; *Remove the last one* takes it away.
+- The ready-made chains: A B, A A A B, A A B A, A B A C, A B C D, or all the patterns with notes in order.
+- *Off* goes back to playing only the chosen pattern.
+
+While the chain plays, the letter of the pattern that plays is violet. With *Follow* on, the grid shows the pattern that plays; to edit one in peace, turn Follow off and click its letter.
+
+## Evolution: a sequence that grows
+The violet strip *EVOLUTION* makes the pattern change a little every few bars, while keeping its identity: the groove stays recognisable, but it never repeats exactly the same. Perfect for techno, minimal, trance and long synthwave intros.
+- *On* / *Off* turns it on.
+- *Every 4 bars* says how often a new "generation" comes: 1, 2, 4, 8 or 16 bars.
+- What can change: *Notes* (a note moves up or down a step of the scale; not with Sol Drum, where notes are the pads), *Velocity* (hits harder or softer), *Rhythm* (a hit moves, a soft one is added, or one disappears), *Repeat* (a roll appears).
+- *Amount*: how much changes at every generation.
+- *Identity*: how close it stays to the original. High, it varies but you always recognise it; low, it wanders further.
+- *Home after 8*: after that many generations it goes back to the original and starts again, so the music breathes in long cycles.
+- *Gen 4/8* says which generation plays now.
+
+While it plays, the grid shows the generation that plays: the squares that Evolution changed or added have a bright violet outline, the ones it took away a faint violet outline. When you stop, the grid goes back to the original, and that's what you edit.
+
+Evolution is not blind luck either: the same song always evolves the same way, so what you hear is what you export.
+
+## The pin
+Right-click a lit square → *Pin*: a white dot with a violet ring appears, and Evolution and Variation never change it. Pin the kick and the clap and they stay the backbone, while everything else moves around them. On a row's name, *Pin the whole row* pins all its squares.
+
+## Generate
+*Generate* makes a new pattern with sense, in place of the one you see (the pinned squares stay):
+The styles are grouped in six families: *Synthwave*, *Techno*, *House*, *Trance and EDM*, *Breaks and bass*, *Experimental*. Point at a family and choose the style.
+- With Sol Drum (28 styles):
+  - *Synthwave*: Synthwave, Outrun (running, with a tom fill), Darksynth (dark and heavy), Italo disco, Dreamwave (soft).
+  - *Techno*: Techno, Minimal, Acid techno, Industrial (hammering, metallic), Dub techno, Underground (a hypnotic percussion figure), Hardgroove.
+  - *House*: House, Deep house, Tech house, Progressive house.
+  - *Trance and EDM*: Trance, Psytrance, EDM (big room: with 32 steps or more the last bar builds up to the drop).
+  - *Breaks and bass*: Breakbeat, Electro, Liquid drum and bass, Jungle, UK garage (the late, skipping hi-hats).
+  - *Experimental*: IDM (broken hits, bursts, things a bit out of place), Downtempo, Lo-fi hip-hop (lazy snare), Trap.
+  The pads are recognised by their name (kick, snare, clap, hi-hats, toms, crash, ride...).
+- With Sol Synth and Sol Sampler (23 lines), always in the scale you chose:
+  - *Synthwave*: Synthwave bass (eighths jumping an octave), Outrun arpeggio, Italo octave bass (sixteenths, low-high), Synthwave chords (chords pulsing in eighths), Darksynth riff.
+  - *Techno*: Acid bassline, Rolling bass (the sixteenths between the kicks), Minimal stab, Dub chord stab, Industrial ostinato, Hypnotic loop (a short figure turning against the bar).
+  - *House*: Deep house chords (sevenths and ninths), House piano (offbeat chords), House bass.
+  - *Trance and EDM*: Trance arpeggio, Trance gate (the chord chopped in sixteenths), EDM lead, Supersaw chords.
+  - *Breaks and bass*: Reese bass, Electro bass.
+  - *Experimental*: IDM melody, Berlin school (the hypnotic sequence of the seventies), Melody.
+  With 32 or 64 steps the lines follow a chord progression, one chord per bar. The chord lines play in *Poly*: if the voice was *Mono*, it changes by itself.
+
+Every style and every line has *10 versions*: point at the style and choose one (Generate → Synthwave → Outrun → Half-time). A version is always the same pattern, like a preset; *Classic* is the style as it is.
+- Drums: *Classic*, *Minimal* (only the essential), *Busy* (all the sixteenths, more percussion), *Half-time* (the snare on the 3, slower and heavier), *Swing* (the offbeats a bit late), *Ghost* (soft ghost notes on the snare), *Broken* (the kick in odd places), *Percussive* (rims, toms, an open hi-hat), *Rolls* (bursts of hi-hats, a roll at the end), *Fill* (a tom or snare fill at the end of every bar).
+- Lines: *Classic*, *Sparse* (few notes, room to breathe), *Busy* (more notes), *Low* (an octave down), *High* (an octave up), *Staccato* (short notes), *Legato* (long notes), *Syncopated* (the notes off the beat), *Rising* (each bar climbs from the lowest note), *Call and response* (the second half of the bar answers the first).
+If you don't like it, choose another version or Undo.
+
+Next to Generate, the *↻* button carries the name of the last style and version you chose (*↻ Outrun Half-time*, *↻ Berlin school*): one click and a new pattern of that style and version comes, different every time, without opening the menu. Press it again and again until you like one; Undo goes back. The drum view and the notes view remember their own style. Before you choose a style it says *↻ Regenerate* and opens the Generate menu; right-click on it to choose another style (the last one has a tick).
+
+## Variation
+*Variation* makes a changed copy of the pattern on another letter (at first the next empty one):
+- *Light variation*: a few small differences.
+- *Strong variation*: more differences.
+- *Fill*: a fill in the last 4 steps: a growing snare roll with Sol Drum, a run up the scale with the notes.
+
+It goes perfectly with *Chain*: A A A B, where B is the fill.
+
+## The right-click menus
+- On a square: light it or turn it off, its Velocity, Gate, Chance, Repeat and Nudge, *Pin*, the row, the pattern, Undo and Redo.
+- On a row's name: *Fill row* (every step, every 2, every 4, every 8), *Shift row* left and right, *Clear row*, *Pin the whole row*, Mute, Solo, Listen.
+- On a pattern letter: shift it, *Copy pattern to* another letter, clear it.
+
+*Undo* and *Redo* at the top undo the sequencer's changes one by one.
+
+## Print: the sequence on the timeline
+*Print…* at the bottom writes what the sequencer plays as a normal MIDI clip, so you can touch it up in the {piano roll|pianoroll}, cut it, copy it. It's only a choice of yours: the sequencer never writes anything by itself.
+
+A small window asks what to print:
+- *The loop*: the bars of the loop.
+- *A whole cycle*: until everything starts again: the whole chain, and all the generations of Evolution until they go back home.
+- *From bar ... for ... bars*: wherever you like.
+
+And two boxes:
+- *Turn the sequencer off afterwards* (ticked at first): so the clip and the sequencer don't play the same notes twice.
+- *Put the clip on a new track*: a copy of this track just below, with the same sound and effects, but no clips and no sequencer.
+
+Nothing is written until you press *Print*. The clip goes exactly where the sequencer plays those notes, with Chance and Evolution just as you hear them; the silenced rows stay out. To take the clip away, Undo (Ctrl+Z, or Edit → Undo); to hear the sequencer again, press *On*.
+
+## Also plays: the same notes on other tracks
+*Also plays* sends the sequencer's notes to other MIDI tracks too, each with its own instrument and effects: the same line plays the bass and a pad together, or the same drum pattern plays two kits. Tick the tracks in the menu (up to 8); *None* goes back to just this track. The song remembers it.
+
+## Clear and Reset
+At the bottom:
+- *Clear* empties the squares: of the pattern you see, or of all the patterns A to H.
+- *Reset* brings the whole sequencer back to zero, as if you had just opened it: no squares, all the settings as at first, Evolution and Chain off.
+
+Both can be undone with *Undo*.
+
+With the Library open the page is narrower: the title goes away, and the strips at the bottom go on two lines, so every button is always there.
+
+> *Try it:* on a track with Sol Drum, right-click Kick → Fill row → Every 4 steps. Light the clap on steps 5 and 13, and the closed hi-hat on every other step. Press [Space]: it's a four on the floor. Now put Chance at 50% on a couple of hi-hats and Swing at 56%.
+
+> *Try it too:* Generate → Techno. Pin the kick row and the clap row, turn Evolution on with Rhythm lit, and let it play for a couple of minutes: the hi-hats and the percussion move, the backbone stays.
+
+The song remembers everything, and *Duplicate* on a track copies its sequencer too.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 162 72" width="324" height="144">
+  <defs>
+    <linearGradient id="neon-colour" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="146" y2="0">
+      <stop offset="0" stop-color="#ff5a60"/><stop offset="1" stop-color="#b07cff"/>
+    </linearGradient>
+    <filter id="neon-glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke="url(#neon-colour)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon-glow)">
+    <path d="M6 40V12l22 28V12"/>
+    <path d="M62 12H42v28h20M42 26h15"/>
+    <circle cx="90" cy="26" r="14"/>
+    <path d="M118 40V12l22 28V12"/>
+  </g>
+  <path d="M6 50h134" stroke="url(#neon-colour)" stroke-width="1.4" opacity="0.55"/>
+</svg>

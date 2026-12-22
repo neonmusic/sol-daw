@@ -1,0 +1,45 @@
+title: The Library
+where: On the left of the window
+see: tracks, sampler, drum, songs
+
+The Library is the column on the left: here you find the instruments with their presets, your songs and your sample folders. From here things are dragged onto the tracks. Sol DAW never deletes anything from the disk: the Library only looks.
+
+To hide it or bring it back press [Ctrl+Alt+B]. To widen it drag its right edge.
+
+## The sections
+Every section opens and closes with a click on its name.
+- *Instruments*: {Sol Synth|synth}, {Sol Sampler|sampler} and {Sol Drum|drum}, each with its presets inside (for Sol Drum your kits). It fills up with *Save preset* in the instrument panels.
+- *Songs*: the songs in your songs folder. Double-click to open them.
+- *Folders*: the computer folders you add yourself, with *+ Folder*. They open as a tree, as in the file manager. *Sol Drum renders* is there by itself as soon as you make your first {Render in Sol Drum ENGINE|drum}: the WAV files of your drum sounds, ready to drag on a track, a pad or the Sampler. *Sol Synth renders* is the same for the {Render of Sol Synth ENGINE|synth}.
+- *Plugins*: the VST3 and LV2 plugins found on the computer. For now you can only see them: they'll be usable later.
+
+## Searching
+Press [Ctrl+F] or click in the box at the top and type a word, for example "kick". The search also looks inside the subfolders, in the background, while you keep working. [Enter] or [Esc] give the keys back to the window.
+
+## Putting things on the tracks
+- *Drag* an instrument, a preset or a sample onto a track: it changes that track's sound. If you drop it below the last track, a new one is born.
+- An audio file on a track: Sol DAW asks you what to do with it, play it in Sol Sampler or convert it to MIDI (see {Tracks and clips|tracks}). On a Sol Drum pad it goes straight onto that pad.
+- A MIDI file on a track becomes a clip, from the bar where you drop it.
+- *Double-click* (or [Enter]) puts the selected item on the selected track; for an audio file it first asks what to do with it.
+
+If the track's instrument already has a sound of yours, Sol DAW asks for confirmation before replacing it.
+
+## Listening to samples
+When you select a sample, the listening box appears at the bottom of the Library: name, length and waveform.
+- The Play button plays it; a click on the waveform plays it from that point.
+- *Auto preview*: if it's on, the sample plays as soon as you select it, also when moving with the arrows.
+
+You hear the sample as it is, without going through the mixer.
+
+> *Try it:* add your samples folder with *+ Folder*, turn on Auto preview and scroll with the [Arrows]: you hear the sounds one after the other. When you find the right one, drag it onto a track.
+
+## With the keyboard
+Click in the Library (the border turns red): the [Arrows] move in the list and [Enter] puts the selected item on the selected track.
+
+## The right-click menu
+On a Library entry, depending on what it is:
+- *Put onto the selected track* (or *Load onto the selected track* for a preset);
+- *Listen*, *Use as reference* and *Convert to MIDI...*, for audio files (see {the reference track|reference});
+- *Open*, for songs;
+- *Show in the file manager*;
+- *Remove from the Library*, for an added folder: it removes it from the list, not from the computer.

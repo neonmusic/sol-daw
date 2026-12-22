@@ -1,0 +1,363 @@
+title: The Mixer
+where: Bottom panel → Mixer
+see: tracks, settings
+
+The Mixer puts every track on a *channel*, as on a real desk: here you decide how loud every sound is and which side it comes from. It opens with the Mixer page of the bottom panel, or with [Ctrl+Alt+M].
+
+## A channel
+From top to bottom:
+- the track's *colour* and *name*. A click on the channel selects the track;
+- the *input* and the *dot* to arm, the same ones you have in the track name. On an audio track the button (for example *1+2*) chooses where it records from; on a MIDI track it says *MIDI* (the keyboard plays it). Click on the dot: arms only this track; [Ctrl]+click: arms this one too;
+- the *sends* to the returns, A and B above, C and D below (they're only there if you added returns);
+- the *pan*: all the way left, centre or right;
+- the volume *fader*, with the meter next to it;
+- the *peak*, the coloured number below the meter: the highest point the sound reached, in dB. It stays put until you click on it to reset it. It's green, yellow above -6 dB and red at 0 dB (there the sound breaks up);
+- the fader *volume* in dB, below the peak. 0 dB means "as it is"; the maximum is +6 dB. Careful: this number is where you set the fader, not how loud it plays;
+- *M* (mute) and *S* (solo).
+
+Double-click on a fader: back to 0 dB. Double-click on the pan: back to the centre.
+
+## The level of what you record
+When an audio track is armed, its meter and its peak also show what *comes in* from the interface, left and right (the louder of what comes in and what goes out: while recording you see the input, while playing back you see the clip). Around the meter there is a green box: it's the right zone, from -15 to -10 dB. When you arm the track the peak starts again from zero.
+
+> *Try it:* arm the track, play the loudest part of the piece and turn the gain on the interface until the peak stays between -15 and -10. Then click on the number to reset it and record.
+
+Mute, solo and meter are the same ones you see in the track name, in the {tracks|tracks} view.
+
+## The Master
+On the right, always in its place, there is the *Master*: the volume of the whole song, what comes out of the audio interface. It has the fader, the meter and its effects (click *+ effects* under its name: the Limiter goes last here). The meter segments go from violet to magenta while the sound is low, turn red above -9 dB and bright red above 0 dB. If the Master often goes above 0 dB the sound gets damaged: lower the loudest tracks, not just the Master.
+
+> *Try it:* play the song and slowly lower the fader of the loudest track, until you can hear the others well too. Mixing is mostly this.
+
+## Effects
+Every track, every group, every return and the Master has its own *effects chain*: the sound passes through the effects in a row, from left to right, before the fader. You see them in the *Effects* page of the bottom panel (or from the *View → Effects* menu), with the chain of the selected track. In the Mixer, below each channel's name, there are the short names of its effects (or *+ effects*): a click opens the Effects page of that channel (a group's or a return's too).
+- *+ effect*, at the end of the chain (and always at the top right of the page, even when the chain is too long to see its end): choose the effect and it's added at the end. The effects are grouped by family: *EQ & Filter* (EQ, Channel EQ, Auto Filter), *Dynamics* (Compressor, Limiter, Gate, Drum Bus), *Distortion & Amp* (Saturation, Amp, Lo-fi), *Modulation* (Chorus, Phaser, Flanger, Autopan, Tremolo), *Reverb & Delay* (Reverb, Delay), *Pitch & Voice* (Pitch, Vocoder, Resonator), *Rhythm & Glitch* (Drill) and *Utility*. A right-click on an empty spot of the page does the same.
+- Every effect has its own bar: the name, the power button (off, the sound passes through unchanged) and *⋯*, the menu (also with a right-click on the bar): *Bypass*, *Move left*, *Move right*, *Add an effect after this*, *Copy the effect*, *Copy the whole chain*, *Paste after this*, *Paste the settings here*, *Remove the effect*. A return channel can have as many effects as a track: a Compressor after the Reverb, for example.
+- *Copy and paste*: *Copy the effect (with its settings)* in an effect's menu, then select another track (or group, return, Master) and choose *Paste* at the top of *+ effect* (or right-click on an empty spot of the page): the same effect arrives with all its knobs, on or off as it was. *Copy the whole chain* copies all the effects in a row. *Paste the settings here* puts the copied knobs on an effect of the same kind that is already there (its automation stays). A Compressor keeps listening to the same sidechain track.
+- The knobs turn by dragging up and down; double-click: they go back to their initial value. They can all be automated: right-click on the track name → *Automation* → the effect's name.
+- *Delay compensation*: a few effects let the sound out a little later, because they need to look ahead: the Limiter (about 8 ms), the Saturation, the Drum Bus and the Amp (about 1 ms), the Flanger with *Through zero* (6 ms) the Gate with *Lookahead* (0.5 to 10 ms) Pitch with its Pitch module on (20 to 85 ms, it's written on its screen) and the Vocoder with *Spectral* (about 21 ms). Sol DAW does it by itself: it makes all the other tracks, groups and returns wait exactly that long, so everything still plays together, and the metronome waits too. When you record, the notes and the audio land in time with what you hear, and *Export* and *Convert to audio* start exactly on the beat. The price: while you play live on an armed track you hear it that much later. If it bothers you while recording, switch those effects off (the power button) and switch them back on afterwards.
+
+## EQ
+The EQ raises or lowers the frequencies of the sound: it cleans, corrects, makes room. It has 8 bands, each with its own colour and number. On the left the graph: the violet spectrum is the sound coming out (low on the left, high on the right), the red line is what the EQ is doing, and under each band that's on there's its colour.
+- *The dots*: drag one left or right for the frequency, up or down for how much it raises or lowers. The mouse wheel on a dot changes the *Q* (how wide: low = wide and gentle, high = narrow). Double-click on a dot: it goes back flat (a cut or a Notch turns off). Double-click on an empty spot: a new band right there. A grey, empty dot is a band that's off: dragging it turns it on.
+- Below the graph the 8 bands in a row: click one to choose it; the small square turns it on or off.
+- On the right, the band you chose: its type (*Low cut*, *Low shelf*, *Bell*, *Notch*, *High shelf*, *High cut*), *Freq*, *Gain*, *Q*. The cuts have the *Slope* instead of the Gain: 12 dB is gentle, 48 dB is a wall.
+- *Stereo L R Mid Side*: where the band works. *Mid* is the centre (voice, kick, bass), *Side* the sides (the width). For example a Low cut only on Side tightens the lows without touching the centre.
+- *Listen*: you hear only what the chosen band touches: move the dot around to find the sound that bothers you.
+- *Analyzer* turns the spectrum on or off. The *±12 dB* box at the top right changes how tall the graph is.
+- *OUT* with the arrow of the *Output*, like on the Compressor.
+- Right-click on a dot or a band: on/off, listen, type, slope, where it works, flat, reset. Right-click on the graph: add a band, analyzer, scale, reset everything.
+
+> *Try it:* on a voice, turn on band 1 (Low cut) and drag it up to about 100 Hz: the rumble goes away. Then raise a Bell, very narrow, and with *Listen* move it around until you find a harsh spot: lower it a few dB.
+
+## Channel EQ
+The quick, musical EQ: few controls, for the touches you do while mixing. *Low cut* removes the rumble below 80 Hz. *Low* raises or lowers the lows (from 100 Hz down), *Mid* the mids (*Mid freq* chooses where, from 120 Hz to 7.5 kHz), *High* the highs (from 7 kHz up), then *Output*.
+- Its curves adapt: a gentle move is wide and soft, a big move gets narrow and precise. Pushed hard, *Low* and *High* make a small "shoulder" next to the rise, like old valve EQs: the lows stay full without mud, the highs become air instead of harshness.
+- On the graph the dots *L*, *M* and *H* can be dragged (M also left and right); double-click: back to 0 dB. Right-click: low cut, analyzer, flat.
+
+## Chorus
+The Chorus adds voices: copies of the sound, a little late, that move. The sound gets thicker, wider, more alive. Each voice has a slightly different delay and speed, like real singers, so it gives body even with moderate settings, without pushing the Depth. Four characters:
+- *Classic*: the chorus of always, soft and round.
+- *Ensemble*: a slow movement plus a fast, light shimmer, like analog strings.
+- *Deep*: intense and deep, the voices further apart, a more evident and irregular movement.
+- *Vibrato*: all the voices together, only the pitch wobbles (choosing it sets Mix to 100%).
+- *The screen* shows the voices: left and right across, how late up and down, with a trail. At the bottom the *MONO* bar shows how it sounds summed in mono: near +1 everything is there. Around 0 the sound is just very wide. Below 0 something would disappear in mono (*PHASE!*).
+- *No surprises in mono*: the voices are placed between left and right so that left plus right is always the same: summed in mono the chorus doesn't change, whatever Width and Motion do. *Mono check* lets you listen in mono to hear it (it isn't saved). With *WIDTH* at 0 all the voices are in the centre: a mono chorus.
+- *RATE* (with *Sync* in time with the song), *DEPTH*, *DELAY* (short = chorus, long = a doubled sound), *VOICES* (1 to 8).
+- *WIDTH*: how wide the voices go. *MOTION*: how much the voices move by themselves between left and right.
+- *FEEDBACK*: positive = more intense and metallic, negative = hollow. *TONE*: the colour of the voices. *OUTPUT*, also with the arrow on the *OUT* meter. *Mix*: at 50% the sound and the voices are equal.
+- *Advanced ▸* opens the drawer: *LOW CUT* (below that frequency the sound stays dry, out of the chorus: the bass stays solid) and *WARMTH* (the analog colour: softer highs and a little grit).
+- Right-click: the starting points (*Subtle thick*, *Wide pad*, *Deep space*, *80s guitar*, *Vocal double*, *Vibrato*), and all the commands of the panel.
+
+> *Try it:* on a pad choose *Wide pad*, then press *Mono check*: the pad gets narrow, but nothing disappears.
+
+## Phaser and Flanger
+Two effects of the same family: they look alike and move in the same way, but they sound different.
+- *Phaser*: soft notches, fluid movement, depth and breath. *CENTER* is where the notches work, *NOTCHES* how many (1 to 6).
+- *Flanger*: dense notches, resonance, an aggressive movement, the "jet". *DELAY* is how late the copy is (shorter = higher notches), *DAMP* makes the jet darker. *Through zero*: the clean sound is delayed 6 ms, so the copy can catch it and pass it: the deep hole of two tapes crossing. Sol DAW makes the other tracks wait those 6 ms, so everything stays in time (see *Delay compensation*).
+- *FEEDBACK* (both): positive = deeper notches and singing peaks, negative = a hollow sound with the peaks in between.
+- *The screen* shows how the effect changes the sound right now (left lilac, right magenta) and where it has been. The big number on the right is the number of notches (Phaser) or the delay (Flanger). At the bottom the *MONO* bar, as in the Chorus, and *Mono check* to listen in mono.
+- *MODULATION*, in two tabs, each with its light (click it to turn it on or off):
+  · *LFO*: the shape drawn, with a dot showing where the movement is now. Three shapes (sine, triangle, random), *RATE* (with *Sync* in time with the song), *DEPTH*, *STEREO* (0° = the same movement on both sides, 90° = different, 180° = opposite), *PHASE* (where the movement starts).
+  · *ENVELOPE*: the movement follows the volume of the sound, smoothly: *AMOUNT*, *SENSE*, *ATTACK*, *RELEASE*. It adds to the LFO or to Endless.
+- *Endless ↑ Rise* and *Endless ↓ Fall*: the endless spiral. The notches rise (or fall) for ever and the ear never hears them coming back: three copies of the effect move apart by a third, each one fades in at the bottom and fades out before the top. *RATE* is the speed, *DEPTH* how wide the scan is. Great for build-ups, transitions and electronic sound design.
+- *Mix*: at 50% the notches are deepest. At 0% the sound passes untouched.
+- *Advanced ▸*: *LOW CUT* (below that frequency the sound stays dry: the bass stays solid), *WARMTH* (the analog colour) and *Auto gain* (the level stays even).
+- Right-click: the starting points (Phaser: *70s Phaser*, *Funky Guitar*, *Subtle Motion*, *Endless Rise*, *Wide Synth*; Flanger: *Slow Jet*, *Drum Flange*, *Through-Zero Jet*, *Endless Fall*, *Subtle Motion*) and all the commands.
+
+> *Try it:* on a pad put a Phaser, choose *Endless Rise* with the right-click and listen to the notches climbing for ever. Then on a drum loop try the Flanger's *Slow Jet*.
+
+## Autopan and Tremolo
+Two effects of the same family, with the same movement engine: the Autopan moves the sound, the Tremolo makes it breathe. Both can be subtle and musical, or very rhythmic.
+- *The engine (both)*: four shapes (sine, triangle, square, random), *RATE* in Hz or with *Sync* in time with the song (from 4 bars to 1/32, with dotted and triplets: while the song plays it follows the bar), *DEPTH*, *SMOOTH* (softer movements), *Mix*, *OUTPUT* (also with the arrow on the *OUT* meter), the *MONO* bar and *Mono check*. Never any clicks, also while you automate.
+- *Autopan*: the dot at the top of the screen shows where the sound is between L and R, under it the path it has taken. Constant power: the sound stays as loud in the middle as on the sides.
+  · *LFO* or *Pattern*: with Pattern the sound jumps through 16 steps in time (each step lasts one note of Rate). Click a step on the screen to change it: left, centre, right. *Patterns ▾* has ready ones (L/R alternate, two left one right, quarters, eighths, left centre right, walk across). *SMOOTH* makes the steps slide.
+  · *WIDTH*: how wide a stereo sound stays while it travels (0% = a single point moving). *PHASE*: where the movement starts in the bar.
+  · *Advanced*: *BASS CENTER*, below that frequency the bass doesn't move, it stays in the middle.
+- *Tremolo*: the screen shows the volume over the last pulses (left lilac, right magenta).
+  · Four characters: *Vintage* (soft, like a valve amplifier: it never goes fully silent), *Optical* (rises fast and falls back slowly, organic, like a photocell), *Hard* (clean interruptions), *Chop* (sharp cuts for electronic music: *SYMMETRY* sets how long the sound stays on).
+  · *SYMMETRY*: the balance between rise and fall. *STEREO*: the right side pulses later (180° = the volume swings from one side to the other). *OFFSET*: where the pulse starts in the bar.
+  · *Advanced*: *LOW KEEP*, below that frequency the bass doesn't pulse, it stays steady.
+- Right-click: the starting points (Autopan: *Gentle Drift*, *L/R Ping*, *Two Left One Right*, *Wide Circle*, *Random Space*; Tremolo: *Vintage Amp*, *Optical Pulse*, *Hard Gate 1/16*, *Chop 1/8*, *Slow Breath*, *Stereo Pulse*) and all the commands.
+
+> *Try it:* on a hi-hat loop put the Autopan, choose *Two Left One Right*. On a pad put the Tremolo, choose *Chop 1/8* and turn up *LOW KEEP* in Advanced if there's a bass inside.
+
+## Gate
+The Gate turns the sound down (or off) when it goes below the *Threshold*: it cleans drums, guitars, bass and noisy tracks, without cutting what must stay. The attacks, the tails and the soft passages stay whole.
+- *The screen*: the grey line is what the gate hears, the violet fill is what comes out, over the last seconds. The lilac line *OPEN* is the threshold: above it the gate opens. The dashed magenta line *CLOSE* is where it closes: lower, so the tails don't make it stutter (the distance between the two is *HYSTERESIS*). Drag both lines with the mouse. The bar below shows what the gate is doing: bright violet open, mid violet *Hold*, dark violet closing, black closed. At the top right a light tells you the same.
+- *The curve* next to the screen: what goes in (across) and what comes out (up), with the step of the gate. Opening it follows the lilac line, closing the magenta one. *REDUCTION*: how much it's turning down right now.
+- The knobs: *THRESHOLD*; *RANGE* (how much it turns down when closed: -80 dB is silence, -10 dB just a little lower); *ATTACK* (how fast it opens: short keeps the hit sharp); *HOLD* (how long it stays open after the sound goes down, before it starts closing); *RELEASE* (how long it takes to close: it fades out like a real tail); *HYSTERESIS*; *OUTPUT* (also with the arrow on the *OUT* meter).
+- *Gate*, *Expand*, *Duck*: Gate closes cleanly. Expand turns the sound down gradually below the threshold, with its *RATIO* (1:2 gentle, 1:10 almost a gate): less noise, nothing cut. Duck is the opposite: it turns down when the key plays (for example a pad under the kick).
+- *Soft* opens and closes along a gentle curve (voice, instruments); *Hard* is clean and sharp (drums).
+- *Key ▾*: what opens the gate, this track or another track, group or return (for example the kick that opens a pad). *Listen*: you hear what the gate is listening to.
+- *Rhythm*: 16 steps in time with the song, the gate opens only on the lit steps (click a step to switch it on or off; *Step* sets how long each lasts; *Patterns ▾* has ready ones). With the threshold all the way down it's a trance gate.
+- *Advanced*: the *KEY FILTER*, *LOW CUT* and *HIGH CUT* on what the gate hears (the snare yes, the hi-hat no), with its curve; *LOOKAHEAD* (0.5 to 10 ms): the gate sees the sound a moment early, so it's already open when the hit arrives. The sound comes out that much later (the screen shows the *LATENCY*): Sol DAW makes the other tracks wait, so everything stays in time (see *Delay compensation*).
+- Right-click: the starting points (*Kick Clean*, *Snare Tight*, *Toms Ring Control*, *Hi-hat Bleed Off*, *Vocal Breaths*, *Guitar Noise*, *Bass Tight*, *80s Gated Reverb*, *Duck Under Kick*, *Trance Gate 1/16*) and all the commands.
+
+> *Try it:* on a snare track choose *Snare Tight* and move the *OPEN* line until the bar lights up only on the hits. For the 80s sound: put a Reverb on a return, a Gate after it with *80s Gated Reverb*, and *Key ▾* → your snare.
+
+## Drum Bus
+The Drum Bus goes on a group (or a track) with your drums: it ties kick, snare, hi-hats and percussion together into one section, tighter, punchier and more present, without losing the groove. It does in one place the work of a compressor, a transient shaper, a saturator and an EQ. Often a little Glue, a little Drive and a touch of Punch are already enough: it doesn't have to squash.
+- *The screen*: the last seconds. Grey is what comes in, violet is what comes out, the magenta line coming down from the top is how much *Glue* is turning down. A small lilac mark at the bottom for every hit.
+- *IN*, *GR* (how much Glue turns down), *OUT*. Next to them *NOW*: what *PUNCH* and *BODY* are doing right now (up = louder, red down = softer) and how much the *DRIVE* is saturating.
+- *GLUE*, the big knob: the compression that ties the hits together. One knob moves the threshold, the ratio and the knee together, so you don't need to know how a compressor works. The ring around it lights up on every hit: that's the groove. The lit part shows how much Glue.
+- *PUNCH*: the start of each hit. Up = more attack and impact without just turning everything up; down = softer hits. *BODY*: the part of each hit that keeps sounding. Up = fuller and denser; down = shorter and tighter. They work separately, and a steady sound doesn't change.
+- *DRIVE*: the saturation (the same curves as the Saturation). *BOOM*: the low thump of the kick, on the note of *Boom tune*. *AIR*: presence and shine. *WIDTH*: 0 % mono, 200 % wider; the lows (kick and bass) always stay in the centre. *MIX*: below 100 % part of the untouched sound stays (parallel). *OUTPUT*.
+- *Clean*, *Punch*, *Vintage*: three ways of working, not presets. Your knobs stay where they are. Clean: cohesion without a marked colour. Punch: firmer attacks and a harder saturation, for electronic and punchy drums. Vintage: softer compression, warm saturation, rounded highs.
+- *Auto gain*: the level stays the same as what comes in, so you compare by ear (louder always sounds better).
+- *Adv. ▸* opens the drawer with what's behind Glue: *RATIO* (at full Glue; at half Glue it's halfway), *ATTACK* (slower lets the start of each hit through), *RELEASE*, *KNEE*, *MAKEUP* (more level after Glue, so the Drive is hit harder), *KEY HPF* (Glue doesn't listen below that frequency: the kick doesn't make it pump), *Peak* or *RMS*, *Auto rel.*, and *Boom* (the note of the Boom: drag it up or down to tune it to your kick).
+- *Starting points ▾* (also with a right-click): *Gentle Polish*, *Soft Glue*, *Electronic Punch*, *Tight Techno*, *Liquid DnB*, *Hip-hop Knock*, *Rock Room*, *Vintage Tape*, *Parallel Smash*, *808 Boom*. The right-click menu has all the commands of the panel too.
+
+> *Try it:* put the drums in a group, add a Drum Bus to the group and choose *Gentle Polish*. Switch it off and on with the power button: same level (Auto gain), but the drums sound like one instrument.
+
+## Lo-fi
+The Lo-fi turns a clean sound into something warm, worn, grainy, nostalgic or completely destroyed. It has three engines in a chain, and you can use one, two or all three:
+- *The screen is the chain*: the three engines are three cards, in the order they work (from *IN* to *OUT*). The red light on a card switches that engine on or off. A click on a card shows its knobs below. The arrows under the chosen card move it earlier or later in the chain: the order changes the sound (noise before Redux gets crushed with the music, after it stays clean on top). Each card shows what its engine is doing.
+- *REDUX*, digital degradation like an old sampler. *BITS* (16 = clean, 8 = old sampler, 4 or less = destroyed). *RATE*, how many samples per second. *JITTER*, the sample clock trembles. *ALIASING*: how much of the hard "wrong" tones pass (0 % filtered and smooth, 100 % raw). *CRUSH*: one knob that takes Bits and Rate from clean to where you set them, great to automate for a sound that slowly falls apart. *MIX*.
+- *VINYL*, the record. *NOISE* (the hiss), *CRACKLE* (small crackling), *DUST* (bigger pops), *WOW* (the speed slowly goes up and down), *FLUTTER* (it trembles), *WEAR* (worn: the highs and the detail go), *AGE* (the colour of an old record, almost mono), *STEREO* (how wide the noise is), *MIX*. Noise, Crackle and Dust are added on top: turning them up doesn't touch the sound. Wow and Flutter move the pitch, by themselves.
+- *EROSION*, the most creative one: a noise, closed in a zone of the spectrum, eats the sound. *TYPE*: *W* white (bright), *P* pink (softer), *D* digital (steps, glitchy), *M* metallic (ringing). *FREQ* and *WIDTH*: where it works and how wide. *DEPTH*: how much it eats. *TEXTURE*: *Fine* is a hiss inside the sound, *Grain* comes in small grains, *Rough* is gritty and unstable. *MOD* makes it move by itself. *NOISE*: you hear the noise too, and it follows the sound (dirty pads; in silence almost nothing). *MIX*.
+- On the right: the *starting points* display (the arrows step through them, a click on the name shows them all), *Auto gain* (the level stays the same as what comes in; in silence it doesn't raise the noise), and *TONE* (warmer or brighter), *LOW CUT* and *HIGH CUT* (together: the old radio), *MIX* (the whole Lo-fi), *OUTPUT*.
+- Starting points: *Dusty Vinyl*, *Old Sampler*, *Cassette Memories*, *Lo-Fi Piano*, *Vintage Drums*, *Broken Digital*, *Glitch Texture*, *Warm Degradation*, *Radio From The Past*, *Destroy Everything*. Right-click: the starting points, each engine (show, on/off, move), the order, the Erosion type and the other commands.
+
+> *Try it:* on a piano or a pad choose *Lo-Fi Piano*, then automate *CRUSH* from 0 to 100 % over a few bars: the sound slowly ages.
+
+## Pitch
+Pitch has three modules for voices, synths, basses, textures and extreme transformations. Use one, or two, or all three:
+- *The cards* at the top: the light switches a module on or off, a click shows its knobs below. Under the cards, *the spectrum*: grey is what comes in, violet what comes out. You see the difference between the two kinds of shift: *Pitch* spreads the harmonics in proportion (the harmony stays), *Freq Shift* moves them all by the same Hz (the harmony breaks: metallic).
+- *Serial*: Pitch, then Freq Shift, then Ring Mod. *Parallel*: each module works on the original sound, then they're mixed. *Custom*: you choose the order; click the arrows between two cards to swap them.
+- *PITCH*: *PITCH* (±24 semitones; *− oct* and *+ oct* jump an octave), *FINE* (hundredths of a semitone), *FORMANT* (the colour of the voice: down = bigger and darker, up = smaller, without changing the note), *MIX* (below 100 % the original stays: harmonies, octave doubling). *Keep formants* keeps the voice natural when the note moves; off, it moves too (the chipmunk). *Poly* is for chords, pads and whole mixes; *Mono* is for one voice, a bass, a solo instrument: it follows the note and sounds very natural. *QUALITY* (Poly only): *Eco*, *Std*, *High*, *Ultra*: higher is less grainy, with a little more delay and work for the computer. The Pitch module makes the sound come out later (from 20 ms with Eco to 85 ms with Ultra, about 60 ms with Mono: it's written on the screen); Sol DAW makes everything else wait (see *Delay compensation*). With PITCH at 0 the sound passes untouched.
+- *FREQ SHIFT*: *SHIFT* (how many Hz), *Up* or *Down*, *RANGE* (±50 Hz for slow, fine movements, ±500, ±5k for sound design), *FINE* (a few Hz, very precise), *STEREO* (left and right move differently: the sound opens and turns), *FEEDBACK* (what comes out goes back in and moves again: spirals and metallic tails; it can't run away), *MIX* (with the original it beats and turns like a strange phaser).
+- *RING MOD*: the sound is multiplied by an oscillator: robot voices, bells, metal. *FREQ* (1 Hz to 20 kHz: low = tremolo and robot, high = bells), the shape (*Sine*, *Tri*, *Sqr*, *Saw*), *DEPTH*, *BALANCE* (which new tones you hear: *Both* is the classic ring, *Low* or *High* only those below or above), *SPREAD* (left and right out of step), *LFO RATE* and *LFO AMT* (the frequency moves by itself), *MIX*. *Sync*: the oscillator goes in time with the song (choose the note below, drag it). *Key ▾*: the sound is multiplied by another track, group or return instead of the oscillator.
+- On the right: the starting points display (the arrows step through them, a click on the name shows them all), *MIX* and *OUTPUT* of the whole effect, and *PROTECT*: its lights come on when the Feedback is held back or a peak is rounded. Pitch never goes over 0 dB.
+- Starting points: *Octave Up Vocal*, *Deep Voice*, *Fifth Harmony*, *Octave Down Bass*, *Chipmunk*, *Wide Detune*, *Alien Voice*, *Metallic Pad*, *Barber Pole*, *Robot Voice*, *Bell Tones*, *Tremolo Ring*, *Aggressive Bass*. Right-click: the starting points, the modules, the routing and the order, and the commands of each module.
+
+> *Try it:* on a vocal choose *Fifth Harmony* (a harmony a fifth above, mixed with the original), then *Robot Voice*. On a pad, *Metallic Pad*.
+
+## Resonator
+The Resonator makes the sound ring like a tuned instrument: a drum loop that plays chords, a voice that becomes a harp, a hit on a metal plate. It has three modes (the buttons at the top), and the screen shows what is ringing.
+- *Strings*: five tuned strings that ring with the sound. *ROOT* (the lowest note) and *CHORD* (the notes of the strings: *Unison*, *Octaves*, *Fifths*, *Major*, *Minor*, *Sus4*, *Major 7*, *Minor 7*), *DECAY* (how long they ring), *BRIGHT* (dark and soft or bright and metallic), *PLUCK* (only the attacks pluck the strings: drier, clearer), *SPREAD* (the strings open to left and right).
+- *Body*: the sound makes an object vibrate. *OBJECT*: *Beam* (a bar), *Marimba*, *String*, *Membrane* (a drum skin), *Plate*, *Pipe* (closed at one end: hollow) and *Tube* (open: rounder). *TUNE* (its note), *DECAY*, *MATERIAL* (from wood, where the high tones die quickly, to metal, where everything rings), *HIT* (where you hit it, from the edge to the middle: the colour changes), *INHARM* (the tones move apart, like a bell).
+- *Spectral*: the sound is pulled onto the notes of a scale, in every octave, and keeps ringing. *ROOT* and *SCALE* (*Major*, *Minor*, *Dorian*, *Harmonic minor*, *Penta major*, *Penta minor*, *Major chord*, *Minor chord*, *Fifths*, *Octaves*, *Chromatic*), *DECAY*, *FOCUS* (how precisely: right = pure notes), *SHIMMER* (the octave above), *BLUR* (the notes swell slowly and melt into each other), *Freeze* (the notes stop where they are and keep ringing).
+- *NOTES*: *Fixed* uses the notes on the knobs. *Notes ▾* → a MIDI track: the notes you play tune the resonator (the strings take the notes you hold, a single note becomes the root of the chord; the body follows the last note; the spectrum uses your notes in every octave). When you let go of the keys it stays on the last notes. Arm that track to play live; turn its own volume down if you don't want to hear its instrument too.
+- Always there: *INPUT* (cuts the lows going in, so it doesn't boom), *MIX*, *WIDTH*, *OUTPUT*. A sound held right on a string's note can get loud: above -1 dB the Resonator bends it softly, it never goes over 0 dB. No delay.
+- Starting points: *Open Fifths*, *Minor Harp*, *Dark Drone*, *Bright Sus*, *Steel Plate*, *Wood Marimba*, *Big Membrane*, *Glass Bell*, *Hollow Pipe*, *Glass Choir*, *Frozen Shimmer*, *Soft Wash*. Right-click: the starting points, the mode, the chord, the object, the scale, Notes from, Fixed notes and Freeze.
+
+> *Try it:* on a drum loop choose *Minor Harp*: every hit plays the chord. Then *Notes ▾* → your MIDI track and play chords on the keyboard: the drums follow them.
+
+## Amp
+The Amp is a guitar (or bass) amplifier with its cabinet: put it on a guitar or a bass recorded straight into the sound card, or use it to give some grit to a voice, a synth or drums.
+- *The amps* (the buttons at the top): *Clean* (glassy, it stays clean for a long time), *Boost* (bright, on the edge of breaking up), *Blues* (warm, a soft crunch that follows how hard you play), *Rock* (the classic crunch), *Lead* (smooth and singing, for solos), *Heavy* (high gain, tight lows, scooped mids), *Bass* (a bass amp).
+- *TUBES* (on the left) shows the curve of the tubes: the more *GAIN*, the more square it gets, so the more distortion. The dot runs on it with your sound. *IN* and *OUT* are the levels, *SAG* shows the power amp "sitting down" on loud notes. *GAIN* changes the dirt, not the volume: the level stays about the same.
+- The knobs, from 0 to 10 like on a real amp: *GAIN*, *BASS*, *MIDDLE* (down for a scooped sound, up to cut through the mix), *TREBLE*, *PRESENCE* (the bite at the very top), *POWER* (the power amp: pushed, it bends and sits down on loud notes).
+- *CABINET* (on the right): the speaker and the microphone. The light *Cabinet* switches it on (off, the sound comes straight out of the amp: harsh, useful only with another cabinet). The arrows choose the cabinet: *1x8 Small* (tiny, like a radio), *1x12 Open*, *2x12 Open*, *4x12 Closed* (the big punch in the lows), *4x10 Bass*, *1x15 Bass*. The mic: *Dynamic* (the classic, with presence), *Ribbon* (soft and dark), *Condenser* (open). Drag the mic on the speaker: left and right from the centre (bright) to the edge (dark), up and down far (fewer lows, a little room) or close (more lows). *POSITION* and *DISTANCE* do the same with knobs.
+- *MIX* and *OUTPUT*. The Amp works at 4 times the samples so the distortion stays clean: about 1 ms of delay, compensated.
+- Starting points: *Glass Clean*, *Funky Clean*, *Edge of Breakup*, *Blues Crunch*, *Classic Rock*, *Lead Solo*, *Heavy Rhythm*, *Fat Bass*, *Dirty Bass*, *Tiny Radio*, *Vocal Grit*, *Drum Crunch*. Right-click: the starting points, the amp, the cabinet, the mic, Cabinet on, the mic back on the centre.
+
+> *Try it:* on a guitar choose *Classic Rock* and turn *GAIN* up and down. On a voice or a drum loop try *Vocal Grit* or *Drum Crunch*.
+
+## Vocoder
+The Vocoder gives the words of a voice to another sound: the classic singing robot, choirs of machines, talking pads and basses. The voice is the *modulator*, the sound that talks is the *carrier*.
+- *The diagram* at the top shows how the sound flows (the violet dots run along the wires that are working). Click a box: its knobs appear below. The *VOCODER* box (chosen when you open it) has all you need to start; the others are for going further. The lights on *CHARACTER*, *FREEZE · PITCH* and *FX* switch them on or off. On the right: the levels of the voice (*V*), the carrier (*C*) and *OUT*. At the top, the starting points (the arrows step through them).
+- *Quick start*: put the Vocoder on your vocal track. *Drone* is on: the synth holds a note, so you hear the robot straight away. To play notes and chords, in *NOTES* choose *Notes ▾* → a MIDI track: its notes play the vocoder's synth (arm that track to play live with your keyboard; turn its own volume down if you don't want to hear its instrument too).
+- *VOCODER*: the *ALGORITHM*: *Classic* (clear), *Smooth* (soft, less metallic), *Vintage* (analog colour), *Robotic* (a clean robot, the voice moves in steps), *Choir* (many voices, every band breathes), *Spectral* (works on the whole spectrum: the clearest; about 21 ms of delay, compensated), *Creative* (bands upside down and dragged, for sound design). *FORMANT* (the voice gets smaller or bigger without changing the notes), *ATTACK* (short = crisp consonants), *RELEASE* (long = smooth, short = choppy), *MIX*.
+- *MODULATOR*: where the voice comes from: *This track* or *Key ▾* (another track, group or return). *GAIN* and *LOW CUT* (takes the rumble out).
+- *NOTES*: *Notes ▾* (the MIDI track that plays the synth; on a MIDI track you can choose *This track*), *Drone* and *DRONE NOTE*.
+- *SYNTH*: the carrier: *Synth* (the vocoder's own synth), *Track* (the sound of this track: put the Vocoder on a synth track and take the voice from *Key*) or *Key ▾* (another channel: a pad, a synth). The synth has two pages: *Osc* (*OSC 1* and *OSC 2*: Saw, Square, Pulse, Sine, Noise; *TUNE 2*, *OSC MIX*, *UNISON*, *DETUNE*) and *Filter · Env* (*CUTOFF*, *RESO*, *ATTACK*, *DECAY*, *SUSTAIN*, *RELEASE*, *GLIDE*), plus *Poly* (chords) or *Mono* (one note, with Glide). The lit marks in the SYNTH box are the notes playing.
+- *BANDS*: *BANDS* (8 = rough and robotic, 32 = clear and detailed), *SENS* (below it a band stays quiet: less noise between the words), *RESPONSE* (wide and soft or narrow and sharp), *UNVOICED* (on S, F, T the carrier becomes noise, so they're understood), *HF THRU* (the very top of the voice passes straight through: clearer), *STEREO* (the bands go left and right).
+- *CHARACTER*: *VOCAL SIZE* (*Small*, *Normal*, *Large*), *BRIGHT*, *NASAL*, *BREATH* (the breath that follows the voice), *ROBOT* (steps), *CHOIR* (many voices).
+- *FREEZE · PITCH*: *Freeze* stops the bands where they are (a held vowel, a texture); *PITCH* moves the synth, so the processed voice, up or down (with a carrier from another channel it waits).
+- *FX*: a light *CHORUS* and *REVERB* (*SIZE*). *OUT*: *WIDTH*, *MIX*, *OUTPUT*.
+- Starting points: *Classic Vocoder*, *Robot Talk*, *Smooth Pad Voice*, *Vintage Strings*, *Choir of Machines*, *Spectral Clear*, *Creative Smear*, *Deep Monster*, *Tiny Bots*, *Whisper*, *Talking Bass*. Right-click: the starting points, every box, the algorithm, where the voice and the carrier come from, Notes from, and the switches.
+
+> *Try it:* on a vocal choose *Robot Talk* and speak: the robot. Then *Notes ▾* → your MIDI track, arm it and play chords on the keyboard while the voice plays.
+
+## Compressor
+The Compressor turns the sound down when it goes over the *Threshold*: it evens out a voice, makes drums punchier, glues a group together. From the left:
+- *IN*: the meter of what comes in. The small white arrow next to it is the *Threshold*: hold it with the mouse and drag it up or down, right where the hits arrive (double-click: back to -18 dB). The Threshold knob and the curve move with it.
+- The violet *circle*: how many dB the compressor is taking away right now (*gain reduction*). It lights up and "breathes" with the music.
+- *Gain reduction · 4 s*: the last 4 seconds of reduction. Here you see the compressor breathing: if the line never comes back up, it's compressing too much.
+- *Compression curve*: how loud the sound comes out (up) for each level that comes in (across). The red line is the curve, the dashed one is "no compression"; the violet dot is the sound right now.
+- The knobs: *Threshold*; *Ratio* (4 : 1 = for every 4 dB over the threshold only 1 comes out); *Attack* (slow lets the start of each hit through: punchier drums); *Release* (how long it takes to come back up after the sound drops: it stays down a moment, then swells back up smoothly, the "bubble" of the pumping; at 120 BPM around 300 ms gets back up just before the next kick); *Knee* (0 = it kicks in all at once, higher = softer); *Color* (a warm, tube-like saturation that you hear more the harder it compresses); *Mix* (below 100% part of the sound stays uncompressed: "parallel" compression, punch without losing the dynamics); *Output*.
+- *Auto gain*: gives back the volume the compressor takes away, so you compare fairly by ear (louder always sounds "better"). *Peak* reacts to every hit, *RMS* to the average loudness (smoother). *Auto release*: long notes held above the threshold don't pump, but between one hit and the next the release stays free, so the pumping stays whole.
+- *Presets* (in the Sidechain bar): ready-made settings, *Pumping bass*, *Synthwave pump*, *Big EDM pump*, *Gentle glue*, *Punchy drums*, *Bass leveller*, *Smooth vocal*, *Parallel smash* and *Starting point*, and your own: *Save preset...* keeps the knobs of now with a name, and they're in the same menu under *My presets*. A preset changes only the knobs and the buttons: the track the sidechain listens to stays the one you chose.
+- *OUT*: the meter of what comes out, with the arrow of the *Output*: drag it to set the volume after the compressor.
+
+## Sidechain (Compressor)
+With the sidechain another channel controls the compressor: the classic is the kick that makes the bass (or a pad) "pump", so the two don't fight. Turn on *On* in the *SIDECHAIN* bar at the bottom: in one line it tells you what it's doing. *Open* opens the sidechain panel on the right:
+- *Audio from*: who controls it: any track, group or return (not its own track).
+- *Tap*: where its sound is taken: *Pre FX* (before its effects), *Post FX* (after its effects) or *Post fader* (after its volume). With Pre FX and Post FX a muted track, or one with the fader down, still controls: you can use a "ghost" kick you don't hear.
+- *Listen*: you hear only the controlling sound, after the EQ: that's how you find the right frequency.
+- *Gain*: raises the controlling sound if it's too quiet to trigger the compressor. *Mix*: 100% only the source controls, 0% the track's own sound, in between a bit of both.
+- *EQ*: with *On* the compressor listens only to some frequencies of the source. Four filters: *High-pass*, *Band-pass*, *Low-pass* and *Bell* (it listens mostly to one band), with *Freq* and *Q*. The graph shows the filter (violet) over the source's sound (grey): put the filter where the kick is (a Low-pass around 100-150 Hz), so the hi-hats don't trigger it.
+
+> *Try it:* put a Compressor on the bass track, turn on Sidechain, *Open*, *Audio from* → your kick, Threshold down until the circle moves on every kick. Press Play: the bass ducks on every hit and comes back up. With *Release* you decide how long the "bubble" is. Or start from the preset *Pumping bass* and just choose the kick in *Audio from*.
+
+## Reverb
+The Reverb puts the sound in a space: a room, a hall, a metal plate, something enormous. On a track it works as it is; the classic way is to put it on a return channel (A–D): there *Mix* starts at 100% on its own, and with each track's send you choose how much of it goes into the reverb.
+- *The screen* in the middle shows the mode and lights up in violet while the tail plays. The arrows *‹ ›* change mode, a click on the name shows them all. The modes: *Room* (a room), *Chamber* (an echo chamber, dense and warm), *Hall* (a concert hall), *Plate* (the plate: dense and bright at once, lovely on vocals), *Space* (enormous, very long tails), *Shimmer* (an octave higher keeps going round in the tail and rises, "angelic"), *Bloom* (the reverb grows slowly, like a wave).
+- *Color*: *Now* is clean and bright; *80s* darker, with a bit of digital grain; *70s* darker still and more moving, like old studio machines.
+- *FREEZE*: the tail stays still forever and new sound doesn't go in. Freeze it on a chord and play over it: it becomes a pad.
+- *MOD* (*Amount*, *Rate*): the tail moves a little. A bit makes it soft and lush, a lot makes it chorus-like.
+- *EQ*: *Low cut* and *High cut* only on the reverb: cut the lows (100-300 Hz) so the reverb doesn't muddy the mix.
+- *Pre-delay*: a pause before the reverb starts: the voice stays clear in front and the reverb comes after (20-60 ms on a voice). With *Sync* it follows the song tempo (1/16, 1/8...).
+- *Diffusion* (low: you hear the single echoes; high: a smooth wash), *SIZE* (how big the space is), *Width* (0% in the centre, 150% wider), *MIX* (how much reverb), *Early* (the first reflections, the walls close by: more of them and you hear the room), *DECAY* (how long the tail lasts).
+- *Low ×* and *High ×*: how long the lows and the highs last compared to the rest. With *High ×* at 0.5 the highs fade twice as fast, and that's how a real hall sounds. The boxes below (*below 250 Hz*, *above 4.00 kHz*) say where the lows and the highs start: drag them up or down.
+- *OUT* with the arrow of the *Output*, like on the other effects.
+- The bar at the bottom says in one line what the reverb is doing. *Open* opens the drawer on the right:
+  - *DRIVE*: a bit of warm dirt. *Tape* is soft and round, *Tube* rich and warm, *Fuzz* rough. *Pre* dirties the sound before it goes into the reverb (a dirty sound in a clean space), *Post* dirties the tail.
+  - *DUCK*: the tail steps aside while the sound comes in (the voice, the instrument you send) and comes back up in the pauses: the reverb is big but never covers the words. *Amount* is how much it goes down, *Release* how quickly it comes back.
+  - *GATE*: the tail stops suddenly when the incoming sound drops below the *Threshold*, after *Hold*: the big 80s snare that ends all at once.
+  - *TAIL · 4 s*: the last 4 seconds. Violet is the tail coming out, dashed how it would be without Duck and Gate, grey the incoming sound, red the Gate threshold.
+- Right-click: the *starting points* (Vocal plate, Drum room, Warm chamber, Big hall, 80s snare, Endless space, Shimmer pad, Bloom swell, Dark 70s), the modes, Freeze, Pre-delay in time.
+
+> *Try it:* on return A put a Reverb (Mix goes to 100% by itself) and choose *Vocal plate* with the right-click. Raise the vocal's send A a little at a time: when you start to hear the reverb, go back a bit. That's usually the right amount.
+
+## Delay
+The Delay repeats the sound: an echo, a bounce between left and right, the dub that keeps growing. Like the Reverb it works on a track, or on a return channel (there *Mix* starts at 100% on its own).
+- *The screen*: the two tape reels turn at the pace of the time, the red box is the playback head. The repeats are drawn as bars, top the left side and bottom the right side: each one lower (Feedback) and more blurred (Wear). The arrows *‹ ›* change character, a click on the name shows them all: *Clean* (digital, clean repeats), *Tape* (the tape: it wobbles a little and wears the repeats out), *Analog* (old pedal delays: darker and warmer, with a light chorus), *Cloud* (every repeat becomes a soft cloud, between a delay and a reverb).
+- *TIME*: with *Sync* on it follows the song tempo: *1/16*, *1/8*, *1/4*, *1/2*, straight (*Str*), dotted (*Dot*, one and a half times as long: the classic on vocals) or triplet (*Tri*). With Sync off the time is in milliseconds. *Link*: right and left together; off, *Time R* gives the right side its own time.
+- *FEEDBACK*: how many repeats. Above 100% they grow by themselves (Drive keeps them in check): turn it down to stop them.
+- *Low cut* and *High cut* work at every repeat: each round loses a bit of lows and highs, so the repeats stay behind the voice without muddying the mix.
+- *Wow*: how much the tape wobbles. *Wear*: how much the repeats wear out at every round. *Drive*: warm dirt inside the loop.
+- *MIX* and *Width*. *STEREO*: *Mono*, *Stereo* or *Ping-pong* (the repeats bounce between left and right).
+- *DUCK*: the repeats step aside while you sing or play and come back in the pauses; the box next to it is how much (drag it up or down).
+- *FREEZE*: the repeats that are there go round forever and new sound doesn't go in.
+- *OUT* with the arrow of the *Output*, like on the other effects.
+- Right-click: the *starting points* (Slapback, Vocal 1/8 dotted, Ping-pong 1/8, Dub, Tape echo, Analog 1/4, Cloud pad), the characters, Freeze, Sync.
+
+> *Try it:* on return B put a Delay and choose *Vocal 1/8 dotted* with the right-click. Send a bit of the voice to B: the repeats fill the pauses and step aside while you sing.
+
+## Limiter
+The Limiter is a ceiling: whatever happens, the sound never goes above the *Ceiling*, so it doesn't distort when you export. It goes last on the Master. Raise *Gain* and the song gets louder: the limiter only squeezes the peaks that would hit the ceiling. It looks a few milliseconds ahead, so it goes down in time and smoothly (the sound comes out 8 ms late, always the same).
+- *The graph*: the last 5 seconds. Grey is what comes in, violet what comes out, red (coming down from the top) how much the limiter is turning down, magenta the loudness, dashed the ceiling. If the red goes down a lot and all the time, you're squeezing too much: lower the Gain.
+- *Gain*: how much louder. *Ceiling*: the ceiling (also: drag the arrow on the *OUT* meter; -1 dB is safe for streaming).
+- *Attack*: how far ahead it looks. *Fast* keeps kicks and snares lively, *Slow* is the smoothest, *Normal* is in between.
+- *Release*: how quickly it comes back up. With *AUTO* it decides by itself: after a short hit it comes back quickly, when it squeezes for a long time it comes back slowly, so the song doesn't pump. Keep AUTO almost always.
+- *Link*: at 100% left and right go down together and the stereo stays still; lower, each side goes on its own.
+- *Saturate*: a soft clipper before the limiter rounds the peaks: louder without squashing, with a little grit. Good on techno and drum and bass.
+- *True peak*: it also stops the peaks between one sample and the next, the ones that distort MP3s and streaming. Keep it on.
+- *LOUDNESS (LUFS)*: how loud the song is for the ear, the measure Spotify and YouTube use. *now* is the last 3 seconds, *whole song* everything you've played (click it to measure again from the start). The marks: *-14* for streaming, *-9* for clubs.
+- *GR*: how many dB it's taking away right now.
+- Right-click: the starting points (*Master streaming*, *Master club*, *Safety*, *Drum punch*), measure the loudness again.
+
+> *Try it:* put a Limiter last on the Master, choose *Master streaming* with the right-click and play the loudest part of the song. Raise the Gain until *whole song* is around -14 (for streaming) and the red stays small.
+
+## Auto Filter
+A filter that moves by itself. You can use it by hand straight away, but it can also make very elaborate rhythmic movements.
+- *The screen* shows the sound coming out (violet), the filter curve moving, with a trail of where it has been, and a strip at the bottom showing how far it moves. *Drag the dot*: left and right is the Cutoff, up and down the Resonance. The mouse wheel on the screen also changes the Resonance. A click on an empty spot moves the Cutoff there.
+- *Low pass*, *High pass*, *Band pass*, *Notch*, and the slope: *12*, *24*, *36* or *48* dB per octave (higher is steeper).
+- *CUTOFF*, *RES* (the peak at the cutoff: higher and the filter "sings"), *DRIVE* (some character before the filter).
+- *Clean* is a precise filter. *Warm* is like an analog filter: the sound bends inside it and the resonance sings without getting harsh.
+- *Three sources of movement*, each in its own tab with its own light: click the light to turn it on or off. They work alone or together and add up. The *MOVEMENT* strip shows all of them together over the last 4 seconds (the dashed line is the Cutoff).
+  · *LFO*: six shapes (sine, triangle, saw up, saw down, square, random). *RATE* in time with the song (from 8 bars to 1/32), or in Hz with *Sync* off. *AMOUNT* is how far it moves the filter (up to 4 octaves each way; negative is the other way round). *SPREAD* moves left and right apart (at 180° one opens while the other closes: the sound gets wide). *SMOOTH* softens the steps of square and random.
+  · *ENVELOPE*: the filter follows the volume of the sound: play louder and it opens (negative Amount: it closes). *ATTACK* and *RELEASE* set how fast it follows, *SENSE* makes quiet sounds count too. *Listens to*: the Envelope can follow another channel, for example the kick that opens or ducks the bass filter.
+  · *RHYTHM*: 16 steps you draw with the mouse (click and drag across them), in time with the song. A tall step is the Cutoff, a short step closes the filter (negative Amount: it opens it). *RATE* is how long each step lasts, *GLIDE* how it slides from one step to the next, *SWING* moves every second step a little later. Right-click for ready patterns (Groove, Gate, Offbeat, Pulse, Rise, Fall, Dotted, Flat).
+- *Auto gain*: the volume stays about the same while the filter closes or opens. It works slowly, so it doesn't undo the rhythm. *Mix*: below 100% part of the clean sound stays. *Output*, with the arrow on the *OUT* meter.
+- *Advanced ▸* opens the drawer: *Movement range* (*FROM* and *TO*: the movement never goes beyond them, so the filter never closes completely) and *Restart on play* (when you press Play, the LFO and the Rhythm start again from the bar: always in the same place in the song).
+- Right-click: the starting points (*Moving groove*, *Slow sweep*, *Wah*, *Bass wobble*, *Kick pump*, *Trance gate*, *Breathing pad*), and all the commands of the panel.
+
+> *Try it:* on a pad or a chord choose *Trance gate* with the right-click and press Play: the filter cuts in sixteenths, in time. Then draw your own steps, and raise *GLIDE* to make them slide.
+
+## Saturation
+The Saturation adds harmonics: from a little warmth that makes a sound fuller to total destruction. It has four characters, really different in the harmonics they add and in how they react:
+- *Tube*: the valve. Soft, mostly *even* harmonics: warm and dense. When you play loud its working point moves and then comes back: the sound breathes. Lovely on bass, synths, instruments.
+- *Tape*: the tape. It softens the attacks a little, and the harder you push the more it eats the highs, with a small bump in the lows: dense and analog.
+- *Transistor*: before saturating it lifts the mids (and puts them back after): the dirt is where the ear is most sensitive. Sharper, clear *odd* harmonics, aggressive; playing softly it stays cleaner.
+- *Hard*: a controlled clipper, lots of high harmonics: sound design and electronic sounds.
+The curve works at 4 times the samples, so it doesn't get a harsh digital edge (the sound comes out about 1 ms late).
+- *The porthole* in the middle shows the character (the valve, the reel, the transistor, the clipped wave) and lights up with the Drive and the sound. The arrows *‹ ›* or the buttons below change character.
+- *DRIVE*: how hard the sound goes in. *BIAS*: the asymmetry: up gives more even harmonics (warmer, fuller).
+- *HARMONICS*: the harmonics it's adding right now: *F* is your note, then the 2nd, 3rd... Even ones in magenta (warm), odd ones in lilac (aggressive). Here you really see the difference between the characters.
+- *Color*: which frequencies go into the saturation harder (*Dark* the lows and mids, *Bright* the highs). *Tone*: the balance after. *Mix*: below 100% part of the clean sound stays (parallel saturation). *Output*, also with the arrow on the *OUT* meter.
+- *Auto gain*: the volume stays the same while you turn up the Drive, so you compare by ear and aren't fooled by "louder".
+- *Advanced ▸* opens the drawer: *Low cut* (below that frequency the sound stays clean: the sub of a bass stays intact, only what's above gets dirty) and *High cut* (tames the brightest harmonics).
+- Right-click: the starting points (*Warm bass*, *Vocal warmth*, *Tape glue*, *Crunchy synth*, *Drum smash*, *Destroy*).
+
+> *Try it:* on an electronic bass choose *Warm bass*, open *Advanced* and set Low cut around 100 Hz: the sub stays round and clean, the harmonics above make it heard even on small speakers.
+
+## Drill
+The Drill breaks the drums in time with the song, in drill'n'bass style: rolls that get faster and faster, hits that go backwards, the tape that brakes, pieces of the bar shuffled. Put it on a drum track (or on a group of drums). It always listens to the last bars, and at every step of the grid it decides whether to "drill" that spot, and how.
+- *WHEN*: *CHANCE* (how much of the bar gets drilled: 35 % = about a third), *GRID* (how often it decides: every 1/4, 1/8, 1/16 or 1/32), *LENGTH* (how long a drill lasts, from 1/16 to 1 bar), *VARIETY* (how much each drill differs from the others: length, piece, ramp and pitch), *MIX* (how much of the drill you hear).
+- *WHAT*: the four tricks.
+  - *Repeat* (red): the piece that starts on the step repeats, the roll. *REPEAT* (how short the piece is, 1/8 to 1/128), *RAMP* (right: the repeats get faster and faster; left: slower), *PITCH* (each repeat goes up or down by this many semitones), *DECAY* (each repeat a little quieter).
+  - *REVERSE* (violet): how often a drill plays backwards what has just passed.
+  - *TAPE* (orange): how often the tape brakes to a stop (the pitch goes down with it).
+  - *SCATTER* (pink): how often each step is replaced by a piece from a few steps before, shuffled.
+  Whatever is left over from Reverse, Tape and Scatter is Repeat.
+- The screen shows the pattern of two bars: the steps, the drills with their colours (the lines of the Repeat show where each repeat starts) and the violet line that runs with the song.
+- At the top: the starting points, *GENERATE* (a new pattern: the knobs stay as they are), *Same every bar* (the pattern repeats identical in every bar) or *Evolves* (every bar different), and *DRILL NOW*: hold it down and every step gets drilled (you can also automate it).
+- *PRINT ▾*: the drilled track becomes audio, so you can see it, cut it and move it. *The whole track* (from the bar of its first clip to the end of the last one, with the tail) or *Only the loop* (the loop bars, exact length). Sol plays the track with all its effects into a WAV, and a new audio track appears right below it ("Drums (drill print)") with the same volume, pan and sends but no effects. The original track keeps playing and drilling: press *GENERATE* and print again to collect more variations ("Drums (drill print 2)", 3...). Both play together, so mute or turn down the one you don't want to hear; a print you don't need any more is deleted like any track. It works on MIDI tracks and audio tracks (not on groups or returns).
+- Starting points: *Drill'n'bass roll*, *Gentle stutter*, *Tape brake*, *Glitch shuffle*, *Pitch ladder*, *Falling ratchets*, *Backwards world*, *Total chaos*, *Hold to drill* (nothing happens until you hold DRILL NOW). Right-click: the starting points, Generate, Same every bar or Evolves, Drill every step, Grid, Length, Only repeats, Mix back to 100 %, Print to audio. No delay; every cut has a tiny fade, so it doesn't click.
+
+> *Try it:* on a drum loop choose *Drill'n'bass roll* and press play. Press *GENERATE* until you like the pattern, then turn *CHANCE* up for more chaos.
+
+## Morph
+*SOL MORPH* transforms what the track plays, while it plays: a drum loop, an arpeggio of Sol Synth, a voice. Its heart is *MORPH*, the big vertical control: in the centre (0) the sound is as it is; drag it up towards *TEXTURE* and the sound melts into a pad; down towards *RHYTHM* it is cut in time into hits and pulses. Double-click brings it back to the centre; it can be automated like any knob.
+
+On the way to TEXTURE three things happen, one after the other, and the knobs say how far each one goes:
+- *Soften*: the attacks grow slowly, the hits lose their click (on a voice, the consonants fade and the vowels stay).
+- *Smear*: every frequency stays and fades slowly, up to six seconds: the sound spreads into a cloud.
+- *Tune*: the sound is pulled onto the notes of *Key* and *Scale* (in every octave) and rings as pure notes: a beat becomes a chord, a voice becomes a choir of ghosts.
+- *FREEZE*: the spectrum stops where it is and keeps ringing, even when the track stops playing.
+- *GRAINS*: a cloud of small pieces (grains) of the transformed sound of the last seconds, playing one over the other. It arrives in the upper part of MORPH; *Grains* says how much you hear it. In SOL MORPH big: *Size* (from 20 ms, a crackle, to 800 ms, slices of sound), *Density* (from a few grains per second to a thick cloud), *Scatter* (from how far back, up to two seconds, a little out of tune and around the stereo), *Pitch* (in semitones: +12 an octave up, -12 down), *REVERSE* (half of the grains play backwards). With FREEZE on, the grains keep picking from the frozen sound.
+
+On the way to RHYTHM the sound is cut in time with the song, on 16 steps: first it pulses, then it closes between one hit and the next, and last come Decay, Pitch and Chance. In SOL MORPH big:
+- *Rate*: how long a step is (1/4, 1/8, 1/8T, 1/16, 1/16T, 1/32).
+- *Pattern*: ready patterns (Broken, Straight, Eighths, Offbeat, Gallop, Dotted, Sparse, Stutter, Trance, Halftime) and *Random pattern*. Click a step to switch it on or off, drag to paint; right-click for the patterns, shift left or right, invert.
+- *Gate*: how much of each step stays open: short for staccato hits, long and the sound only breathes.
+- *Decay*: each hit fades away, from flat to dry like a plucked string.
+- *Pitch*: each hit starts higher or lower (in semitones) and slides onto its note, like a laser or a tom.
+- *Chance*: now and then a hit surprises: it skips, repeats the hit before (a stutter) or jumps an octave.
+With FREEZE on, the frozen sound is cut in time too.
+
+*LAB* lets another track colour this one. Pick *Source B* (any track, group or return), then:
+- *A ↔ B*: up to 60 % this sound takes the colour of B, its bright and dark frequencies (the drums take the colour of a voice); beyond 60 % the frequencies of B play, with the rhythm and the volume of this sound (the drums sing with the voice).
+- *Follow*: this sound plays when B plays: at 0 on its own, at 100 only when B plays.
+With LAB on, RHYTHM cuts the coloured sound in time.
+
+*EVOLVE* moves a knob by itself, slowly, in time with the song. Switch it *ON*, choose how many bars the curve lasts (1 to 32, then it starts again), its shape (*Rise*, *Fall*, *Rise & fall*, *Wave*: four times, *Drift*: wanders at random), what it moves (*Morph*, *A ↔ B*, *Smear*, *Tune*, *Grains*) and *Amount* (below zero it moves the other way: with Morph, towards RHYTHM). The red line on the curve shows where it is now; on MORPH a small ring shows where EVOLVE is taking it.
+
+*Presets* (the button at the top) has ready-made sounds: for drums (Drum pad, Bell drums, Laser toms, Stutter beat), for a voice (Ghost choir, Whisper cloud, Robot singer, Vocal chop), for synths and pads (Melted arp, Shimmer octave, Trance gate...), for LAB and for EVOLVE; *Save preset...* keeps your own. *GENERATE* invents a new sound, with a name, in the style written next to it: *Pad*, *Choir* (for voices), *Cloud* (grains), *Chop* (a rhythm), *Glitch* (wild hits), *Lab* (coloured by Source B), *Evolving* (moves by itself), or *Any*. Picking a style invents one at once; click GENERATE again for another. Presets and GENERATE never change Key, Quality or Source B.
+
+*RENDER* turns the track with Morph into audio: *the whole track* (with its tail) or *only the loop*. A new audio track appears below, named like the track with "(morph)", with the same volume, pan and sends: cut it, move it, reverse it like any clip. The track you started from is muted and keeps Morph, so you can change it and render again ("(morph 2)"...). While it renders, SOL MORPH big hides; OPEN brings it back. Render works on tracks, not on groups or returns.
+
+The screen shows the sound coming out, scrolling from right to left: red while it's the real sound, violet while it melts. *Mix* and *Output* at the right; *OPEN* opens SOL MORPH big, with *Width* and *Quality* (*Eco* for slower computers, *High* for the smoothest sound). Morph delays the sound by 2048 samples; Sol DAW makes up for it, so the tracks stay together. Right-click: GENERATE and its styles, Presets, RENDER, back to the original, halfway or all the way to texture or to rhythm, the rhythm patterns, LAB's Source B, EVOLVE (on/off, length, shape, what it moves, amount), Freeze.
+
+> *Try it:* put Morph on a drum track and drag MORPH slowly up while the song plays: the beat melts into a dark chord in C minor. Then try it on a pad, dragging MORPH down: the pad becomes a rhythm. And on a voice. Then put Morph on the drums with the voice as Source B in LAB, and switch EVOLVE on: over 16 bars the drums melt and come back by themselves. Or pick the Glitch style and press GENERATE a few times while the drums play; when one is good, RENDER it and cut the best bars.
+
+## Utility
+*Gain*, *Pan*, stereo *Width* (0% is mono, 100% as it is, 200% wider), *Bass Mono* (below that frequency the sound becomes mono: the lows stay tight and powerful even with a very wide synth), *Mono* and the phase of each side (*Phase L*, *Phase R*). On the left the stereo image: a mono sound is a straight vertical line, a wide sound opens sideways, with a violet trail that fades; next to it the output levels.
+
+## Groups
+The tracks of a group (see {Tracks|tracks}) play into the group channel, which sits right after them with a border all around in its colour: volume, pan, sends, M and S apply to the whole group together. The group then goes to the Master.
+
+## Returns
+*+ Return* adds a return channel, up to four: A, B, C and D. Every track can send a bit of its sound to it with its send. Later, when Sol DAW has more effects, on the returns you'll put for example a reverb shared by all the tracks; for now they are extra channels to gather sounds.
+
+- The send: raise it to send more sound. Double-click: closed.
+- Right-click on the send: *Post-fader* (follows the track's volume and pan) or *Pre-fader*.
+- Right-click on a return: *Rename...* (for example "Reverb") or *Remove return*.
+- *S* on a return: you hear only the soloed returns, while the tracks keep sending sound to them.
+
+## Where the sound comes out
+The Master comes out of the audio interface outputs chosen in {Settings|settings}, Audio page, under *Master on*.

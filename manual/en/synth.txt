@@ -1,0 +1,91 @@
+title: Sol Synth
+where: Track instrument → Sol Synth 1
+see: sampler, sequencer, library, tracks
+
+Sol Synth is the Sol DAW synth, the one every new track has at first. On the outside it's simple: one wave, a live display and six big knobs. Inside, with the *ENGINE* button, it's a real synth: two oscillators, the "supersaw", sub and noise, a warm filter with its own envelope, mono and legato with glide, its own effects (chorus, delay, reverb) and a lab for strange sounds. It plays up to 16 notes together.
+
+Your old songs sound exactly as before.
+
+## Where it opens
+You see it in the *Instrument* page of the bottom panel, when its track is selected; the row at the top of that page changes the track's instrument (Sol Synth, Sol Sampler, Sol Drum, Sol Pad). With a click on the button with the wave, in the track name, it opens in a separate window that stays on top of the others.
+
+## The sounds
+At the top there is the name of the sound. *◀* and *▶* go through the Sol Synth sounds one by one; a click on the name opens all of them, about 170, by category (*Pad*, *Bass*, *Lead*, *Pluck*, *Keys*, *Brass*, *Arp*, *FX*, *Lab*); inside each category they are grouped by style: *Synthwave*, *Darksynth*, *Techno*, *Minimal*, *House*, *Trance*, *EDM*, *Drum and bass*, *Electro*, *Lo-fi*, *Ambient*, *Industrial*. *By style* opens one style with all its categories: everything for a techno track, for example. At the bottom of that menu, *Mine*: the sounds you saved with *Save preset*. In the LIBRARY, *Search* also finds a style (type *trance*).
+
+Under the name, the bar of ideas, as in Sol Drum ENGINE:
+- The categories: a click on one makes a brand-new sound of that category at once (a bass stays a bass). *LAB* makes strange sounds: each one uses at least two things of the lab (see LAB below).
+- *GENERATE*: a brand-new sound of the chosen category, every time different.
+- *MUTATE*: takes the sound you have and changes it a little, in a new direction. *Amount* says how much: 10 % a touch, 100 % almost a new sound.
+- On the display, at the bottom right, the *last sounds* (1, 2, 3...): every GENERATE and MUTATE adds one, number 1 is the sound you started from. Click on one to go back to it.
+
+> *Try it:* click *BASS* five times and play a few low notes on the keyboard: five basses. Go back with the little numbers to the one you liked, then *MUTATE* it once or twice and keep it with *Save preset*.
+
+## The panel
+- *SIN*, *TRI*, *SAW*, *SQR*, *WT*: the wave of the first oscillator. *Sine* is soft and clean, *Triangle* still gentle, *Saw* full and bright (the most "synth" one), *Square* hollow like old video games. *WT* is a wavetable: a row of waves (the same as in Sol Drum ENGINE), chosen in ENGINE.
+- The *display*: the sound coming out right now, drawn in violet light with its trails (*LIVE*). When nothing plays, it shows the wave of the two oscillators.
+- *Cutoff* and *Reso*: the filter. Turn Cutoff down and the sound gets darker; Reso makes it "sing" around the cutoff. Turning them switches the filter on by itself.
+- *Attack* and *Release*: how the sound is born (fast like a pluck, slow like a pad) and how long its tail lasts.
+- *Fat*: more copies of the sound, a little out of tune and open to the sides: from one clean voice to the big "supersaw" of synthwave.
+- *Motion*: the sound starts moving by itself, in time with the song: the filter opens and closes once per bar (it's *LFO 1* on the Cutoff, see MOD below). At the minimum it's still.
+- *Drive*: dirtier, warmer.
+- At the bottom a *keyboard*: play it with the mouse to try the sound. The notes the track plays light up on it.
+- *ENGINE*, the violet button that shines every now and then: the whole sound.
+
+> *Try it:* SAW, Fat at the maximum, Cutoff a bit down, Attack and Release high: play a chord on the keyboard. It's a synthwave pad. Now Attack at the minimum, Release short: the same sound becomes a pluck.
+
+## ENGINE
+A window of its own, which you can move and resize; it stays above the others. At the top the big display, at the bottom the keyboard, in the middle the modules (the little light on the left of the title switches a module on and off). Five pages: *SOUND*, *MOD*, *FX*, *LAB* and *ARP*. At the top right, *RENDER* and *LIBRARY*.
+
+*SOUND*:
+- *OSC 1*: the wave (*WT* opens the menu of the tables, and *Position* chooses where in the row), *Level*, *Octave*, *Unison* (how many copies) and *Detune* (how out of tune they are), *PW* (how wide the square is).
+- *OSC 2*: a second oscillator. *Semi* and *Fine* put it higher or lower (+7 is a fifth, +12 an octave). *SYNC* makes it restart with OSC 1 (the screaming sound of 80s leads), *RING* multiplies the two (bells, metal), *FM* lets it move the pitch of OSC 1 (glassy, electric sounds).
+- *SUB / NOISE*: a square wave one or two octaves below (*-1 OCT*, *-2 OCT*), the weight of the basses; and the noise, with its *Color* from dark to bright.
+- *FILTER*: *LP 24* the warm low-pass of the 80s, *LP 12* softer, *HP* takes away the lows, *BP* keeps only the middle. The curve shows what passes; the dotted one shows where the envelope takes it. *Env* says how much the *FILTER ENV* opens (or, with a minus, closes) the filter; *Key* makes it brighter on the high notes.
+- *AMP ENV* and *FILTER ENV*: the two envelopes, drawn. *Attack* how long it rises, *Decay* how long it comes down, *Sustain* where it stays while you hold the key, *Release* how long the tail lasts after. They move in curves, like the envelopes of analog synths: the Attack rises decisively (a bass stays full even with a few milliseconds of Attack), Decay and Release come down quickly at first and then fade softly.
+- No clicks: every note starts softly from zero, a new note on a voice that is still sounding (in MONO, or when the 16 voices are all busy) continues from where the sound is, without starting again from scratch.
+- *VOICE*: *POLY* plays chords; *MONO* one note at a time (the last key you press); *LEGATO* one note too, but the new note doesn't restart: it slides from the old one. *Glide* is how long the slide lasts (in Mono and Legato). Release a key while holding another one and the sound goes back to it. *Velocity*: how much the strength of the key counts.
+- *OUT*: *Drive*, *Width* (how wide the copies of Unison open) and *Volume*.
+
+*MOD*: the violet modulations, what moves by itself. Each one has its little light, its curve (how it moves in the first seconds of a note) and, on the right of the title, the menu of *what it moves*: Pitch, OSC 2 pitch, Cutoff, Reso, WT position 1 and 2, PW, FM, OSC 2 level, Noise, Detune, Volume, Pan, Drive, and from the lab Fold, Crush and Wow. Touching a button of a modulation that is off switches it on.
+- *LFO 1* and *LFO 2*: a wave that goes up and down: *SIN*, *TRI*, *SAW*, *SQR*, *S&H* (a new random value at every step). *Rate* is how fast; with *SYNC* it follows the tempo of the song, in notes (1/4, 1/8, 2 bars...). *RETRIG* makes it start again at every note; without RETRIG, with SYNC and the song playing, it follows the bars, so every note moves together with the beat. *Delay* makes it arrive slowly after the start of the note: LFO 2 on Pitch with a little Amount and some Delay is a real vibrato. *Amount*: how much, up or down.
+- *MOD ENV*: one more envelope, once per note: rises in *Attack*, falls in *Decay*. On *WT position* the wave changes during the note; on *Pitch* it's a laser.
+
+*FX*: the effects after the sound, in a row from left to right. Each one has its little light and its picture; touching a button of an effect that is off switches it on.
+- *CHORUS*: a copy of the sound that moves a little, left against right: the sound gets wide and shiny. *I* and *II* are the classic slow chorus of the 80s, *I+II* fast and light, *WIDE* the widest. *Rate* is how fast, *Depth* how much, *Mix* how much you hear it.
+- *DELAY*: the echo. With *SYNC* the *Time* is in notes and follows the tempo of the song (*1/8.* is the dotted eighth of so many synthwave and ambient parts); without SYNC it's in milliseconds. *PING-PONG* sends the first echo to the left, the next to the right, and so on. *Feedback*: how many echoes; *Tone*: darker or brighter echoes; *Mix*: how loud they are.
+- *SPACE*: the reverb. *ROOM* a small room, *PLATE* bright, *HALL* a big hall with a long tail. *Size* how big, *Damp* how dark the tail is, *Mix* how much you hear it. The picture shows how long the tail lasts.
+
+*LAB*: the lab, in magenta: strange things, for sounds that are a bit crooked, old, broken, alive.
+- *TUNING*: other ways of tuning the notes. *EQUAL* is the usual one; *JUST* has the pure intervals (sweeter chords, a little "out" in some keys); *QUARTER* puts a quarter tone between one key and the next; *19-TONE* divides the octave in 19; *SLENDRO* and *PELOG* are the scales of the gamelan (every key goes to the nearest note of the scale); *BROKEN* makes every key a little out of tune in its own way, always the same (*Spread*: how much). *Root* is the note the scale starts from. *Drift*: every note you play comes out a little flat or sharp, different every time, like an old analog synth.
+- *TAPE*: as if the sound came from an old tape. *Wow* makes the pitch wave slowly, *Flutter* fast; all the notes move together, like a real tape. *Age*: darker, a little saturated, the hiss that follows the sound (in the silence it's quiet) and, very old, the sound that drops for a moment.
+- *FOLD*: folds the wave on itself: from a sine you get metallic, rough sounds full of harmonics. *Shape* folds it more on one side. With an LFO or MOD ENV on *Fold* the sound changes all the time.
+- *CRUSH*: the grainy sound of old samplers and computers. *Bits*: fewer, rougher; *Rate*: fewer samples, a "dirty" digital sound; *Mix*: how much.
+- *CHAOS*: every note picks something at random: *PITCH*, *CUTOFF*, *WAVE*, *PAN* (choose which). *Amount* is how far. *Glitch*: now and then a note jumps an octave or a fifth.
+
+> *Try it:* choose the sound *Rusty Music Box* (category *Lab*) and play a little melody on the keyboard: then, in LAB, turn *Wow* and *Age* up and down. Or click *LAB* in the panel a few times: every time a new strange sound.
+
+> *Try it too:* in ENGINE choose *LEGATO*, Glide 150 ms, SAW, LP 24 with Cutoff low and Env +50 %: hold a note on the keyboard and click another one. It's an 80s bass that slides.
+
+*ARP*: the arpeggiator. Switch it on with its little light (or touch one of its buttons), hold a chord and it plays the notes one at a time, in time with the song (with the song stopped it starts from the first key you press).
+- *UP*, *DOWN*, *UP/DOWN*: the notes going up, down, up and down. *RANDOM* in random order, *PLAYED* in the order you pressed them, *CHORD* all together, like a stab.
+- *HOLD*: the notes keep playing when you release the keys; a new chord takes the place of the old one.
+- *Rate*: how fast (1/16 is the classic one). *Octaves*: the same notes again one, two or three octaves higher. *Gate*: how long each note lasts, from a dry stab to legato. *Swing*: the off-beat notes a little late, more groove.
+- The picture shows how the mode plays a chord, step by step.
+
+*DRILL*, in magenta, is the strange side of the arpeggiator. The lane shows the last steps as they play.
+- *Chance*: how many notes play. At 100 % all of them; lower, some steps stay silent, every time different.
+- *Ratchet*: now and then a step breaks into 2, 3 or 4 very fast hits: the bursts of drill'n'bass.
+- *Leap*: now and then a note jumps an octave up (or down).
+- *Accent*: some notes louder, the others softer.
+
+> *Try it:* choose *Bit Arp* (category *Lab*), go to ARP, *UP/DOWN*, *Octaves* 2, *Ratchet* 30 %, *Chance* 80 %: hold a chord on the keyboard.
+
+*RENDER*: your sound becomes a WAV file, with all its tail (Delay and Space included). *Render the last note* takes the last note you played (C3 if you haven't played yet), held for two seconds; *Render the last chord* the last chord (with ARP on, you get the arpeggio); *Render 4 variations* four versions of the same note, each one a little different (with CHAOS and Drift really different). The file appears at the top left of the display: *drag it* onto an audio track, a Sol Drum pad or into the Sampler, to cut it, reverse it, stretch it. A click on it opens its folder. All the files go in *Music/Sol DAW/Samples/Sol Synth*, and the {Library|library} shows them under *Folders* → *Sol Synth renders*.
+
+*LIBRARY*: a drawer on the right with all the sounds. *FACTORY*: the Sol Synth ones; *MINE*: yours, saved with *Save preset*. Below, the categories and *★* (only the favourites), and *Search*.
+- A click on a sound: it goes on the synth at once (and you can play it on the keyboard). The little star on the left: favourite (the favourites go on top).
+- Drag a sound onto a track: that track gets it (below the tracks: a new track).
+- Right-click: *Load*, favourite, *Render to WAV* (without changing the sound you have); on yours also *Rename*, *Duplicate*, *Show in folder*, *Delete* (it goes to the trash).
+
+## Presets
+*Save preset* saves the sound with a name. You find it in the {Library|library}, Instruments section, inside Sol Synth: double-click, or drag it onto a track, and the sound is its.

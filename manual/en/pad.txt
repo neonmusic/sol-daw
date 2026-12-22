@@ -1,0 +1,65 @@
+title: Sol Pad
+where: Track instrument → Sol Pad
+see: synth, sequencer, tracks
+
+Sol Pad is the instrument for pads: deep, dark, slow sounds that fill the space behind a track and take it somewhere else. A pad can change a song completely. Sol Pad is made of four layers of sound that you mix in a square, a long filter and envelope, chords on one key, slow movements that can last minutes, and a huge space around it.
+
+## Where it opens
+Choose it in the *Instrument* page of the bottom panel (the row at the top: Sol Synth, Sol Sampler, Sol Drum, *Sol Pad*) or with a right-click on the track: *Instrument → Sol Pad*. The small panel has the sound, the four layers, the wave, the BLEND square, six big knobs and a keyboard. *EDIT*, the violet button that shines every now and then, opens Sol Pad big, with everything, in a window of its own that stays above the others.
+
+## The sounds
+At the top there is the name of the sound. *◀* and *▶* go through the Sol Pad sounds one by one; a click on the name opens all of them, 112, by style (*Dark*, *Deep*, *Warm*, *Alien*, *Cinematic*, *Lab*, *Glass*, *Choir*, *Synthwave*, *Ambient*). At the top of that menu, *Last sounds*: the ones GENERATE and MUTATE made (number 1 is the sound you started from); click one to go back to it.
+
+Next to the name, the ideas, as in the other Sol instruments:
+- The *style* box: the style GENERATE makes.
+- *GENERATE*: a brand-new pad of that style, every time different, with its own name and at the same loudness as the others.
+- *MUTATE*: the pad you have, moved a little in a new direction; its name gets a number, (2), (3)... In EDIT, *Amount* says how much: 10 % a touch, 100 % almost a new pad.
+
+## The four layers
+- *A · Wave*: a wavetable, a row of 32 waves that change little by little. The list on the right has 12 tables made for pads (*Ghosts*, *Abyss*, *Glass Choir*, *Cold Organ*, *Dead Signal*, *Ash Bells*, *Drowned Choir*, *Iron Lung*, *Night Ferry*, *Sea of Glass*, *Static Saints*, *Void Strings*). *Position* chooses the wave; *Sweep* makes it slide by itself while the note plays, in *Time* seconds; *Warp* bends the wave, brighter.
+- *B · Analog*: the waves of the old synths (*Saw*, *Square*, *Triangle*, *Sine*, *Saw + Square*). *Drift* makes every copy wander a little, like a real old synth. *Pulse* is how wide the square is.
+- *C · Texture*: the air around the sound: *Breath* (a breath on the note: *Key* says how much it follows the note), *Wind*, *Tape* (hiss and crackles), *Rain* (drops), *Ocean* (waves coming and going). *Tone* darker or brighter, *Motion* how much it moves.
+- *D · Depth*: the floor under everything, one or two octaves down. *Fifth* adds the fifth, *Warmth* makes it rounder and warmer.
+
+Every layer has its light (on or off), *M* (mute) and *S* (solo: you hear only that one) and a bar for its level: drag it. Click a layer to edit it; right-click for the same things in a menu.
+
+## BLEND
+The square with the four layers in the corners. Drag the point: near a corner that layer is stronger, in the middle all four are equal. The point can *orbit* by itself, slowly, so the pad changes colour while you hold it (*Orbit size* and *Orbit rate*, also from the LFOs). Right-click: centre the point, stop or start the orbit, only one layer.
+
+The square can be written into the song, like a knob, with X and Y together: right-click the square → *Write BLEND into the song*. Under the track the two lanes *Blend X* and *Blend Y* open, both writing. Press Play and move the point: when you stop, your movement stays in the song, and the next time the point moves by itself along your path. The same command is in the right-click menu of the two lanes. You can also draw the two curves by hand (right-click the track → *Automation → Sol Pad → Blend X*).
+
+## SIMPLE and the macros
+At the top of the big window, *SIMPLE* and *EDIT*. SIMPLE is for playing and colouring the pad without going into the layers: the big live wave, the BLEND square, the eight *macros*, the EVOLVE bar and the keyboard. The small panel in the Instrument page has the same eight macros.
+
+The macros work on top of the sound: they never change the sound you saved, and they can be automated like any knob.
+- *Dark*, *Depth*, *Motion*, *Drift*, *Air*, *Space* start from the centre: in the centre the pad is as it was made; turn right for more, left for less.
+  - *Dark*: the filter closes, the waves and the texture get darker.
+  - *Depth*: more of the floor, and past the middle one more octave down.
+  - *Motion*: the LFOs and the BLEND orbit move more (all the way left they stop).
+  - *Drift*: the unison opens, the copies wander, the whole pad slides slowly, like an old tape.
+  - *Air*: more breath, wind and rain, a brighter top.
+  - *Space*: a bigger, longer reverb (it switches Huge Space on if it was off).
+- *Shimmer* and *Freeze* start from zero: they are two effects of their own.
+  - *Shimmer*: the sound goes into a reverb that sends it up an octave, again and again: it rises like light.
+  - *Freeze*: the reverb gets longer and longer; at the top it never ends and stops taking new sound. Turn it up while a chord plays: the last seconds become an endless cloud, and you play on top of it.
+
+## EVOLVE
+A very slow curve that takes the pad somewhere by itself. It's the second tab of *MOTION* in EDIT (*LFO 1-2*, *EVOLVE*), and a bar in SIMPLE.
+- *EVOLVE ON* switches it on. *Length*: how long the journey lasts, from 4 to 64 bars. *Shape*: *Rise*, *Fall*, *Rise & fall*, *Wave* (comes and goes, again and again).
+- *Starts*: *Each chord* (a new chord, after letting all the keys go, starts the journey again) or *Song bars* (it follows the bars of the song while it plays).
+- Four destinations, each with how far it goes (*Amount*, also backwards): the wave, the filter, BLEND, Shimmer, Dark, Air... everything the LFOs can move, and the macros.
+- The red line and the dot show where you are in the journey.
+
+> *Try it:* EVOLVE ON, 16 bars, Rise, destinations *A Position* and *Shimmer*. Hold a chord: in 16 bars the pad opens and starts to shine.
+
+## The rest of EDIT
+- *VOICE*: *Poly* (chords) or *Mono* (one note that slides to the next, with *Glide*). *Vel* is how much the strength of the key counts.
+- *UNISON*: how many copies of A and B (up to 9), *Detune* how out of tune, *Spread* how open to the sides.
+- *CHORD*: one key plays a whole chord (*Minor*, *Min 9*, *Min 11*, *Sus 2*...). *HOLD*: the notes stay after you let the keys go; a new key, after letting them all go, changes the chord.
+- *FILTER*: *LP 24 warm* (with a soft saturation before), *LP 12*, *HP*, *BP*, *Off*. *Env* opens it with the volume envelope, *Key* opens it more on high notes.
+- *AMP*: *Attack*, *Decay*, *Sustain*, *Release*, up to 20 and 30 seconds.
+- *EFFECTS*: *Chorus*, *Tape Delay*, *Huge Space*. The light turns one on; click the name for its knobs.
+- *MOTION*: two LFOs, slow waves that move what you choose (*→ A Position*, *Cutoff*, *Blend X*, *Pitch*...). With *SYNC* they last 1/16 to 32 bars of the song; without, *Rate* in Hz. *S&H smooth* glides between random values, *Drift* wanders.
+- Next to the keyboard, the *pitch wheel* (red, it springs back) and the *mod wheel* (violet: it opens the filter).
+
+> *Try it:* choose *Abyss*, turn on *HOLD* and *Min 9* in CHORD, play one low key and let it go. Now drag the BLEND point slowly around the square: the same chord becomes four different worlds.

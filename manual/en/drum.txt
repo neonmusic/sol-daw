@@ -1,0 +1,144 @@
+title: Sol Drum
+where: Track instrument → Sol Drum
+see: tracker, sequencer, sampler, library
+
+Sol Drum is the Sol DAW drum machine: 16 pads, each with its own sound. All its sounds are made by the code, like in the classic drum machines: no sample to download, they come with Sol DAW. There are seven machines (808, 606, 707, 909, Electro, Synthwave, Drum and bass) and seven ready-made kits; on every pad you can also put a sample of your own.
+
+## Putting it on a track
+In the *Instrument* page of the bottom panel click *Sol Drum* in the row at the top. Or right-click on the track name → *Instrument* → *Sol Drum*. Or drag Sol Drum from the {Library|library}, Instruments section, onto a track. You see it in the Instrument page of the bottom panel; with a click on the button with the wave it opens in a separate window.
+
+## The pads
+The 16 pads are in four rows; the first, the kick, is at the bottom left. Every pad plays a note, from C-2 upwards:
+- bottom row: Kick, Rimshot, Snare, Clap;
+- second row: Low conga, Low tom, Closed HH (hi-hat), Maracas;
+- third row: Mid conga, Mid tom, Open HH, High conga;
+- top row: High tom, Cymbal, Cowbell, Claves.
+
+That is the *808 Classic* kit, the one Sol Drum starts with. Every kit keeps the same order (kick at the bottom left, snare on the third pad, the hi-hats in the third column...), so the patterns of the {Sol Sequencer|sequencer} and the MIDI drum files play right with all of them.
+
+A click on a pad plays it and selects it: on the right you see its sound and its knobs. The small letters *M* and *S* on the pad are mute and solo, just for that pad.
+
+## Ready-made kits
+*Load kit*, at the top right, changes all 16 pads in one go:
+- *808 Classic*: deep kick, snappy snare, the hats of hip-hop and trap.
+- *606 Thin*: the little sister of the 808: short kick, dry snare, thin bright hats.
+- *707 Punch*: harder kick and snare, tambourine and ride: house.
+- *909 Techno*: the kick with the click in front (and a *Hard kick* with drive), the techno clap, metallic cymbals.
+- *Electro*: a very long deep boom, zaps and lasers, the 808 hats.
+- *Synthwave 84*: in the Linn style of the 80s: tight kick, the big gated snare that closes all at once, toms that fall, tambourine, cabasa and shaker.
+- *Drum and bass*: short hard kick and a sub kick, high crisp snare and a soft ghost snare, very tight hats.
+Under them there are *Your kits*, the ones saved with *Save preset*, and *Load a kit file...* to open a kit from any folder. A folder of kits inside *~/Musica/Sol DAW/Preset/Sol Drum* (for example *Techno* or *Synthwave and 80s*) becomes a submenu of its own, and a group in the Library under Sol Drum: put the kits you make in folders to keep them tidy.
+
+## Changing one pad's sound
+Right-click on a pad → *Sound*: all the sounds of Sol Drum, machine by machine. Choose one and you hear it at once: for example the 909 kick, the big Synthwave snare and the 606 hats in the same kit. The pad keeps its note, its knobs start again from that sound. Then *Save preset* keeps your mix as a kit.
+
+> *Try it:* *Load kit* → *Synthwave 84*. Click on the third pad of the bottom row: the big gated snare. Then right-click on the first pad → *Sound* → *909* → *Hard kick*.
+
+## The pad knobs
+- *Level* and *Pan*: how loud and where, between left and right.
+- *Tune*: higher or lower. With a sample it becomes *Semitones*, and next to it there's *Cents* for small corrections.
+- The fourth knob changes with the sound: *Punch* for the kick, *Snappy* for the snare, *Hands* for the clap, *Brightness* for the hi-hats and the cymbals, *Pitch drop* for the toms, *Tone* for congas and cowbells, *Drive* for the hard kicks, *Zap* for the electro zaps and lasers.
+- *Fade in*: how long the sound takes to arrive. At zero the hit is sharp.
+- *Decay*: how long the tail lasts. With a sample, at maximum it means *All*: the whole sample plays.
+- *Cutoff*: removes the highs, for a darker sound.
+- *Fade out*: the end of the sound fades away in this time, so a cut snare doesn't stop dry.
+- *Release*: what happens when you let go of the key, or when the note in the clip ends. All the way right it says *One shot*: the hit plays to the end, like a real 808 (that's how it starts). Turn it down and the hit fades in that time as soon as the note ends: long notes ring, short notes are short. It works on the Sol Drum sounds too.
+
+Double-click on a knob: it goes back to its starting value.
+
+## ENGINE: build your own sounds
+At the bottom right of Sol Drum, next to the knobs of the whole kit, there is the violet *ENGINE* button (every now and then a reflection of light runs over it). Click it, or right-click on a pad → *Open in ENGINE*: a window opens where you build the sound of the selected pad from scratch. The window can be moved and resized wherever you like, and stays above the others.
+
+Everything you turn changes the sound of the pad at once, while you hear it: with *Auto-play* on, when you let go of a knob the pad plays by itself (or press *Play*). Nothing changes until you touch something: opening ENGINE on a pad leaves it as it was.
+
+Under the title, the bar that is always there:
+- *LIBRARY*: opens the drawer with all the sounds (see below).
+- *SIMPLE* and *ADVANCED*: the two views of the same sound. *Simple* shows the display and seven big knobs; *Advanced* shows every layer, the whole chain and the two modulations.
+- The families: *KICK*, *SNARE*, *CLAP*, *HAT*, *TOM*, *PERC*, *FX*. A click on one makes a brand-new sound of that family at once.
+- *GENERATE*: a brand-new sound of the chosen family, every time different, always of that family (a kick stays a kick). Every new sound arrives as loud as the others.
+- *MUTATE*: takes the sound you have and changes it a little, in a new direction, without switching on layers that are off. *Amount* says how much: 10 % is a touch, 100 % almost a new sound. When a sound is almost right, mutate it two or three times.
+- On the display, at the bottom right, the *last sounds* (1, 2, 3...): every GENERATE and MUTATE adds one, number 1 is the sound you started from. Click on one to go back to it: you can experiment without fear of losing the sound you liked.
+
+The *Simple* view has seven big knobs: *Pitch* (higher or lower, in semitones), *Punch* (the jump of the tone and the attack), *Decay* (how long), *Tone* (darker or brighter), *Snap* (the stick hitting), *Drive* (dirtier) and *Width* (how wide the sound opens, the same knob as in OUT). At the center the sound is as it was: turn a knob back to the center and it comes back.
+
+At the top, the *display*: the hit drawn in violet light, with the trails of the versions before it, so you see what changed. The colored curves show how long each layer lasts; the dotted violet lines are the modulations that are on.
+
+A drum sound is made of four *layers*, each with its little light: click on it to switch the layer on or off.
+- *TONE 1*: the body of the sound, the skin of the drum. The wave (*SIN* round, *TRI*, *SQR* full, *SAW* bright), *Pitch*, *Drop* (how much higher it starts: the "boom" of the kicks and toms), *Drop time* (how fast it falls), *Decay* (*Pad* means: as long as the pad's Decay), *Drive*.
+- *WT*, the wavetable, on Tone 1 and Tone 2: instead of one fixed wave, a row of waves that change little by little. A picture of the row appears in the layer: the wave playing now is lit in violet; click on the picture to choose the table, each one drawn: *Analog* (from round to bright), *Pulse* (the square that gets thinner), *Vocal* (a-e-i-o-u), *Metal*, *Bell*, *Digital*, *Glass*, *Grit*. *Position* chooses where in the row the hit starts, *Sweep* how far it moves during the hit (forwards or backwards: the red dotted line in the picture), *Sweep time* how fast. A tom with *Vocal* and some Sweep seems to talk while it falls; a kick with *Analog* and Sweep forwards starts round and gets rough. High notes stay clean: the waves are made without the harmonics that would hiss.
+- *TONE 2*: a second tone, the ring of a snare or the second note of a cowbell. *FM* makes it move the pitch of Tone 1 (metallic, electronic sounds), *RING* multiplies the two (bells, strange metals). *Decay* at the minimum says *Tone 1*: it lasts as long as Tone 1.
+- *NOISE*: the wires of a snare, the hiss of the hi-hats, the hands of a clap. *Color* goes from dark to bright, *LP*, *BP*, *HP* filter it with *Cutoff* and *Reso*, *DIGI* makes it grainy. *Metal* adds the six square waves of the 808 hats and cymbals, *Metal tone* raises them.
+- *CLICK*: the stick hitting, a very short attack: a breath of *NOISE* or a tuned *PULSE*.
+
+Then the *chain*, from left to right:
+- *HANDS*: the noise repeats a few times close together, like the hands of a clap.
+- *FILTER*: a filter on the whole sound (*LP*, *HP*, *BP*, *NOTCH*), that can open or close by itself with *Env* and *Env time*. *COMB* is different: a very short echo that repeats and rings at a note. *Pitch* is the note, *Feedback* how long it rings: noise becomes a metal tube, a hit becomes a string. *Env* makes the note slide.
+- *DRIVE*: *Drive* dirties the whole sound, *Crush* takes bits away (down to 3 bit, very digital).
+- *SPACE*: a small reverb or echo only for this pad, with its little light. *ROOM* a room, *PLATE* the bright plate of the 80s, *ECHO* an echo that bounces between left and right. *Size* is how long the tail lasts (with ECHO: the time between the repeats), *Mix* how much of it you hear. A snare with PLATE and the Gate in OUT is pure synthwave.
+- *OUT*: *Level*, the *Gate* (the sound closes all at once: the 80s trick), the *Decay* of the pad and *Width*: the body of the sound (the tones, the click) stays in the center, while the noise, the hands and the metal open to the sides. In mono nothing changes: the sound stays exactly as it was.
+
+At the bottom, the two violet *modulations*, *MOD 1* and *MOD 2*: each one moves a knob by itself during the hit. Switch one on with its little light (or just touch it), then choose on the right *what it moves*: the pitch of Tone 1 or Tone 2, the FM, the WT position, the color or the cutoff of the noise, the filter, the level, the width or the crush.
+- *LFO*: a wave that goes up and down, starting again at every hit: *SIN*, *TRI*, *SQR*, *S&H* (a new random value at every step). *Rate* is how fast; with *SYNC* it follows the tempo of the song, in notes (1/16, 1/8 T...).
+- *ENV*: rises in *Attack* and falls in *Decay*, once per hit.
+- *Amount*: how much, up or down (with a minus it moves the other way).
+The little window shows the movement during the hit.
+
+At the top: the menu with the pad you are building (choose another one and ENGINE follows), the name of the sound (double-click to change it), *Undo all* (back to how the kit was when you opened the pad) and *Save sound*: it goes in your library, and you find it in every kit with right-click on a pad → *Sound* → *Mine*. The sound stays on the pad in any case, and the kit (Save preset) and the song remember it.
+
+## RENDER: your sound as a WAV file
+The red *RENDER* button, at the top right, turns the hit into a WAV file (24 bit, stereo), with its whole tail, the Space too. The menu:
+- *Render to WAV*: the file, with the name of the sound.
+- *Render to this pad (as a sample)*: the sound "frozen" on the pad, as a sample. It sounds the same, and you can cut it with Start and End like any sample. *Undo all* brings back the sound as it was; touch a knob in ENGINE and the pad plays it live again.
+- *Render 4 variations (round robin)*: four files of the same sound, each one a little different, so fast hits don't sound like a machine gun.
+- *Render the whole kit*: one WAV for each pad that plays ("01 Kick.wav", "02 Rimshot.wav"...), in a folder with the name of the kit: your kit, ready for any other program.
+The level, pan and cutoff of the pad, and the Volume and Drive of the whole drum, are not in the file: put it back on a pad, with the same knobs, and it sounds the same.
+
+After the render, the file appears at the bottom left of the display: *drag it* on a pad of Sol Drum, on an audio track or into the Sampler (or out of Sol DAW, into a folder). A click on it opens its folder. All the files go in *Music/Sol DAW/Samples/Sol Drum*, and the {Library|library} shows them under *Folders* → *Sol Drum renders*.
+
+## LIBRARY: all your sounds
+*LIBRARY*, at the left of the bar, opens a violet drawer over the window (click it again to close it).
+- *MINE*: the sounds you saved with *Save sound*. *FACTORY*: all the Sol Drum sounds, machine by machine, as a start for your own.
+- The families (*KICK*, *SNARE*...) and *Search* find them; each one has its small waveform. *★* shows only your favourites.
+- *Click* on a sound: it goes on the pad and plays. It also goes among the last sounds on the display, so you can go back.
+- *Drag* a sound on a pad of Sol Drum: it goes there.
+- The *star* on the left of your sounds makes it a favourite: the favourites stay at the top.
+- *Right-click*: Put on the pad, Render to WAV, Rename, Duplicate, Show in folder, Delete (it goes to the trash, nothing is lost by mistake).
+
+Every Sol Drum sound can be the start: open in ENGINE the 909 snare and it's all there, layer by layer, to change. The 12 original 808 sounds open as a very similar recipe.
+
+> *Try it:* in ENGINE click *SNARE*: a new snare. Press *MUTATE* three times, then click on the last sounds to compare them, and keep the one you like with *Save sound*.
+
+> *Try it too:* select the snare pad, click *ENGINE*, *ADVANCED*. Lower the *Pitch* of Tone 1, raise the *Decay* of the noise, then in *OUT* set the *Gate* to 300 ms: a big 80s snare. *Save sound* → "My big snare".
+
+> *And this one:* on a tom, switch on *MOD 1*, choose *ENV*, Amount +60 % and *→ Tone 1 pitch*: the tom falls like a laser. Then *SPACE* → *ECHO*, Mix 30 %: a space sound for your synthwave.
+
+## Shortening a sound
+Every pad shows its hit on the right, from start to end, with the same handles as a sample (see below): drag *Start* and *End* with the mouse to keep only the part you want, and the red squares for *Fade in* and *Fade out*. What's left out is darker, and at the top right you read how long it lasts now ("347 ms of 825 ms"). It works on all the Sol Drum sounds: cut the long tail of the 808 kick, or start a cymbal a bit later for a softer attack. If you change the *Decay* or the *Tune*, the whole hit gets longer or shorter and the handles move with it.
+
+## Your samples
+- Drag a sample from the Library onto a pad: the pad lights up and, when you drop it, the sample is its own.
+- Or right-click on the pad → *Load sample...*
+- On the right you see the waveform with four handles to drag with the mouse:
+  - *Start* and *End* (white): where the sample starts and ends. Drag them to trim the part you want; what's left out is darker.
+  - *Fade in* and *Fade out* (the red squares): drag the left one to the right and the hit comes in softly, drag the right one to the left and the end fades away. The red line shows the fades, the time is written next to them. They are the same as the *Fade in* and *Fade out* knobs.
+  With [−], [+] or [Ctrl] and the mouse wheel you zoom in, to place them precisely.
+- *Reverse* plays the sample from the end to the start.
+- *Clear pad* removes the sound. Right-click on the pad → *Back to its sound* brings back the Sol Drum sound the pad had.
+
+The song remembers where the sample is, it doesn't copy it. If you move or delete the file, a warning appears when you open the song and the pad stays silent.
+
+> *Try it:* drag a snare sample of yours onto the third pad of the bottom row. Drag *End* to the left to cut the tail, then drag the right red square a little to the left: the cut snare now fades out softly.
+
+## Choke
+The *Choke* box (at the top, next to *Clear pad*) puts the pad in a group, from 1 to 4. Pads in the same group silence each other: the closed hi-hat stops the open one, as on a real kit. At first the two hi-hats are in Group 1.
+
+## The whole kit
+At the bottom there are three knobs for the whole kit:
+- *Volume*: the volume of the whole drum machine.
+- *Drive*: dirties and warms up the sound, for punchier drums.
+- *Vel → level*: how much the strength of the note changes the volume of the hit. At zero every hit is equally loud.
+
+*Save preset* saves the drum machine as a kit, with your samples: you find it in *Load kit* and in the Library, under Instruments.
+
+## Writing the beat
+In the {Tracker|tracker} you see the pad names (*KCK*, *SNR*...) instead of the notes. Set the Octave to 2: [Z] is the kick, [X] the snare, [G] the closed hi-hat. In the {piano roll|pianoroll} every pad is a key, from C-2 upwards.

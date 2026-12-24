@@ -2513,7 +2513,10 @@ SynthEngineWindow::SynthEngineWindow (SolSynthProcessor& synth, juce::Component&
     if (! lastEngineBounds.isEmpty())
         setBounds (lastEngineBounds);
     else
-        centreAroundComponent (&placeNear, 920, 680);
+    {
+        const auto size = zoom.sizeAt (zoom.startScale (placeNear, 0.75f, 0.8f));
+        centreAroundComponent (&placeNear, size.getWidth(), size.getHeight());
+    }
 
     setAlwaysOnTop (true);
     setVisible (true);

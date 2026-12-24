@@ -408,7 +408,7 @@ MainComponent::MainComponent (bool forPicture)
     showLibraryButton.onClick = [this] { setLibraryOpen (true); };
     addChildComponent (showLibraryButton);
 
-    libraryOpen = settings.getUserSettings()->getBoolValue (libraryOpenKey, true);
+    libraryOpen = ! forPicture && settings.getUserSettings()->getBoolValue (libraryOpenKey, true); // nelle foto chiusa
     library.setVisible (libraryOpen);
     libraryDivider.setVisible (libraryOpen);
     showLibraryButton.setVisible (! libraryOpen);
@@ -506,6 +506,19 @@ SolSynthProcessor* MainComponent::chooseTrackNamed (const juce::String& name)
     }
 
     return nullptr;
+}
+
+void MainComponent::showDetailPage (const juce::String& name)
+{
+    using Page = DetailPanel::Page;
+    const std::pair<const char*, Page> pages[] = { { "notes", Page::notes }, { "tracker", Page::tracker },
+                                                   { "instrument", Page::instrument }, { "mixer", Page::mixer },
+                                                   { "reference", Page::reference }, { "effects", Page::effects },
+                                                   { "sequencer", Page::sequencer }, { "plugins", Page::plugins } };
+
+    for (const auto& [pageName, page] : pages)
+        if (name.equalsIgnoreCase (pageName))
+            detail.showPage (page);
 }
 
 MainComponent::~MainComponent()

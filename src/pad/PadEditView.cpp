@@ -1250,7 +1250,10 @@ PadEditWindow::PadEditWindow (SolPadProcessor& pad, juce::Component& placeNear)
     if (! lastEditBounds.isEmpty())
         setBounds (lastEditBounds);
     else
-        centreAroundComponent (&placeNear, getWidth(), getHeight());
+    {
+        const auto size = zoom.sizeAt (zoom.startScale (placeNear, 0.75f, 0.8f));
+        centreAroundComponent (&placeNear, size.getWidth(), size.getHeight());
+    }
 
     setAlwaysOnTop (true);
     setVisible (true);

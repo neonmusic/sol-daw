@@ -45,6 +45,8 @@ public:
     void openSong (const juce::File& song) { projects.openProjectFile (song); }
     void setArrangementHeight (int height) { arrangementHeight = height; resized(); } // senza ricordarlo (per la foto)
     SolSynthProcessor* chooseTrackNamed (const juce::String& name); // per la foto: la sceglie, pagina Instrument; il suo synth
+    void playForRecording (double fromBeat) { engine.transport.setCue (fromBeat); if (! engine.transport.isPlaying()) togglePlayStop(); } // per il video (--record)
+    void showDetailPage (const juce::String& name); // notes, tracker, instrument, mixer, effects, sequencer, plugins...
 
     void prepareToPlay (int samplesPerBlockExpected, double sampleRate) override;
     void getNextAudioBlock (const juce::AudioSourceChannelInfo& bufferToFill) override;

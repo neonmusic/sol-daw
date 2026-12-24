@@ -73,6 +73,18 @@ namespace
 
         int getSlotId() const { return slotId; }
         const PluginHost& getHost() const { return host; }
+
+        // Un plugin che si lascia allargare (es. Aether): le sue misure ammesse, più la striscia in cima
+        bool editorResizable() const { return editor->isResizable(); }
+
+        juce::Rectangle<int> editorLimits() const // x, y = minimo; width, height = massimo
+        {
+            if (const auto* limits = editor->getConstrainer())
+                return { std::max (420, limits->getMinimumWidth()), limits->getMinimumHeight() + stripHeight,
+                         limits->getMaximumWidth(), limits->getMaximumHeight() + stripHeight };
+
+            return { 420, 200 + stripHeight, 4096, 4096 };
+        }
         bool ownerGone() const { return owner.use_count() <= 1; } // nessuno lo tiene più (tolto, traccia cancellata): solo questa finestra
 
         bool isOn() const { return on == nullptr || on->load(); }
@@ -103,7 +115,12 @@ namespace
                 automate.setBounds (strip.removeFromLeft (100));
 
             info.setBounds (strip);
-            editor->setTopLeftPosition (0, stripHeight);
+
+            // Allargando la finestra si allarga il pannello (solo se il plugin lo permette)
+            if (editor->isResizable())
+                editor->setBounds (getLocalBounds().withTrimmedTop (stripHeight));
+            else
+                editor->setTopLeftPosition (0, stripHeight);
         }
 
         // Il pannello del plugin cambia misura (alcuni si allargano): la finestra lo segue
@@ -212,7 +229,14 @@ namespace
             setUsingNativeTitleBar (true);
             content = new Content (std::move (owner), on, slotId, host);
             setContentOwned (content, true);
-            setResizable (false, false);
+            setResizable (content->editorResizable(), false);
+
+            if (content->editorResizable())
+            {
+                const auto limits = content->editorLimits();
+                setResizeLimits (limits.getX(), limits.getY(), limits.getWidth(), limits.getHeight());
+            }
+
             centreWithSize (getWidth(), getHeight());
             setVisible (true);
             startTimerHz (2);

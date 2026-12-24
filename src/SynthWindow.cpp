@@ -4,6 +4,11 @@
 #include "drum/SolDrumProcessor.h"
 #include "sampler/SolSamplerProcessor.h"
 
+namespace
+{
+    float lastScale = 0.0f; // quanto era grande l'ultimo pannello (finché Sol DAW è aperto): il prossimo si apre uguale
+}
+
 SynthWindow::SynthWindow (const juce::String& trackName, juce::AudioProcessor& synth, juce::Component& placeNear)
     : juce::DocumentWindow (synth.getName() + " - " + trackName,
                             juce::LookAndFeel::getDefaultLookAndFeel().findColour (juce::ResizableWindow::backgroundColourId),
@@ -20,6 +25,8 @@ SynthWindow::SynthWindow (const juce::String& trackName, juce::AudioProcessor& s
         zoom = std::make_unique<ZoomHost> (*editor);
         setResizable (true, false);
         setResizeLimits (editor->getWidth() * 3 / 4, editor->getHeight() * 3 / 4, 4000, 3000);
+        const auto size = zoom->sizeAt (lastScale > 0.0f ? lastScale : zoom->startScale (placeNear, 0.55f, 0.5f));
+        zoom->setSize (size.getWidth(), size.getHeight());
         setContentNonOwned (zoom.get(), true);
         centreAroundComponent (&placeNear, getWidth(), getHeight());
     }
@@ -31,6 +38,9 @@ SynthWindow::SynthWindow (const juce::String& trackName, juce::AudioProcessor& s
 // altrimenti il synth crede di averlo ancora aperto e non ne crea uno nuovo.
 SynthWindow::~SynthWindow()
 {
+    if (zoom != nullptr)
+        lastScale = (float) zoom->getWidth() / (float) zoom->getBaseWidth();
+
     clearContentComponent();
     zoom.reset();
 

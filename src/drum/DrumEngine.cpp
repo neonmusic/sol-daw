@@ -2568,7 +2568,10 @@ DrumEngineWindow::DrumEngineWindow (SolDrumProcessor& drum, int pad, juce::Compo
     if (! lastEngineBounds.isEmpty())
         setBounds (lastEngineBounds);
     else
-        centreAroundComponent (&placeNear, 920, 690);
+    {
+        const auto size = zoom.sizeAt (zoom.startScale (placeNear, 0.75f, 0.8f));
+        centreAroundComponent (&placeNear, size.getWidth(), size.getHeight());
+    }
 
     setAlwaysOnTop (true);
     setVisible (true);

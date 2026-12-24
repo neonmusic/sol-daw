@@ -23,6 +23,26 @@ public:
         return panel;
     }
 
+    // Quanto grande aprire la finestra la prima volta: sugli schermi grandi il pannello non deve sembrare un francobollo.
+    // share = la parte dello schermo che può prendere (in larghezza e in altezza); mai più piccola della misura di base
+    float startScale (juce::Component& near, float widthShare, float heightShare) const
+    {
+        const auto* display = juce::Desktop::getInstance().getDisplays().getDisplayForRect (near.getScreenBounds());
+
+        if (display == nullptr)
+            return 1.0f;
+
+        const auto area = display->userArea;
+        const auto scale = std::min ((float) area.getWidth() * widthShare / (float) baseWidth,
+                                     (float) area.getHeight() * heightShare / (float) baseHeight);
+        return juce::jlimit (1.0f, 3.0f, scale);
+    }
+
+    juce::Rectangle<int> sizeAt (float scale) const
+    {
+        return { juce::roundToInt ((float) baseWidth * scale), juce::roundToInt ((float) baseHeight * scale) };
+    }
+
     int getBaseWidth() const  { return baseWidth; }
     int getBaseHeight() const { return baseHeight; }
 

@@ -96,6 +96,7 @@ h2 + p.lead { margin: 0 0 36px; color: var(--dim); font-size: 18px; max-width: 7
 .download > * { min-width: 0; }
 .box { background: var(--panel); padding: 26px; }
 .box h3 { margin-top: 0; }
+.box + .box { margin-top: 20px; }
 pre { background: var(--window); border: 1px solid var(--outline); padding: 14px 16px; overflow-x: auto; font-size: 14px; color: var(--text); }
 ul.plain { padding-left: 20px; color: var(--dim); overflow-wrap: anywhere; }
 ul.plain li { margin: 6px 0; }
@@ -170,10 +171,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: 
     <h1>SOL <b>DAW</b></h1>
     <p class="tagline">A complete music studio for Linux. <em>Free</em> and open source.</p>
     <div class="actions">
-      <a class="button primary chamfer" href="#download">Download for Linux</a>
+      <a class="button primary chamfer" href="#download">Download free</a>
       <a class="button secondary chamfer" href="#support">Support Sol DAW</a>
     </div>
-    <p class="small">Free forever · Open source (GNU AGPL v3) · Ubuntu 24.04, Linux Mint 22 and newer, 64-bit</p>
+    <p class="small">Free forever · Open source (GNU AGPL v3) · Linux (Ubuntu 24.04, Linux Mint 22 and newer) · Windows 10 and 11 (beta)</p>
   </div>
   <div class="wrap">
     <div class="screen chamfer">
@@ -207,22 +208,30 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: 
 <section id="download">
   <div class="wrap">
     <h2>Download</h2>
-    <p class="lead">One package for Linux. Free, no account, no trial, nothing to unlock.</p>
+    <p class="lead">For Linux and Windows. Free, no account, no trial, nothing to unlock.</p>
     <div class="download">
-      <div class="box chamfer">
-        <h3>Linux (.deb)</h3>
-        <p>For Ubuntu 24.04, Linux Mint 22 and newer, 64-bit.</p>
-        <p><a class="button primary chamfer" data-link="deb" href="#">Download Sol DAW</a></p>
-        <p>Then install it from the terminal, in the folder where you saved it:</p>
-        <pre>sudo apt install ./sol-daw_0.0.1_amd64.deb</pre>
-        <p class="small">Or open the file with a double-click: your software manager installs it.</p>
+      <div>
+        <div class="box chamfer">
+          <h3>Linux (.deb)</h3>
+          <p>For Ubuntu 24.04, Linux Mint 22 and newer, 64-bit.</p>
+          <p><a class="button primary chamfer" data-link="deb" href="#">Download Sol DAW</a></p>
+          <p>Then install it from the terminal, in the folder where you saved it:</p>
+          <pre>sudo apt install ./sol-daw_0.0.2_amd64.deb</pre>
+          <p class="small">Or open the file with a double-click: your software manager installs it.</p>
+        </div>
+        <div class="box chamfer">
+          <h3>Windows (beta)</h3>
+          <p>For Windows 10 and 11, 64-bit.</p>
+          <p><a class="button primary chamfer" data-link="windows" href="#">Download Sol DAW for Windows</a></p>
+          <p>Open the file you saved and follow the installer.</p>
+          <p class="small">The installer is <em>not digitally signed</em>, so the first time Windows shows a blue warning (SmartScreen): choose <em>More info → Run anyway</em>.</p>
+        </div>
       </div>
       <div>
         <ul class="plain">
           <li><strong>FFmpeg</strong> (optional) for the video lane: <code>sudo apt install ffmpeg</code></li>
           <li><strong>Plugins</strong> (optional): install VST3 or LV2 plugins as usual, then Settings → Plugins → Scan.</li>
           <li><strong>The AI</strong> (optional): a key of your own for Claude or an OpenAI-format service, or Ollama on your computer.</li>
-          <li><strong>Windows</strong>: a copy is available on request. It is <em>not digitally signed</em>, so the first time Windows shows a warning (SmartScreen): choose <em>More info → Run anyway</em>. How to ask for it: coming soon.</li>
           <li><strong>macOS</strong>: not yet.</li>
           <li><strong>The manual</strong> is inside the program: press <code>F1</code> anywhere.</li>
         </ul>
@@ -264,11 +273,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: 
 </footer>
 
 <script>
-  // I collegamenti, tutti qui: quando ci sono gli account veri si cambiano solo queste righe
+  // I collegamenti, tutti qui: a ogni nuova versione si cambiano i due file da scaricare (deb e windows)
   const links = {
     github: "https://github.com/neonmusic/sol-daw",
     kofi: "https://ko-fi.com/neonmusic65785",
-    deb: "https://github.com/neonmusic/sol-daw/releases/latest"
+    deb: "https://github.com/neonmusic/sol-daw/releases/download/v0.0.2/sol-daw_0.0.2_amd64.deb",
+    windows: "https://github.com/neonmusic/sol-daw/releases/download/v0.0.2/sol-daw-0.0.2-windows-beta-setup.exe"
   };
 
   for (const a of document.querySelectorAll("[data-link]"))

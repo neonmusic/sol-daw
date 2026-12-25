@@ -1,4 +1,5 @@
 #include "PluginsView.h"
+#include "AetherLink.h"
 #include "PluginHost.h"
 #include "PluginLibrary.h"
 #include "PluginWindow.h"
@@ -149,8 +150,32 @@ PluginsView::~PluginsView()
     boxes.clear();
 }
 
+void PluginsView::showMaster()
+{
+    masterShown = true;
+    lastSelected = engine.getSelectedTrackId();
+    rebuild();
+}
+
+int PluginsView::endPosition() const
+{
+    if (! masterShown)
+        return -1;
+
+    const auto& slots = engine.masterPlugins.getSlots();
+
+    for (size_t i = 0; i < slots.size(); ++i)
+        if (const auto* host = dynamic_cast<PluginHost*> (slots[i]->processor.get()); host != nullptr && AetherLink::isAether (host->getDescription()))
+            return (int) i;
+
+    return -1;
+}
+
 EffectChain* PluginsView::chain() const
 {
+    if (masterShown)
+        return &engine.masterPlugins;
+
     if (auto* track = engine.findTrack (trackId))
         return &track->plugins;
 
@@ -159,6 +184,9 @@ EffectChain* PluginsView::chain() const
 
 juce::String PluginsView::trackName() const
 {
+    if (masterShown)
+        return "Master";
+
     if (const auto* track = std::as_const (engine).findTrack (trackId))
         return "Track \"" + track->midi.name + "\"";
 
@@ -205,8 +233,13 @@ void PluginsView::timerCallback()
     if (! isShowing())
         return;
 
-    // Si segue la traccia scelta; la catena cambiata (da qui, da un brano aperto): si rifà
+    // Si segue la traccia scelta (anche dopo il Master: scegliendone un'altra); la catena cambiata (da qui, da un
+    // brano aperto): si rifà
     trackId = engine.getSelectedTrackId();
+
+    if (masterShown && trackId != lastSelected)
+        masterShown = false;
+
     std::vector<int> ids;
     const auto* current = chain();
 
@@ -244,8 +277,8 @@ juce::PopupMenu PluginsView::addMenu (int position)
 
     const auto* track = std::as_const (engine).findTrack (trackId);
 
-    if (track == nullptr || track->isAudio)
-        synths.clear(); // una traccia audio non ha strumento
+    if (masterShown || track == nullptr || track->isAudio)
+        synths.clear(); // una traccia audio (e il Master) non ha strumento
 
     if (effects.isEmpty() && synths.isEmpty())
     {
@@ -300,7 +333,7 @@ void PluginsView::addPlugin (const juce::PluginDescription& description, int pos
     if (target == nullptr)
         return;
 
-    auto* slot = target->add (PluginHost::type, position);
+    auto* slot = target->add (PluginHost::type, position < 0 ? endPosition() : position);
     auto* host = slot != nullptr ? dynamic_cast<PluginHost*> (slot->processor.get()) : nullptr;
     juce::String error;
 
@@ -356,7 +389,7 @@ void PluginsView::paste (int position)
     if (target == nullptr || copied().getSize() == 0)
         return;
 
-    if (auto* slot = target->add (PluginHost::type, position))
+    if (auto* slot = target->add (PluginHost::type, position < 0 ? endPosition() : position))
         slot->processor->setStateInformation (copied().getData(), (int) copied().getSize());
 
     rebuild();
@@ -442,8 +475,10 @@ void PluginsView::paint (juce::Graphics& g)
     }
 
     g.drawText ("Plugins: " + trackName() + juce::String::fromUTF8 ("  \xc2\xb7  ")
-                    + (shownChain->isEmpty() ? juce::String ("none: press + plugin (the sound goes through them before the Effects)")
-                                             : juce::String ("then the Effects")),
+                    + (masterShown ? (shownChain->isEmpty() ? juce::String ("none: press + plugin (on the Master the sound goes through them after the Effects)")
+                                                            : juce::String ("after the Effects of the Master"))
+                                   : shownChain->isEmpty() ? juce::String ("none: press + plugin (the sound goes through them before the Effects)")
+                                                           : juce::String ("then the Effects")),
                 title.withTrimmedRight (96), juce::Justification::centredLeft, true);
 }
 

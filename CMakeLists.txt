@@ -141,6 +141,7 @@ target_sources(SolDaw
         src/PluginHost.cpp
         src/PluginWindow.cpp
         src/PluginsView.cpp
+        src/AetherLink.cpp
         src/Video.cpp
         src/SequencerView.cpp
         src/StepSequencer.cpp
@@ -288,6 +289,7 @@ target_sources(SolDawTests
         tests/MorphTests.cpp
         tests/LatencyTests.cpp
         tests/OfflineRenderTests.cpp
+        tests/AetherLinkTests.cpp
         src/Analysis.cpp
         src/AudioToMidi.cpp
         src/AudioClips.cpp
@@ -380,6 +382,8 @@ target_sources(SolDawTests
         src/InstalledLibrary.cpp
         src/PluginLibrary.cpp
         src/PluginHost.cpp
+        src/PluginWindow.cpp
+        src/AetherLink.cpp
         src/Video.cpp
         src/PictureLane.cpp
         src/VideoMonitor.cpp

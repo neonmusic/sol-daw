@@ -47,6 +47,7 @@ public:
     SolSynthProcessor* chooseTrackNamed (const juce::String& name); // per la foto: la sceglie, pagina Instrument; il suo synth
     void playForRecording (double fromBeat) { engine.transport.setCue (fromBeat); if (! engine.transport.isPlaying()) togglePlayStop(); } // per il video (--record)
     void showDetailPage (const juce::String& name); // notes, tracker, instrument, mixer, effects, sequencer, plugins...
+    void putAetherOnMaster (int program);           // per il video (--record): Aether sul Master, con quel preset (0 = com'è)
 
     void prepareToPlay (int samplesPerBlockExpected, double sampleRate) override;
     void getNextAudioBlock (const juce::AudioSourceChannelInfo& bufferToFill) override;
@@ -81,6 +82,7 @@ private:
     void importMidi();
     void importVideo();
     void exportAudio();            // File → Esporta audio
+    void masterInAetherApp();      // File → Master in the Aether app: il mix senza Aether, poi l'app Aether con quel file
     void exportMidi();             // File → Export MIDI: tutte le tracce MIDI, con i cambi di tempo
     void exportClipMidi (int trackId, int clipId);
     void saveMidi (const juce::String& title, const juce::String& name, std::vector<MidiExport::Part> parts, double fromBeat, double toBeat);

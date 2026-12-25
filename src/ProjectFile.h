@@ -95,6 +95,7 @@ struct ProjectData
     bool effectTracksByPosition = true;
     float masterVolumeDb = 0.0f;
     std::vector<EffectData> masterEffects; // gli effetti del Master
+    std::vector<EffectData> masterPlugins; // i plugin degli altri sul Master, dopo gli effetti (Aether per ultimo)
     AutomationList masterAutomation;       // le corsie del Master
     std::vector<ReturnData> returns { ReturnData {}, ReturnData {} }; // da 0 a 4; all'inizio A e B
     std::vector<GroupData> groups;

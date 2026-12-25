@@ -153,7 +153,8 @@ private:
 
     // Sol DAW --record <brano.soldaw> <cartella> <secondi> <giro.txt> [larghezza altezza]: il brano suona senza finestra
     // e ogni fotogramma va in cartella/frame_00001.jpg (2x), con i millisecondi in cartella/times.txt (per montare il
-    // video con FFmpeg). Il giro: una riga per cosa, "secondi cosa nome": track Bass, page mixer, play 9 (dalla battuta 9), e
+    // video con FFmpeg). Il giro: una riga per cosa, "secondi cosa nome": track Bass, page mixer, play 9 (dalla battuta 9),
+    // aether 5 (Aether sul Master, con il preset 5), e
     // "area x y larghezza altezza [scala]" (solo quel pezzo, più veloce; scala 2 se manca)
     class Recorder final : private juce::Timer
     {
@@ -200,6 +201,7 @@ private:
                     if (step.what == "play")       content.playForRecording (std::max (0, step.name.getIntValue() - 1) * 4.0); // dalla battuta (4/4)
                     else if (step.what == "track") content.chooseTrackNamed (step.name);
                     else if (step.what == "page")  content.showDetailPage (step.name);
+                    else if (step.what == "aether") content.putAetherOnMaster (step.name.getIntValue());
                     else if (step.what == "area")  { area = step.area; scale = step.scale; }
                 }
 

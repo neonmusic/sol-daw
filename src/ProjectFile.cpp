@@ -516,6 +516,7 @@ std::unique_ptr<juce::XmlElement> toXml (const ProjectData& project, const juce:
         auto* master = root->createNewChildElement ("Master");
         master->setAttribute ("volume", project.masterVolumeDb);
         writeEffects (*master, project.masterEffects);
+        writeEffects (*master, project.masterPlugins, "Plugin");
         writeAutomation (*master, project.masterAutomation);
     }
 
@@ -613,6 +614,7 @@ std::optional<ProjectData> fromXml (const juce::XmlElement& xml, const juce::Fil
         {
             project.masterVolumeDb = juce::jlimit (-60.0f, 6.0f, (float) master->getDoubleAttribute ("volume", 0.0));
             project.masterEffects = readEffects (*master);
+            project.masterPlugins = readEffects (*master, "Plugin");
             project.masterAutomation = readAutomation (*master);
         }
 

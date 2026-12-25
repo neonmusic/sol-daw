@@ -168,7 +168,7 @@ namespace Automation
 
     Target ofMaster (AudioEngine& engine)
     {
-        return { engine.master, engine.masterEffects, nullptr, false, 0 };
+        return { engine.master, engine.masterEffects, nullptr, false, 0, &engine.masterPlugins };
     }
 
     std::vector<Parameter> parametersOf (const Target& target)

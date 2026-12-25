@@ -17,8 +17,8 @@ namespace Automation
         juce::String id, name, section; // section: "Mixer", "Sol Synth"...
     };
 
-    // Chi si automatizza: un canale con la sua catena di effetti; lo strumento solo per le tracce. Il Master non ha
-    // il pan, i ritorni non hanno mandate
+    // Chi si automatizza: un canale con la sua catena di effetti; lo strumento solo per le tracce, i plugin per le tracce
+    // e il Master. Il Master non ha il pan, i ritorni non hanno mandate
     struct Target
     {
         MixerChannel& channel;
@@ -26,7 +26,7 @@ namespace Automation
         AudioEngine::Track* track = nullptr;
         bool hasPan = true;
         int sends = 0;                 // quante mandate (i ritorni che ci sono)
-        EffectChain* plugins = nullptr; // i plugin della traccia (pagina Plugins); solo le tracce
+        EffectChain* plugins = nullptr; // i plugin della traccia (pagina Plugins), o quelli del Master (Aether)
     };
 
     Target of (AudioEngine& engine, AudioEngine::Track& track);

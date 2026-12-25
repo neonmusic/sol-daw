@@ -4328,7 +4328,7 @@ void ArrangementView::writeBlend (int trackId)
 
 void ArrangementView::showAutomationLane (int trackId, const juce::String& parameter, bool write)
 {
-    if (engine.findTrack (trackId) == nullptr)
+    if (engine.findTrack (trackId) == nullptr && trackId != AudioEngine::masterLanesId)
         return;
 
     if (write)

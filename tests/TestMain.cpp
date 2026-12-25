@@ -67,6 +67,7 @@ void runLatencyTests();
 void runSynthTests();
 void runPadTests();
 void runMorphTests();
+void runAetherLinkTests();
 #if SOL_PERSONAL_VOICE
 void runVoiceTests();
 #endif
@@ -138,6 +139,7 @@ int main()
     runSynthTests();
     runPadTests();
     runMorphTests();
+    runAetherLinkTests();
 #if SOL_PERSONAL_VOICE
     runVoiceTests();
 #endif

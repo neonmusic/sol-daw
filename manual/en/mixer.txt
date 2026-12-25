@@ -29,6 +29,14 @@ On the right, always in its place, there is the *Master*: the volume of the whol
 
 > *Try it:* play the song and slowly lower the fader of the loudest track, until you can hear the others well too. Mixing is mostly this.
 
+### Aether on the Master
+*Aether* is the free mastering app by Neon, made to work with Sol DAW (it is installed separately). Under the Master's name there is a dashed box *✦ Aether*: click it (or right-click on the Master → *✦ Master with Aether*) and Aether goes last on the Master, after its effects. If Aether is not installed, Sol DAW offers to open its website.
+- The box shows Aether's preset (for example *Synthwave · Neon Nights*) and how loud the song is while it plays (the last 3 seconds, in LUFS). Click it to open Aether's window.
+- Sol DAW's *Limiter* on the Master turns off by itself: Aether's Maximizer does that job. Remove Aether and the Limiter comes back on.
+- Right-click on the Master: *Open Aether*, *Bypass Aether*, *Aether preset* (by style), *✦ Ask the Assistant* (opens Aether on its Assistant, which listens while the song plays), *Remove Aether*. Aether is saved with the song and its knobs can be automated like any plugin.
+- *Plugins of the Master* in the same menu: other plugins can go on the Master too, after its effects (Aether stays last).
+- *File → ✦ Master in the Aether app...*: Sol DAW exports the mix without Aether (WAV 32 bit, in the song's *Exports* folder) and opens the Aether app with it, to master the song on a full screen and export it with dither.
+
 ## Effects
 Every track, every group, every return and the Master has its own *effects chain*: the sound passes through the effects in a row, from left to right, before the fader. You see them in the *Effects* page of the bottom panel (or from the *View → Effects* menu), with the chain of the selected track. In the Mixer, below each channel's name, there are the short names of its effects (or *+ effects*): a click opens the Effects page of that channel (a group's or a return's too).
 - *+ effect*, at the end of the chain (and always at the top right of the page, even when the chain is too long to see its end): choose the effect and it's added at the end. The effects are grouped by family: *EQ & Filter* (EQ, Channel EQ, Auto Filter), *Dynamics* (Compressor, Limiter, Gate, Drum Bus), *Distortion & Amp* (Saturation, Amp, Lo-fi), *Modulation* (Chorus, Phaser, Flanger, Autopan, Tremolo), *Reverb & Delay* (Reverb, Delay), *Pitch & Voice* (Pitch, Vocoder, Resonator), *Rhythm & Glitch* (Drill) and *Utility*. A right-click on an empty spot of the page does the same.

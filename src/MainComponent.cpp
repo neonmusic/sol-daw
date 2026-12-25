@@ -1,4 +1,5 @@
 #include "MainComponent.h"
+#include "AetherLink.h"
 #include "PluginWindow.h"
 #include "ClipEditing.h"
 #include <map>
@@ -210,6 +211,11 @@ MainComponent::MainComponent (bool forPicture)
                 return;
             }
         }
+
+        // Un plugin del Master (Aether): la corsia sotto il Master
+        for (const auto& slot : engine.masterPlugins.getSlots())
+            if (slot->processor.get() == &host)
+                arrangement.showAutomationLane (AudioEngine::masterLanesId, "pl" + juce::String (slot->id) + ":" + parameterId, write);
     };
     detail.onChooseInstrument = [this] (int trackId, AudioEngine::InstrumentKind kind) { withInstrument (trackId, kind, false, nullptr); };
     detail.onChoosePluginInstrument = [this] (int trackId, const juce::PluginDescription& chosen) { choosePluginInstrument (trackId, chosen); };
@@ -282,6 +288,11 @@ MainComponent::MainComponent (bool forPicture)
         effectsView.showChannel (kind == 1 ? EffectsView::Kind::group : kind == 2 ? EffectsView::Kind::returnTrack
                                : kind == 3 ? EffectsView::Kind::master : EffectsView::Kind::track, index);
         showDetailPage (DetailPanel::Page::effects);
+    };
+    mixer.onShowMasterPlugins = [this]
+    {
+        detail.showMasterPlugins();
+        showDetailPage (DetailPanel::Page::plugins);
     };
     detailOpen = settings.getUserSettings()->getBoolValue (detailOpenKey, true);
     addChildComponent (detail);
@@ -1281,6 +1292,78 @@ void MainComponent::exportAudio()
     const auto song = projects.getProjectFile();
     const auto folder = (song != juce::File() ? song.getParentDirectory() : ProjectFile::songsFolder()).getChildFile ("Exports");
     RenderPanel::showExport (*this, engine, settings, song != juce::File() ? song.getFileNameWithoutExtension() : juce::String ("Untitled"), folder);
+}
+
+void MainComponent::putAetherOnMaster (int program)
+{
+    juce::String why;
+
+    if (AetherLink::addToMaster (engine, why) && program > 0)
+        if (auto* host = AetherLink::hostOf (engine); host != nullptr && host->getPlugin() != nullptr)
+            host->getPlugin()->setCurrentProgram (program);
+}
+
+// Master in the Aether app: il mix intero (con la coda) in un WAV a 32 bit nella cartella Exports del brano, senza
+// Aether sul Master (lo fa l'app), poi l'app Aether si apre con quel file. Se Aether non c'è: il riquadro del sito
+void MainComponent::masterInAetherApp()
+{
+    if (engine.isRecording())
+        return;
+
+    const auto app = AetherLink::findApp();
+
+    if (app == juce::File())
+    {
+        AetherLink::showNotInstalled (this);
+        return;
+    }
+
+    juce::MouseCursor::showWaitCursor();
+    stretchWorker.finishNow (engine);
+    juce::MouseCursor::hideWaitCursor();
+
+    OfflineRender::Job job;
+    job.startBeat = 0.0;
+    job.endBeat = OfflineRender::songEnd (engine);
+    job.sampleRate = engine.getSampleRate();
+    job.format = OfflineRender::Format::wav32;
+
+    if (job.endBeat <= job.startBeat)
+    {
+        showWarning ("Nothing to master", "The song has no clips yet.");
+        return;
+    }
+
+    const auto song = projects.getProjectFile();
+    const auto folder = (song != juce::File() ? song.getParentDirectory() : ProjectFile::songsFolder()).getChildFile ("Exports");
+    const auto name = song != juce::File() ? song.getFileNameWithoutExtension() : juce::String ("Untitled");
+    const auto file = folder.getNonexistentChildFile (juce::File::createLegalFileName (name + " (mix for Aether)"), ".wav", true);
+    folder.createDirectory();
+    job.outputs.push_back ({ file, -1 });
+
+    // Aether sul Master si spegne per il tempo dell'esportazione: il master lo fa l'app
+    const auto aether = AetherLink::slotOf (engine);
+    const auto wasOn = aether != nullptr && aether->on.load();
+
+    if (wasOn)
+        aether->on.store (false);
+
+    RenderPanel::showBounce (*this, engine, "Exporting the mix for Aether", job, [this, app, file, aether, wasOn] (juce::Result result)
+    {
+        if (wasOn)
+            aether->on.store (true);
+
+        if (result.failed())
+        {
+            if (result.getErrorMessage() != "Cancelled.")
+                showWarning ("Export failed", result.getErrorMessage());
+
+            return;
+        }
+
+        if (! app.startAsProcess ("\"" + file.getFullPathName() + "\""))
+            showWarning ("Aether", "Aether could not be started. The mix is here: " + file.getFullPathName());
+    });
 }
 
 // Export MIDI: ogni traccia MIDI con delle note diventa una traccia del file (Sol Drum sul canale 10), dall'inizio del
@@ -2333,6 +2416,7 @@ juce::PopupMenu MainComponent::makeFileMenu()
     menu.addItem (menuItem ("Import MIDI file...", "Ctrl+I", free, [this] { importMidi(); }));
     menu.addItem (menuItem ("Import video...", {}, free, [this] { importVideo(); }));
     menu.addItem (menuItem ("Export audio...", "Ctrl+Shift+E", free, [this] { exportAudio(); }));
+    menu.addItem (menuItem (juce::String::fromUTF8 ("\xe2\x9c\xa6 Master in the Aether app..."), {}, free, [this] { masterInAetherApp(); }));
     menu.addItem (menuItem ("Export MIDI...", {}, free, [this] { exportMidi(); }));
     menu.addItem (menuItem ("Export video with the mix...", {}, free && ! engine.picture.isEmpty(), [this] { exportVideo(); }));
    #if SOL_PERSONAL_VOICE

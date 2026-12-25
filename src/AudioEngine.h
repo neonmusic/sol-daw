@@ -373,6 +373,7 @@ public:
     Metronome metronome;
     MixerChannel master; // volume e meter del Master (pan, muto e solo non si usano)
     EffectChain masterEffects; // gli effetti del Master (il Limiter in fondo), prima del suo fader
+    EffectChain masterPlugins; // i plugin degli altri sul Master, dopo i suoi effetti (Aether, se c'è, per ultimo)
     std::unique_ptr<MidiTrack> masterLanes; // le corsie di automazione del Master
 
     // Le corsie di automazione di gruppi, ritorni e Master stanno in un MidiTrack senza clip, con un numero negativo
@@ -384,6 +385,7 @@ public:
     SamplePreview samplePreview; // il preascolto della Libreria, dopo il Master
     ReferencePlayer reference;   // la traccia di riferimento: con B si sente al posto del tuo pezzo
     Loudness::Meter mixLoudness; // quanto è forte il tuo pezzo mentre suona (per pareggiare il riferimento)
+    Loudness::Meter masterLoudness; // lo stesso, per il riquadro di Aether sul Master (gli ultimi 3 secondi)
     Analysis::Capture mixCapture; // il tuo pezzo mentre suona, alla finestra per le misure (fasce, stereo)
     double getSampleRate() const { return currentSampleRate; }
     juce::String solArtist;      // per Sol: l'artista di riferimento scritto da Franco (solo finestra)

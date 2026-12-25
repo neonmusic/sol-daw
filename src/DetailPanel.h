@@ -27,6 +27,7 @@ public:
     ~DetailPanel() override;
 
     void showPage (Page page);
+    void showMasterPlugins() { pluginsView.showMaster(); showPage (Page::plugins); } // dal Mixer: i plugin del Master
     Page getPage() const { return page; }
     void showNextPage();
 

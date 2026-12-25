@@ -44,6 +44,17 @@ public:
     void setEffects (const juce::String& names);
     std::function<void()> onEffectsClicked;
 
+    // Solo il Master: il riquadro di Aether (il preset e quanto è forte, gli ultimi 3 secondi), o l'invito a metterlo
+    struct AetherState
+    {
+        bool present = false, on = true, missing = false;
+        juce::String preset;          // "Synthwave · Neon Nights"; vuoto = regolazioni tue
+        std::optional<double> lufs;   // mentre suona
+    };
+
+    void setAether (const AetherState& state);
+    std::function<void()> onAetherClicked;
+
     std::function<void (bool alsoThis)> onArmClicked; // il pallino (Ctrl+clic: arma anche questa)
     std::function<void()> onInputClicked;             // il pulsante dell'ingresso (tracce audio)
     std::function<void()> onPeakClicked;              // il picco: si azzera
@@ -57,7 +68,7 @@ public:
     juce::String getTooltip() override;
 
     static constexpr int stripWidth = 84;
-    static constexpr int masterWidth = 96;
+    static constexpr int masterWidth = 108;
 
 private:
     bool hasSends() const { return kind == Kind::track || kind == Kind::group; }
@@ -101,6 +112,8 @@ private:
     bool volumeAutomated = false, panAutomated = false;
     juce::String effectNames;
     juce::Rectangle<int> effectsArea;
+    AetherState aether;
+    juce::Rectangle<int> aetherArea;
     std::array<bool, MixerChannel::maxSends> sendsAutomated {};
     juce::Rectangle<int> nameArea, inputArea, armArea, panLabelArea, meterArea, peakArea, valueArea;
 
@@ -120,6 +133,7 @@ public:
     std::function<void (int trackId)> onSelectTrack;
     std::function<void (int trackId)> onInputMenu; // il pulsante dell'ingresso di una traccia audio
     std::function<void (int kind, int index)> onShowEffects; // gli effetti di una traccia (0), un gruppo (1), un ritorno (2), il Master (3)
+    std::function<void()> onShowMasterPlugins;               // la pagina Plugins con i plugin del Master
     std::function<void()> onAutomationChanged; // una corsia di automazione mostrata o nascosta (la vista tracce si ridispone)
 
     bool addReturn(); // false se ce ne sono già 4
@@ -145,6 +159,8 @@ private:
     std::vector<int> stripTrackIds, stripGroups, stripLayout;
     std::vector<int> layoutKey() const;
     static juce::String effectNamesOf (const EffectChain& chain);
+    void showMasterMenu();
+    std::vector<double> masterSteps; // la forza del Master, a pezzi da 100 ms: gli ultimi 3 secondi
     int stripReturns = 0;
     ChannelStrip masterStrip;
     std::unique_ptr<juce::AlertWindow> renameWindow;

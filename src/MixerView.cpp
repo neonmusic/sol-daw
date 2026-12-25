@@ -1,9 +1,12 @@
 #include "MixerView.h"
+#include "AetherLink.h"
+#include "PluginHost.h"
 #include "effects/Effects.h"
 #include "ArrangementView.h"
 #include "FileDialogs.h"
 #include "LevelMeter.h"
 #include "SolColours.h"
+#include <numeric>
 
 namespace
 {
@@ -186,6 +189,18 @@ void ChannelStrip::setEffects (const juce::String& names)
     }
 }
 
+void ChannelStrip::setAether (const AetherState& state)
+{
+    const auto lufsText = [] (const AetherState& s) { return s.lufs.has_value() ? juce::String (*s.lufs, 1) : juce::String(); };
+
+    if (state.present == aether.present && state.on == aether.on && state.missing == aether.missing && state.preset == aether.preset
+        && lufsText (state) == lufsText (aether))
+        return;
+
+    aether = state;
+    repaint (aetherArea);
+}
+
 void ChannelStrip::setAutomated (bool volume, bool pan, std::array<bool, MixerChannel::maxSends> sends)
 {
     if (volume == volumeAutomated && pan == panAutomated && sends == sendsAutomated)
@@ -309,6 +324,69 @@ void ChannelStrip::paint (juce::Graphics& g)
     g.setColour (effectNames.isNotEmpty() ? juce::Colour (0xffff3b45) : SolColours::textDim.withAlpha (0.6f));
     g.drawText (effectNames.isNotEmpty() ? effectNames : juce::String ("+ effects"), effectsArea, juce::Justification::centred, true);
 
+    // Il Master: Aether, viola come le sue finestre (o l'invito a metterlo, tratteggiato)
+    if (kind == Kind::master)
+    {
+        const auto box = aetherArea.toFloat().reduced (0.5f);
+
+        if (! aether.present)
+        {
+            juce::Path outline, frame;
+            frame.addRectangle (box);
+            const float dashes[] { 3.0f, 3.0f };
+            juce::PathStrokeType (1.0f).createDashedStroke (outline, frame, dashes, 2);
+            g.setColour (SolColours::violetDark.withAlpha (0.7f));
+            g.fillPath (outline);
+            g.setColour (SolColours::violet.withAlpha (0.75f));
+            g.setFont (juce::FontOptions (10.5f));
+            g.drawText (juce::String::fromUTF8 ("\xe2\x9c\xa6 Aether"), aetherArea, juce::Justification::centred, false);
+        }
+        else
+        {
+            const auto lit = aether.on && ! aether.missing;
+            g.setGradientFill (juce::ColourGradient (juce::Colour (0xff1d1230), box.getX(), box.getY(), juce::Colour (0xff120d1e), box.getRight(), box.getBottom(), false));
+            g.fillRect (box);
+            g.setColour (aether.missing ? SolColours::accent : lit ? SolColours::violet : SolColours::violetDark);
+            g.drawRect (box, 1.0f);
+
+            auto text = aetherArea.reduced (5, 3);
+            auto title = text.removeFromTop (13);
+            g.setFont (juce::FontOptions (10.5f, juce::Font::bold));
+            g.setColour (lit ? juce::Colour (0xffcfa8ff) : SolColours::textDim);
+            g.drawText ("A E T H E R", title, juce::Justification::centredLeft, false);
+
+            if (lit)
+            {
+                g.setColour (juce::Colour (0xffe07cff));
+                g.fillEllipse (juce::Rectangle<float> (6.0f, 6.0f).withCentre ({ (float) title.getRight() - 3.0f, (float) title.getCentreY() }));
+            }
+
+            g.setFont (juce::FontOptions (10.0f));
+            g.setColour (SolColours::textDim);
+            const auto dot = juce::String::fromUTF8 (" \xc2\xb7 ");
+
+            if (aether.missing)
+            {
+                g.setColour (SolColours::accentLight);
+                g.drawFittedText ("missing on this computer", text, juce::Justification::topLeft, 2);
+            }
+            else if (! aether.on)
+            {
+                g.drawFittedText ("bypassed", text, juce::Justification::topLeft, 1);
+            }
+            else
+            {
+                const auto style = aether.preset.isNotEmpty() ? aether.preset.upToFirstOccurrenceOf (dot, false, false) : juce::String ("Own settings");
+                const auto presetName = aether.preset.fromFirstOccurrenceOf (dot, false, false);
+                g.drawText (style, text.removeFromTop (12), juce::Justification::centredLeft, true);
+                g.drawText (presetName, text.removeFromTop (12), juce::Justification::centredLeft, true);
+                g.setColour (SolColours::text);
+                g.drawText (aether.lufs.has_value() ? juce::String (*aether.lufs, 1) + " LUFS" : juce::String::fromUTF8 ("\xe2\x80\x94 LUFS"),
+                            text.removeFromTop (12), juce::Justification::centredLeft, false);
+            }
+        }
+    }
+
     if (kind == Kind::track)
     {
         // Pulsante dell'ingresso: pieno del colore della traccia quando l'ingresso si ascolta; "MIDI" solo scritto
@@ -409,6 +487,13 @@ void ChannelStrip::resized()
 
     effectsArea = area.removeFromTop (13);
 
+    if (kind == Kind::master)
+    {
+        area.removeFromTop (3);
+        aetherArea = area.removeFromTop (58);
+        area.removeFromTop (2);
+    }
+
     area.removeFromTop (2);
 
     if (kind == Kind::track)
@@ -494,6 +579,12 @@ void ChannelStrip::mouseDown (const juce::MouseEvent& event)
         return;
     }
 
+    if (kind == Kind::master && aetherArea.contains (point) && ! event.mods.isPopupMenu() && onAetherClicked != nullptr)
+    {
+        onAetherClicked();
+        return;
+    }
+
     if (peakArea.contains (point) && ! event.mods.isPopupMenu())
     {
         if (auto* channel = getChannel())
@@ -523,6 +614,10 @@ juce::String ChannelStrip::getTooltip()
 
     if (peakArea.contains (point) && ! (input.audio && input.armed))
         return "The peak: the highest point reached at the output (click: reset). Below, the fader volume";
+
+    if (kind == Kind::master && aetherArea.contains (point))
+        return aether.present ? juce::String ("Aether, the mastering by Neon, last on the Master: click to open it, right-click for its presets and the Assistant")
+                              : juce::String ("Master with Aether: click to put it last on the Master (right-click: more)");
 
     if (kind != Kind::track)
         return {};
@@ -555,7 +650,24 @@ MixerView::MixerView (AudioEngine& engineToShow)
 
     masterStrip.setLook ("Master", SolColours::accent, false);
     masterStrip.onEffectsClicked = [this] { if (onShowEffects != nullptr) onShowEffects (3, 0); };
-    masterStrip.onRightClicked = [this] { showBusMenu ("Master", AudioEngine::masterLanesId, [this] { return Automation::ofMaster (engine); }); };
+    masterStrip.onRightClicked = [this] { showMasterMenu(); };
+    masterStrip.onAetherClicked = [this]
+    {
+        if (AetherLink::slotOf (engine) != nullptr)
+        {
+            AetherLink::open (engine);
+            return;
+        }
+
+        juce::String why;
+
+        if (AetherLink::addToMaster (engine, why))
+            AetherLink::open (engine);
+        else if (why.isEmpty())
+            AetherLink::showNotInstalled (this);
+        else
+            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon, "Aether", why);
+    };
     addAndMakeVisible (masterStrip);
 
     rebuildStrips();
@@ -682,6 +794,19 @@ void MixerView::showReturnMenu (int index)
 }
 
 // Il Master o un gruppo: le sue corsie di automazione (si vedono nella vista tracce)
+// Il tasto destro sul Master: Aether, poi le pagine Effects e Plugins, poi l'automazione
+void MixerView::showMasterMenu()
+{
+    juce::PopupMenu menu;
+    menu.addSectionHeader ("Master");
+    AetherLink::addMasterItems (menu, engine, this);
+    menu.addSeparator();
+    menu.addItem ("Effects of the Master", [this] { if (onShowEffects != nullptr) onShowEffects (3, 0); });
+    menu.addItem ("Plugins of the Master", [this] { if (onShowMasterPlugins != nullptr) onShowMasterPlugins(); });
+    menu.addSubMenu ("Automation (in the Tracks view)", automationMenu (AudioEngine::masterLanesId, Automation::ofMaster (engine)));
+    menu.showMenuAsync (juce::PopupMenu::Options().withMousePosition());
+}
+
 void MixerView::showBusMenu (const juce::String& title, int lanesId, std::function<Automation::Target()> target)
 {
     juce::PopupMenu menu;
@@ -829,6 +954,38 @@ void MixerView::timerCallback()
     }
 
     masterStrip.setEffects (effectNamesOf (engine.masterEffects));
+
+    // Aether: il preset e quanto è forte (gli ultimi 3 secondi, mentre suona)
+    {
+        ChannelStrip::AetherState state;
+
+        if (const auto slot = AetherLink::slotOf (engine))
+        {
+            auto* host = dynamic_cast<PluginHost*> (slot->processor.get());
+            state.present = true;
+            state.on = slot->on.load();
+            state.missing = host == nullptr || host->isMissing();
+            state.preset = host != nullptr ? AetherLink::presetOf (*host) : juce::String();
+        }
+
+        engine.masterLoudness.takeSteps (masterSteps);
+
+        if (! engine.transport.isPlaying())
+            masterSteps.clear();
+
+        if (masterSteps.size() > 30)
+            masterSteps.erase (masterSteps.begin(), masterSteps.end() - 30);
+
+        if (masterSteps.size() >= 4)
+        {
+            const auto mean = std::accumulate (masterSteps.begin(), masterSteps.end(), 0.0) / (double) masterSteps.size();
+
+            if (mean > 1.0e-10)
+                state.lufs = -0.691 + 10.0 * std::log10 (mean);
+        }
+
+        masterStrip.setAether (state);
+    }
     markAutomated (masterStrip, engine.masterLanes->getAutomation());
     masterStrip.refresh();
 }

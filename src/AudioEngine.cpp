@@ -57,8 +57,10 @@ void AudioEngine::prepareToPlay (int samplesPerBlockExpected, double sampleRate)
     samplePreview.prepare (sampleRate);
     reference.prepare (sampleRate, samplesPerBlockExpected);
     mixLoudness.prepare (sampleRate);
+    masterLoudness.prepare (sampleRate);
     master.prepare (sampleRate);
     masterEffects.prepare (sampleRate, samplesPerBlockExpected);
+    masterPlugins.prepare (sampleRate, samplesPerBlockExpected);
     masterBuffer.setSize (2, std::max (samplesPerBlockExpected, 4096));
 
     for (auto* bus : { &directBuffer, &lateBuffer, &clickBuffer })
@@ -140,7 +142,8 @@ int AudioEngine::measureLatency()
         returnsLatency = std::max (returnsLatency, returnTrack.chainLatency);
     }
 
-    const auto total = std::min (limit, tracksLatency + groupsLatency + returnsLatency + masterEffects.latencySamples());
+    const auto total = std::min (limit, tracksLatency + groupsLatency + returnsLatency + masterEffects.latencySamples()
+                                       + masterPlugins.latencySamples());
     captureLatency = std::max (0, total - tracksLatency);
     compensation.store (total);
     return total;
@@ -704,12 +707,14 @@ void AudioEngine::renderBlock (const juce::AudioSourceChannelInfo& bufferToFill,
     }
 
     masterEffects.process (masterRegion, noMidi, &sidechainLookup, &notesLookup);
+    masterPlugins.process (masterRegion, noMidi);
     master.process (masterRegion, numSamples, false);
 
     // Il tuo pezzo si misura solo mentre suona; poi, con B, il riferimento prende il suo posto
     if (transport.isPlaying())
     {
         mixLoudness.process (masterRegion, numSamples);
+        masterLoudness.process (masterRegion, numSamples);
         mixCapture.write (masterRegion, numSamples);
     }
 
@@ -808,6 +813,7 @@ AudioEngine::OfflineSession::OfflineSession (AudioEngine& engineToUse, double sa
         returnTrack.effects.reset();
 
     engine.masterEffects.reset();
+    engine.masterPlugins.reset();
 
     for (auto& track : engine.tracks)
     {
@@ -2036,6 +2042,7 @@ ProjectData AudioEngine::captureProject()
 
     project.masterVolumeDb = master.getVolumeDb();
     project.masterEffects = effectData (masterEffects);
+    project.masterPlugins = effectData (masterPlugins);
     project.masterAutomation = stillLanes (*masterLanes);
     project.referenceFile = reference.getFile();
     project.referenceStartSeconds = reference.getStartSeconds();
@@ -2151,6 +2158,7 @@ void AudioEngine::applyProject (ProjectData project)
     numReturns.store (returnCount);
     master.setVolumeDb (project.masterVolumeDb);
     applyEffects (masterEffects, project.masterEffects);
+    applyEffects (masterPlugins, project.masterPlugins);
     masterLanes->setAutomation (project.masterAutomation);
 
     // Il riferimento lo legge la finestra (in sottofondo): qui solo quale file e da dove

@@ -15,6 +15,10 @@ public:
     explicit PluginsView (AudioEngine& engineToShow);
     ~PluginsView() override;
 
+    // I plugin del Master (dal Mixer), finché non scegli un'altra traccia. Lì il suono arriva dopo gli effetti, e
+    // Aether, se c'è, resta per ultimo
+    void showMaster();
+
     std::function<void()> onFindPlugins; // nessun plugin trovato ancora: apre Settings → Plugins
     std::function<void (int trackId, const juce::PluginDescription&)> onChoosePluginInstrument; // un synth dal menu: suona la traccia
 
@@ -40,8 +44,12 @@ private:
 
     static juce::MemoryBlock& copied(); // un plugin con le sue regolazioni (vale anche per le altre tracce)
 
+    int endPosition() const; // dove va un plugin "in fondo": sul Master prima di Aether
+
     AudioEngine& engine;
     int trackId = -1;
+    bool masterShown = false;
+    int lastSelected = -1; // la traccia scelta quando si è passati al Master
     EffectChain* shownChain = nullptr;
     std::vector<int> shownIds;
 

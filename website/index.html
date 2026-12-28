@@ -124,6 +124,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: 
 .plugin h3 { margin: 0 0 4px; font-size: 24px; letter-spacing: 0.22em; font-weight: 400; color: #ff8a8f; }
 .plugin .kind { margin: 0 0 14px; color: var(--violet); font-size: 14px; letter-spacing: 0.04em; }
 .plugin p { color: var(--dim); font-size: 15px; }
+.plugin + .plugin { margin-top: 18px; }
+.plugin.blue::after { background: #5a9cff; }
 @media (max-width: 760px) { .plugin { grid-template-columns: 1fr; } }
 
 @media (max-width: 760px) {
@@ -264,6 +266,15 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: 
         <p><a class="button primary chamfer" data-link="implant" href="#">Discover IMPLANT</a></p>
       </div>
     </div>
+    <div class="plugin chamfer blue">
+      <img src="images/bessel.jpg" alt="BESSEL: the SIMPLE page, morphing between two FM sounds" width="960" height="607" loading="lazy">
+      <div class="text">
+        <h3>BESSEL</h3>
+        <p class="kind">Eight-operator FM synth</p>
+        <p>Eight operators, the 32 classic algorithms plus 16 new ones and a free matrix. MORPH between two sounds, .syx banks in and out, microtuning and a step sequencer, and GRAVITY: operators orbiting like planets, even around the audio of another track. 100 sounds and a Generate button.</p>
+        <p><a class="button primary chamfer" data-link="bessel" href="#">Discover BESSEL</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -305,6 +316,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: 
     github: "https://github.com/neonmusic/sol-daw",
     kofi: "https://ko-fi.com/neonmusic65785",
     implant: "https://neonmusic.github.io/implant/",
+    bessel: "https://neonmusic.github.io/bessel/",
     deb: "https://github.com/neonmusic/sol-daw/releases/download/v0.0.2/sol-daw_0.0.2_amd64.deb",
     windows: "https://github.com/neonmusic/sol-daw/releases/download/v0.0.2/sol-daw-0.0.2-windows-beta-setup.exe"
   };

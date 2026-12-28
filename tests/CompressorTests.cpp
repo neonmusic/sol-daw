@@ -314,6 +314,59 @@ void runCompressorTests()
         check (oldRead.has_value() && ! oldRead->effectTracksByPosition, "un brano senza il segno di oggi si riconosce come vecchio");
     }
 
+    std::cout << "\nSynth plugin: Audio in (il canale che entra nel suo ingresso)\n";
+    {
+        AudioEngine engine;
+        auto& kick = audioTrack (engine, 0.5f, "Kick");
+        auto& synth = engine.addTrack();
+        synth.midi.name = "Bessel";
+
+        // Un plugin che su questo computer non c'è: resta, muto, e tiene anche il canale che ascolta
+        juce::XmlElement state ("PluginHost");
+        state.setAttribute ("inputSource", Sidechain::toText (Sidechain::Kind::track, kick.midi.getId()));
+        state.setAttribute ("inputTap", (int) Sidechain::Tap::preEffects);
+        juce::PluginDescription missing;
+        missing.name = "Not here";
+        missing.pluginFormatName = "VST3";
+        missing.fileOrIdentifier = "/nowhere/NotHere.vst3";
+        state.addChildElement (missing.createXml().release());
+        synth.pluginInstrument.setStateXml (state);
+        synth.instrumentKind.store ((int) AudioEngine::InstrumentKind::plugin);
+
+        auto request = synth.pluginInstrument.inputRequest();
+        check (request.kind == Sidechain::Kind::track && request.index == kick.midi.getId() && request.tap == Sidechain::Tap::preEffects,
+               "il synth ascolta la cassa, prima dei suoi effetti");
+
+        const auto choices = engine.sidechainChoices (&synth.pluginInstrument);
+        check (std::none_of (choices.begin(), choices.end(), [&synth] (const auto& c) { return c.kind == Sidechain::Kind::track && c.index == synth.midi.getId(); }),
+               "nel menu Audio in non c'è la traccia del synth");
+
+        auto read = ProjectFile::fromXml (*ProjectFile::toXml (engine.captureProject()));
+        AudioEngine loaded;
+        loaded.addTrack();
+        loaded.addTrack();
+        loaded.addTrack();
+
+        if (read.has_value())
+            loaded.applyProject (std::move (*read));
+
+        auto loadedKick = -1;
+        request = {};
+
+        for (int i = 0; i < loaded.getNumTracks(); ++i)
+        {
+            if (loaded.getTrack (i).midi.name == "Kick")
+                loadedKick = loaded.getTrack (i).midi.getId();
+
+            if (loaded.getTrack (i).midi.name == "Bessel")
+                request = loaded.getTrack (i).pluginInstrument.inputRequest();
+        }
+
+        check (request.kind == Sidechain::Kind::track && request.index == loadedKick && loadedKick != kick.midi.getId()
+                   && request.tap == Sidechain::Tap::preEffects,
+               "riaprendo il brano (tracce numerate diversamente) il synth ascolta ancora la cassa");
+    }
+
     std::cout << "\nCompressor: il pumping e i preset\n";
     {
         const auto curve = pumping (300.0f, false);

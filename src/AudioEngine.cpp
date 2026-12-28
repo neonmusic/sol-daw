@@ -221,7 +221,7 @@ std::vector<Sidechain::Choice> AudioEngine::sidechainChoices (const void* asking
     std::vector<Sidechain::Choice> choices;
 
     for (const auto& track : tracks)
-        if (! owns (track->effects))
+        if (! owns (track->effects) && &track->pluginInstrument != asking)
             choices.push_back ({ Sidechain::Kind::track, track->midi.getId(), track->midi.name });
 
     for (int g = 0; g < maxGroups; ++g)
@@ -324,7 +324,12 @@ void AudioEngine::prepareSidechains (const TrackList& list)
     };
 
     for (auto& track : list)
+    {
         track->effects.forEachRequest (mark);
+
+        if (! track->isAudio && track->getInstrumentKind() == InstrumentKind::plugin)
+            mark (track->pluginInstrument.inputRequest()); // un synth plugin che ascolta un canale
+    }
 
     for (auto& group : groups)
         if (group.used.load())
@@ -352,6 +357,18 @@ void AudioEngine::prepareSidechains (const TrackList& list)
     for (auto& track : list)
         if (! track->taps.anyWanted())
             renderOrder.push_back (track.get());
+}
+
+void AudioEngine::feedPluginInput (Track& track, juce::AudioBuffer<float>& region, int numSamples)
+{
+    const auto request = track.pluginInstrument.inputRequest();
+    const auto* found = request.kind != Sidechain::Kind::none ? sidechainLookup.find (request) : nullptr;
+
+    if (found == nullptr || found->getNumSamples() < numSamples)
+        return; // niente da ascoltare: il buffer è vuoto (si svuota a ogni blocco)
+
+    for (int channel = 0; channel < 2; ++channel)
+        region.copyFrom (channel, 0, *found, std::min (channel, found->getNumChannels() - 1), 0, numSamples);
 }
 
 void AudioEngine::renderBlock (const juce::AudioSourceChannelInfo& bufferToFill, const juce::MidiBuffer& keyboard, bool withInputs)
@@ -594,6 +611,10 @@ void AudioEngine::renderBlock (const juce::AudioSourceChannelInfo& bufferToFill,
                 track->instrumentFor (track->playingKind).reset();
                 track->playingKind = kind;
             }
+
+            // Un synth plugin con l'ingresso: il canale che ascolta entra prima, poi lui suona nello stesso buffer
+            if (track->playingKind == InstrumentKind::plugin)
+                feedPluginInput (*track, region, numSamples);
 
             if (track->instrumentChosen.load())
                 track->instrumentFor (track->playingKind).processBlock (region, track->midiBuffer);
@@ -1771,8 +1792,32 @@ void AudioEngine::copyMixerSettings (int fromTrackId, int toTrackId)
 
 namespace
 {
-    // Gli effetti che ascoltano un'altra traccia la scrivono nel loro stato: "track:5" (sidechain, Envelope, Key) o
-    // il numero (le note del Vocoder e del Resonator). map: dal numero di prima a quello nuovo (-1: non c'è più)
+    // Gli effetti che ascoltano un'altra traccia la scrivono nel loro stato: "track:5" (sidechain, Envelope, Key, l'ingresso
+    // di un synth plugin) o il numero (le note del Vocoder e del Resonator). map: dal numero di prima a quello nuovo (-1: non c'è più)
+    bool remapTrackRefs (juce::XmlElement& xml, const std::function<int (int)>& map)
+    {
+        auto changed = false;
+
+        for (auto* name : { "sidechainSource", "envelopeSource", "keySource", "inputSource" })
+        {
+            if (const auto text = xml.getStringAttribute (name); text.startsWith ("track:"))
+            {
+                const auto mapped = map (text.fromFirstOccurrenceOf (":", false, false).getIntValue());
+                xml.setAttribute (name, mapped >= 0 ? Sidechain::toText (Sidechain::Kind::track, mapped) : juce::String());
+                changed = true;
+            }
+        }
+
+        if (const auto notes = xml.getIntAttribute ("notesTrack", Sidechain::noNotes); notes >= 0)
+        {
+            const auto mapped = map (notes);
+            xml.setAttribute ("notesTrack", mapped >= 0 ? mapped : Sidechain::noNotes);
+            changed = true;
+        }
+
+        return changed;
+    }
+
     juce::String remapTrackRefs (const juce::String& base64, const std::function<int (int)>& map)
     {
         juce::MemoryBlock data;
@@ -1782,29 +1827,7 @@ namespace
 
         auto xml = juce::AudioProcessor::getXmlFromBinary (data.getData(), (int) data.getSize());
 
-        if (xml == nullptr)
-            return base64;
-
-        auto changed = false;
-
-        for (auto* name : { "sidechainSource", "envelopeSource", "keySource" })
-        {
-            if (const auto text = xml->getStringAttribute (name); text.startsWith ("track:"))
-            {
-                const auto mapped = map (text.fromFirstOccurrenceOf (":", false, false).getIntValue());
-                xml->setAttribute (name, mapped >= 0 ? Sidechain::toText (Sidechain::Kind::track, mapped) : juce::String());
-                changed = true;
-            }
-        }
-
-        if (const auto notes = xml->getIntAttribute ("notesTrack", Sidechain::noNotes); notes >= 0)
-        {
-            const auto mapped = map (notes);
-            xml->setAttribute ("notesTrack", mapped >= 0 ? mapped : Sidechain::noNotes);
-            changed = true;
-        }
-
-        if (! changed)
+        if (xml == nullptr || ! remapTrackRefs (*xml, map))
             return base64;
 
         juce::MemoryBlock result;
@@ -1822,7 +1845,12 @@ namespace
     void remapTrackRefs (ProjectData& project, const std::function<int (int)>& map)
     {
         for (auto& track : project.tracks)
+        {
             remapTrackRefs (track.effects, map);
+
+            if (track.instrumentState != nullptr && track.instrumentState->hasTagName ("PluginHost"))
+                remapTrackRefs (*track.instrumentState, map); // il canale che entra in un synth plugin
+        }
 
         for (auto& group : project.groups)
             remapTrackRefs (group.effects, map);

@@ -65,6 +65,7 @@ A MIDI track can be played by a synth made by others (for example Surge XT or OB
 - The synth's window opens at once. The Instrument page then shows its name and *Open the plugin window*; a double-click on the track's instrument button opens it too.
 - The notes of the clips, the Tracker, Sol Sequencer and your MIDI keyboard play the synth. Its sound then goes through the track's Plugins, Effects and Mixer like any other instrument.
 - The synth and its settings are saved in the song. On a computer where it is not installed the track stays silent and says so in the Instrument page; its settings stay in the song.
+- *Audio in*: some synths listen to audio too (BESSEL's *AUDIO PLANET* turns drums or a voice into an operator). Press *Audio in* in the Instrument page or in the plugin's window (or right-click the plugin's name, or the top strip of its window) and choose a track, a group or a return: its sound goes into the synth's input. *Where its sound is taken*: before its effects, after its effects or after its fader (a muted track still works before the fader). *None* stops it. The choice is saved in the song. The button is there only for synths that have an audio input.
 
 ### Automating a plugin
 The knobs of the plugins (the synth of the track and the plugins of its Plugins page) can have automation lanes in the Tracks view, like the Sol DAW effects.

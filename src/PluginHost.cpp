@@ -73,6 +73,31 @@ void PluginHost::prepareInner (juce::AudioPluginInstance& inner)
     inner.prepareToPlay (currentRate, currentBlock);
 }
 
+bool PluginHost::hasAudioInput() const
+{
+    if (plugin == nullptr || plugin->getBusCount (true) == 0)
+        return false;
+
+    const auto* bus = plugin->getBus (true, 0);
+    return bus != nullptr && bus->isEnabled() && bus->getNumberOfChannels() > 0;
+}
+
+void PluginHost::setInputSource (Sidechain::Kind kind, int index)
+{
+    inputIndex.store (index);
+    inputKind.store ((int) kind);
+}
+
+void PluginHost::setInputTap (Sidechain::Tap tap)
+{
+    inputTap.store ((int) tap);
+}
+
+Sidechain::Request PluginHost::inputRequest() const
+{
+    return { (Sidechain::Kind) inputKind.load(), inputIndex.load(), (Sidechain::Tap) inputTap.load() };
+}
+
 juce::String PluginHost::idOf (juce::AudioProcessorParameter& parameter)
 {
     if (auto* hosted = dynamic_cast<juce::HostedAudioProcessorParameter*> (&parameter))
@@ -225,11 +250,19 @@ void PluginHost::audioProcessorChanged (juce::AudioProcessor* processor, const j
 }
 
 //==============================================================================
-// Nel brano: <PluginHost><PLUGIN .../> (la descrizione) <State>base64</State></PluginHost>
+// Nel brano: <PluginHost inputSource="track:5" inputTap="1"><PLUGIN .../> (la descrizione) <State>base64</State></PluginHost>
+// (inputSource solo se ascolta un canale)
 
 std::unique_ptr<juce::XmlElement> PluginHost::getStateXml()
 {
     auto xml = std::make_unique<juce::XmlElement> ("PluginHost");
+
+    if (const auto request = inputRequest(); request.kind != Sidechain::Kind::none)
+    {
+        xml->setAttribute ("inputSource", Sidechain::toText (request.kind, request.index));
+        xml->setAttribute ("inputTap", (int) request.tap);
+    }
+
     xml->addChildElement (description.createXml().release());
 
     juce::MemoryBlock state;
@@ -274,6 +307,10 @@ bool PluginHost::setStateXml (const juce::XmlElement& xml)
         savedState = state;
     }
 
+    // Il canale che entra nel suo ingresso (dopo: unload lo azzera)
+    const auto [kind, index] = Sidechain::fromText (xml.getStringAttribute ("inputSource"));
+    setInputSource (kind, index);
+    setInputTap ((Sidechain::Tap) juce::jlimit (0, 2, xml.getIntAttribute ("inputTap", (int) Sidechain::Tap::postEffects)));
     return true;
 }
 
@@ -291,6 +328,7 @@ void PluginHost::unload()
         old->removeListener (this);
 
     lastTouched.store (-1);
+    setInputSource (Sidechain::Kind::none, -1);
     description = {};
     savedState.reset();
     setLatencySamples (0);

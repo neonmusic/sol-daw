@@ -18,6 +18,11 @@ namespace PluginWindow
     void closeFor (const PluginHost& host); // prima di mettere un altro plugin nello stesso posto
     void closeAll(); // prima di chiudere Sol DAW
 
+    // Audio in ▾: il canale (traccia, gruppo, ritorno) che entra nell'ingresso di un synth plugin, come AUDIO PLANET
+    // di BESSEL, e il punto da cui si prende. changed: dopo una scelta (per ridisegnare)
+    juce::PopupMenu audioInMenu (PluginHost& host, std::function<void()> changed);
+    juce::String audioInText (const PluginHost& host); // "Audio in: Kick", "Audio in: none"
+
     // Automate ▾ nella striscia: la finestra principale apre la corsia di quella manopola sotto la sua traccia.
     // write: e la scrive muovendo la manopola mentre suona
     inline std::function<void (const PluginHost& host, const juce::String& parameterId, bool write)> onAutomate;

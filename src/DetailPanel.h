@@ -85,6 +85,9 @@ private:
     // Un synth plugin suona la traccia: il suo nome e il pulsante per la sua finestra (il pannello è del plugin)
     juce::Label pluginLabel;
     juce::TextButton openPluginButton { "Open the plugin window" };
+    juce::TextButton audioInButton; // Audio in ▾: il canale che entra nel plugin (anche col tasto destro sul nome)
+    void showAudioInMenu (juce::Component& target);
+    void mouseDown (const juce::MouseEvent& event) override;
     static constexpr int instrumentBarHeight = 30;
 
     // Il pannello dello strumento sta in un riquadro che scorre: se il pannello Dettaglio è basso

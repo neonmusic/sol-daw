@@ -2,6 +2,7 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <unordered_map>
+#include "effects/Sidechain.h"
 
 // Un plugin degli altri (VST3 o LV2) dentro Sol DAW: sta nella catena dei plugin di una traccia (pagina Plugins)
 // come un effetto qualunque, perché è un AudioProcessor. Dentro c'è il plugin vero; se sul computer non c'è
@@ -30,6 +31,13 @@ public:
     juce::AudioProcessorParameter* findParameter (const juce::String& id) const; // thread della finestra
     static juce::String idOf (juce::AudioProcessorParameter& parameter);
     bool setParameterValue (const juce::String& id, float value); // anche dal thread audio (le curve mentre suona)
+
+    // --- L'ingresso audio di un synth plugin (AUDIO PLANET di BESSEL...): il suono di un altro canale entra nel suo
+    // ingresso principale, preso in un punto come il sidechain del Compressor. Si salva nel brano con il plugin ---
+    bool hasAudioInput() const; // il plugin ha un ingresso acceso (thread della finestra)
+    void setInputSource (Sidechain::Kind kind, int index);
+    void setInputTap (Sidechain::Tap tap);
+    Sidechain::Request inputRequest() const; // thread audio: legge solo valori atomici
 
     // L'ultima manopola toccata con il mouse nel pannello del plugin ("Automate" la propone per prima); vuoto se nessuna
     juce::String lastTouchedParameter() const;
@@ -71,6 +79,7 @@ private:
     juce::MemoryBlock savedState; // le regolazioni di un plugin mancante, tenute com'erano
     std::unordered_map<juce::String, int> parameterIndex; // id → posto fra i parametri (si rifà a ogni load)
     std::atomic<int> lastTouched { -1 };
+    std::atomic<int> inputKind { (int) Sidechain::Kind::none }, inputIndex { -1 }, inputTap { (int) Sidechain::Tap::postEffects };
 
     juce::CriticalSection swapLock; // il thread audio non usa il plugin mentre lo si cambia
     juce::AudioBuffer<float> scratch; // per i plugin con più di 2 canali

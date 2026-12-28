@@ -9,6 +9,11 @@ namespace
 {
     constexpr int stripHeight = 32;
 
+    std::vector<Sidechain::Choice> inputChoices (const PluginHost& host)
+    {
+        return Sidechain::listChoices != nullptr ? Sidechain::listChoices (&host) : std::vector<Sidechain::Choice>();
+    }
+
     // La striscia di Sol DAW e sotto il pannello del plugin
     class Content final : public juce::Component,
                           private juce::Timer
@@ -54,6 +59,13 @@ namespace
             automate.onClick = [this] { showAutomateMenu(); };
             addChildComponent (automate);
             automate.setVisible (onAutomate != nullptr);
+
+            // Un synth (non un effetto della pagina Plugins) con l'ingresso: il canale che ci entra
+            audioIn.setTooltip ("Audio in: another track, group or return plays into the plugin's input (BESSEL's AUDIO PLANET)");
+            audioIn.setWantsKeyboardFocus (false);
+            audioIn.onClick = [this] { audioInMenu (host, [this] { refresh(); }).showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&audioIn)); };
+            addChildComponent (audioIn);
+            audioIn.setVisible (on == nullptr && host.hasAudioInput());
 
             info.setColour (juce::Label::textColourId, SolColours::textDim);
             info.setFont (juce::FontOptions (12.0f));
@@ -112,7 +124,13 @@ namespace
             }
 
             if (automate.isVisible())
+            {
                 automate.setBounds (strip.removeFromLeft (100));
+                strip.removeFromLeft (6);
+            }
+
+            if (audioIn.isVisible())
+                audioIn.setBounds (strip.removeFromLeft (std::min (190, strip.getWidth() / 2)));
 
             info.setBounds (strip);
 
@@ -128,6 +146,28 @@ namespace
         {
             if (child == editor.get())
                 setSize (std::max (420, editor->getWidth()), editor->getHeight() + stripHeight);
+        }
+
+        // Il tasto destro sulla striscia: gli stessi comandi dei pulsanti
+        void mouseDown (const juce::MouseEvent& event) override
+        {
+            if (! event.mods.isPopupMenu() || event.y >= stripHeight)
+                return;
+
+            juce::PopupMenu menu;
+            const juce::Component::SafePointer<Content> safe (this);
+
+            if (audioIn.isVisible())
+                menu.addSubMenu (audioInText (host), audioInMenu (host, [safe] { if (safe != nullptr) safe->refresh(); }));
+
+            if (automate.isVisible())
+                menu.addItem ("Automation lane for a knob...", [safe] { if (safe != nullptr) safe->showAutomateMenu(); });
+
+            if (bypass.isVisible())
+                menu.addItem ("Bypass", true, ! isOn(), [safe] { if (safe != nullptr && safe->on != nullptr) safe->on->store (! safe->on->load()); });
+
+            if (menu.getNumItems() > 0)
+                menu.showMenuAsync (juce::PopupMenu::Options().withMousePosition());
         }
 
     private:
@@ -200,6 +240,9 @@ namespace
                                                      && programs.getSelectedId() != plugin->getCurrentProgram() + 1)
                 programs.setSelectedId (plugin->getCurrentProgram() + 1, juce::dontSendNotification);
 
+            if (audioIn.isVisible())
+                audioIn.setButtonText (audioInText (host) + juce::String::fromUTF8 (" \xe2\x96\xbe"));
+
             const auto latency = host.getLatencySamples();
             const auto rate = host.getSampleRate() > 0 ? host.getSampleRate() : 44100.0;
             info.setText (host.getDescription().pluginFormatName
@@ -216,6 +259,7 @@ namespace
         juce::TextButton bypass { "Bypass" };
         juce::ComboBox programs;
         juce::TextButton automate { juce::String::fromUTF8 ("Automate \xe2\x96\xbe") };
+        juce::TextButton audioIn;
         juce::Label info;
     };
 
@@ -289,6 +333,62 @@ namespace
 
         windows().push_back (std::make_unique<Window> (std::move (owner), on, slotId, host, where));
     }
+}
+
+juce::PopupMenu audioInMenu (PluginHost& host, std::function<void()> changed)
+{
+    juce::PopupMenu menu;
+
+    if (! host.hasAudioInput())
+    {
+        menu.addItem ("This plugin has no audio input", false, false, nullptr);
+        return menu;
+    }
+
+    const auto request = host.inputRequest();
+    const auto choose = [hostPtr = &host, changed] (Sidechain::Kind kind, int index)
+    {
+        hostPtr->setInputSource (kind, index);
+
+        if (changed != nullptr)
+            changed();
+    };
+
+    menu.addSectionHeader ("Audio into the plugin's input");
+    menu.addItem ("None", true, request.kind == Sidechain::Kind::none, [choose] { choose (Sidechain::Kind::none, -1); });
+
+    for (const auto& choice : inputChoices (host))
+        menu.addItem (choice.name, true, request.kind == choice.kind && request.index == choice.index,
+                      [choose, choice] { choose (choice.kind, choice.index); });
+
+    menu.addSectionHeader ("Where its sound is taken");
+    const std::array<std::pair<Sidechain::Tap, const char*>, 3> taps {{
+        { Sidechain::Tap::preEffects, "Before its effects" }, { Sidechain::Tap::postEffects, "After its effects" },
+        { Sidechain::Tap::postFader, "After its fader" }
+    }};
+
+    for (const auto& [tap, name] : taps)
+        menu.addItem (name, true, request.tap == tap, [hostPtr = &host, changed, tap = tap]
+        {
+            hostPtr->setInputTap (tap);
+
+            if (changed != nullptr)
+                changed();
+        });
+
+    return menu;
+}
+
+juce::String audioInText (const PluginHost& host)
+{
+    const auto request = host.inputRequest();
+
+    if (request.kind != Sidechain::Kind::none)
+        for (const auto& choice : inputChoices (host))
+            if (choice.kind == request.kind && choice.index == request.index)
+                return "Audio in: " + choice.name;
+
+    return "Audio in: none";
 }
 
 void show (std::shared_ptr<EffectChain::Slot> slot, const juce::String& where)

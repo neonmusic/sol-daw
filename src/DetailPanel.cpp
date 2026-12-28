@@ -123,6 +123,12 @@ DetailPanel::DetailPanel (AudioEngine& engineToShow, PianoRoll& pianoRollToShow,
     };
     addChildComponent (openPluginButton);
 
+    audioInButton.setTooltip ("Audio in: another track, group or return plays into the plugin's input (BESSEL's AUDIO PLANET)");
+    audioInButton.setWantsKeyboardFocus (false);
+    audioInButton.onClick = [this] { showAudioInMenu (audioInButton); };
+    addChildComponent (audioInButton);
+    pluginLabel.addMouseListener (this, false); // tasto destro sul nome del plugin: lo stesso menu
+
     editorViewport.setScrollBarThickness (8);
     editorViewport.setWantsKeyboardFocus (false);
     addChildComponent (editorViewport);
@@ -223,10 +229,12 @@ void DetailPanel::refreshInstrument()
                              juce::dontSendNotification);
         pluginLabel.setColour (juce::Label::textColourId, host.isMissing() ? SolColours::accentLight : SolColours::text);
         openPluginButton.setEnabled (! host.isMissing());
+        audioInButton.setButtonText (PluginWindow::audioInText (selected->pluginInstrument) + juce::String::fromUTF8 (" \xe2\x96\xbe"));
     }
 
     pluginLabel.setVisible (playsPlugin);
     openPluginButton.setVisible (playsPlugin);
+    audioInButton.setVisible (playsPlugin && selected->pluginInstrument.hasAudioInput());
 
     if (onInstrumentPage && ! inWindow && ! noInstrument && dockedEditor == nullptr)
     {
@@ -267,6 +275,26 @@ void DetailPanel::showPluginInstrumentMenu()
     }, [this] { if (onFindPlugins != nullptr) onFindPlugins(); });
 
     menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&instrumentButtons.back()));
+}
+
+void DetailPanel::showAudioInMenu (juce::Component& target)
+{
+    auto* track = engine.findTrack (engine.getSelectedTrackId());
+
+    if (track == nullptr || ! track->plays (AudioEngine::InstrumentKind::plugin))
+        return;
+
+    PluginWindow::audioInMenu (track->pluginInstrument, [safe = juce::Component::SafePointer<DetailPanel> (this)]
+    {
+        if (safe != nullptr)
+            safe->refreshInstrument();
+    }).showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&target));
+}
+
+void DetailPanel::mouseDown (const juce::MouseEvent& event)
+{
+    if (event.eventComponent == &pluginLabel && event.mods.isPopupMenu())
+        showAudioInMenu (pluginLabel);
 }
 
 void DetailPanel::releaseSynth (int trackId)
@@ -340,6 +368,8 @@ void DetailPanel::resized()
     pluginLabel.setBounds (pluginArea.removeFromTop (26));
     pluginArea.removeFromTop (6);
     openPluginButton.setBounds (pluginArea.removeFromLeft (190).removeFromTop (28));
+    pluginArea.removeFromLeft (8);
+    audioInButton.setBounds (pluginArea.removeFromLeft (220).removeFromTop (28));
 
     // Un pannello che si allarga (il Sampler) prende tutto lo spazio, ma mai meno della sua misura:
     // se il pannello Dettaglio è più basso, si scorre. Gli altri restano della loro misura.

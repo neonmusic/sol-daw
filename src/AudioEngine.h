@@ -501,6 +501,7 @@ private:
     std::vector<Track*> renderOrder; // l'ordine in cui suonano le tracce in questo blocco
     SidechainTaps* tapsFor (const TrackList& list, Sidechain::Kind kind, int index);
     void prepareSidechains (const TrackList& list);
+    void feedPluginInput (Track& track, juce::AudioBuffer<float>& region, int numSamples); // l'ingresso di un synth plugin
 
     // Le tracce: la finestra cambia "tracks" e pubblica una copia per il thread audio
     TrackList tracks;

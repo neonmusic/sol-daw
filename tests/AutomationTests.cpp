@@ -54,7 +54,7 @@ void runAutomationTests()
         check (parameters.size() > 4 && synthParameter != parameters.end(), "si possono automatizzare il mixer e le manopole di Sol Synth");
 
         // Le manopole sul banco del visore: senza strumento solo il mixer; con Sol Synth prima il filtro e gli inviluppi,
-        // pagine da 8 al massimo, ogni manopola una volta sola, il mixer in fondo
+        // pagine da 16 al massimo, ogni manopola una volta sola, il mixer in fondo
         {
             const auto empty = ControllerPages::pagesOf (engine, track);
             const auto withSynth = [&engine, &track]
@@ -77,9 +77,9 @@ void runAutomationTests()
             }
 
             check ((track.hasInstrument() || (empty.size() == 1 && empty[0].name == "Mixer"))
-                       && withSynth.size() > 3 && withSynth[0].name == "Filter" && withSynth[0].knobs[0].id == "synth:cutoff"
-                       && withSynth[1].name == "Envelope" && withSynth.back().name == "Mixer" && atMostEight && once,
-                   "il controller del visore: Filter e Envelope di Sol Synth per prime, pagine da 8, il Mixer in fondo");
+                       && withSynth.size() > 3 && withSynth[0].name == "Filter + Envelope" && withSynth[0].knobs[0].id == "synth:cutoff"
+                       && withSynth[0].knobs.size() == 16 && withSynth.back().name == "Mixer" && atMostEight && once,
+                   "il controller del visore: Filter + Envelope di Sol Synth per prima, pagine da 16, il Mixer in fondo");
         }
 
         // Il volume da 0 dB a -inf in quattro battiti (2 secondi)

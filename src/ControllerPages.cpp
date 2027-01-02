@@ -4,7 +4,7 @@ namespace ControllerPages
 {
     namespace
     {
-        // Le pagine che si vogliono sotto le mani per prime: il filtro e gli inviluppi, come sui controller veri
+        // La pagina che si vuole sotto le mani per prima: il filtro e gli inviluppi, come sui controller veri
         struct Chosen
         {
             const char* prefix;
@@ -13,10 +13,10 @@ namespace ControllerPages
         };
 
         const Chosen chosen[] = {
-            { "synth", "Filter", { "cutoff", "resonance", "filterEnv", "drive", "filterAttack", "filterDecay", "filterSustain", "filterRelease" } },
-            { "synth", "Envelope", { "attack", "decay", "sustain", "release", "volume", "glide", "detune", "width" } },
-            { "pad", "Filter", { "cutoff", "resonance", "filterEnv", "keyTrack", "blendX", "blendY", "orbitSize", "orbitRate" } },
-            { "pad", "Envelope", { "attack", "decay", "sustain", "release", "glide", "detune", "spread", "chorusMix" } },
+            { "synth", "Filter + Envelope", { "cutoff", "resonance", "filterEnv", "drive", "filterAttack", "filterDecay", "filterSustain", "filterRelease",
+                                              "attack", "decay", "sustain", "release", "volume", "glide", "detune", "width" } },
+            { "pad", "Filter + Envelope", { "cutoff", "resonance", "filterEnv", "keyTrack", "blendX", "blendY", "orbitSize", "orbitRate",
+                                            "attack", "decay", "sustain", "release", "glide", "detune", "spread", "chorusMix" } },
             { "sampler", "Main", { "cutoff", "resonance", "attack", "decay", "sustain", "release", "volume", "semitones" } },
         };
 
@@ -57,6 +57,9 @@ namespace ControllerPages
 
             for (const auto* id : c.ids)
             {
+                if (id == nullptr) // una pagina più corta (il campionatore ne ha 8)
+                    break;
+
                 const auto full = juce::String (c.prefix) + ":" + id;
                 const auto found = std::find_if (parameters.begin(), parameters.end(), [&full] (const Automation::Parameter& p) { return p.id == full; });
 

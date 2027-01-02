@@ -22,6 +22,11 @@ public:
     // Chiesta dalla finestra in chiusura: domanda se salvare, poi chiama quit
     void requestQuit (std::function<void()> quit);
 
+    // Sol DAW VR: il Quest chiude l'app senza chiedere (dal suo menu). In pausa le modifiche non salvate vanno nel
+    // salvataggio automatico e Sol DAW risulta chiusa bene; tornando dalla pausa è di nuovo aperta
+    void pausedBySystem();
+    void resumedBySystem();
+
     // All'avvio: recupero dopo un crash, oppure l'ultimo progetto aperto
     void restoreAtStartup();
 

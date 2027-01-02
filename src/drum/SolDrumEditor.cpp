@@ -55,8 +55,8 @@ public:
     // 30 volte al secondo: i pad che hanno appena suonato lampeggiano
     void refresh()
     {
+        // Un pad che si accende o si spegne: si ridisegna solo lui (mentre suona lampeggiano di continuo)
         const auto now = juce::Time::getMillisecondCounter();
-        auto changed = false;
 
         for (int pad = 0; pad < DrumKit::numPads; ++pad)
         {
@@ -66,18 +66,18 @@ public:
             {
                 seenHits[(size_t) pad] = hits;
                 flashUntil[(size_t) pad] = now + flashMilliseconds;
-                changed = true;
+                repaint (padBounds (pad).expanded (2));
             }
             else if (flashUntil[(size_t) pad] != 0 && now >= flashUntil[(size_t) pad])
             {
                 flashUntil[(size_t) pad] = 0;
-                changed = true;
+                repaint (padBounds (pad).expanded (2));
             }
         }
 
         const auto state = padState();
 
-        if (changed || state != shownState)
+        if (state != shownState)
         {
             shownState = state;
             repaint();
@@ -1053,7 +1053,7 @@ void SolDrumEditor::updatePadControls()
         drum.parameters, DrumKit::parameterId (selectedPad, "choke"), chokeBox);
     chokeBox.setEnabled (! empty);
 
-    shownPadState = juce::String ((int) sound) + drum.getPadSampleFile (selectedPad).getFullPathName() + juce::String (selectedPad);
+    shownPadState = currentPadState();
     padGrid->repaint();
     padView->refresh();
     padView->repaint();
@@ -1278,13 +1278,18 @@ void SolDrumEditor::loadKitFile (const juce::File& file)
                                   nullptr);
 }
 
+// Il suono del pad scelto, in breve: quando cambia si rifanno le manopole. Lo stesso calcolo per chi guarda e per chi
+// ricorda (se fossero diversi, le manopole si rifarebbero 30 volte al secondo)
+juce::String SolDrumEditor::currentPadState() const
+{
+    return juce::String ((int) drum.getPadSound (selectedPad)) + drum.getPadSampleFile (selectedPad).getFullPathName()
+         + juce::String (selectedPad) + drum.getPadBuiltIn (selectedPad).id + drum.getPadName (selectedPad);
+}
+
 void SolDrumEditor::timerCallback()
 {
     // Il pad scelto ha cambiato suono (un kit, un brano, un campione da fuori): manopole da rifare
-    const auto padState = juce::String ((int) drum.getPadSound (selectedPad)) + drum.getPadSampleFile (selectedPad).getFullPathName()
-                          + juce::String (selectedPad) + drum.getPadBuiltIn (selectedPad).id + drum.getPadName (selectedPad);
-
-    if (padState != shownPadState)
+    if (currentPadState() != shownPadState)
         updatePadControls();
 
     padGrid->refresh();

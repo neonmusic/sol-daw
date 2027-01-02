@@ -30,7 +30,11 @@ void setSongsFolder (const juce::File& folder)
 
 juce::File autosaveFile()
 {
+   #if SOL_VR
+    return defaultFolder().getChildFile (".autosave-vr.soldaw"); // provata sul PC: non tocca quello della Sol DAW vera
+   #else
     return defaultFolder().getChildFile (".autosave.soldaw");
+   #endif
 }
 
 namespace
@@ -723,9 +727,50 @@ bool save (const juce::XmlElement& xml, const juce::File& file, bool keepBackup)
     return temporary.overwriteTargetFileWithTemporary();
 }
 
+#if SOL_VR
+namespace
+{
+    // Un brano fatto sul PC e copiato nel visore ricorda i campioni col percorso del PC (/home/franco/Musica/...): se
+    // il file non c'è, si cerca nello stesso posto dentro la cartella Musica di qui (manda-al-quest li copia così)
+    void findMovedFiles (juce::XmlElement& element)
+    {
+        const auto music = juce::File::getSpecialLocation (juce::File::userMusicDirectory);
+
+        for (int i = 0; i < element.getNumAttributes(); ++i)
+        {
+            const auto value = element.getAttributeValue (i);
+
+            if (! juce::File::isAbsolutePath (value) || juce::File (value).exists())
+                continue;
+
+            for (const auto* folderName : { "/Musica/", "/Music/" })
+                if (const auto at = value.indexOf (folderName); at >= 0)
+                {
+                    const auto here = music.getChildFile (value.substring (at + (int) std::strlen (folderName)));
+
+                    if (here.exists())
+                        element.setAttribute (element.getAttributeName (i), here.getFullPathName());
+
+                    break;
+                }
+        }
+
+        for (auto* child : element.getChildIterator())
+            findMovedFiles (*child);
+    }
+}
+#endif
+
 std::unique_ptr<juce::XmlElement> load (const juce::File& file)
 {
-    return juce::parseXML (file);
+    auto xml = juce::parseXML (file);
+
+   #if SOL_VR
+    if (xml != nullptr)
+        findMovedFiles (*xml);
+   #endif
+
+    return xml;
 }
 
 }

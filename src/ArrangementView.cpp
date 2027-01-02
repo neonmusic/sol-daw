@@ -679,6 +679,14 @@ juce::Rectangle<int> ArrangementView::muteButtonBounds (int index) const
     return headerRow (index).withTrimmedRight (80).removeFromRight (20).withSizeKeepingCentre (18, 16);
 }
 
+juce::Rectangle<int> ArrangementView::toggleMute (int index)
+{
+    auto& channel = engine.getTrack (index).channel;
+    channel.setMuted (! channel.isMuted());
+    repaint (headerArea);
+    return muteButtonBounds (index);
+}
+
 juce::Rectangle<int> ArrangementView::armButtonBounds (int index) const
 {
     return headerRow (index).withTrimmedRight (38).removeFromRight (22).withSizeKeepingCentre (18, 18);
@@ -1622,8 +1630,9 @@ void ArrangementView::timerCallback()
 {
     updateAutomationWriting();
 
-    // Meter, muto e solo (cambiati anche dal Mixer): si ridisegnano le intestazioni solo se serve
-    std::vector<float> headerState;
+    // Meter, muto e solo (cambiati anche dal Mixer): si ridisegnano le intestazioni solo se serve. I meter cambiano
+    // di continuo mentre suona ma stanno solo nelle intestazioni: le corsie si ridisegnano per il resto (muto, solo...)
+    std::vector<float> headerState, meterState;
 
     for (int g = 0; g < AudioEngine::maxGroups; ++g)
     {
@@ -1632,7 +1641,7 @@ void ArrangementView::timerCallback()
 
         auto& channel = engine.getGroup (g).channel;
         headerState.push_back ((float) g);
-        headerState.push_back (LevelMeter::proportionFor (std::max (channel.getLevel (0), channel.getLevel (1))));
+        meterState.push_back (LevelMeter::proportionFor (std::max (channel.getLevel (0), channel.getLevel (1))));
         headerState.push_back (channel.isMuted() ? 1.0f : 0.0f);
         headerState.push_back (channel.isSoloed() ? 1.0f : 0.0f);
     }
@@ -1641,7 +1650,7 @@ void ArrangementView::timerCallback()
     {
         const auto& track = engine.getTrack (i);
         const auto& channel = track.channel;
-        headerState.push_back (LevelMeter::proportionFor (headerLevel (track)));
+        meterState.push_back (LevelMeter::proportionFor (headerLevel (track)));
         headerState.push_back (channel.isMuted() ? 1.0f : 0.0f);
         headerState.push_back (channel.isSoloed() ? 1.0f : 0.0f);
         headerState.push_back (engine.isArmed (track.midi.getId()) ? 1.0f : 0.0f);
@@ -1649,25 +1658,49 @@ void ArrangementView::timerCallback()
         headerState.push_back ((float) (track.inputLeft.load() * 100 + track.inputRight.load()));
     }
 
-    const auto headersChanged = headerState.size() != paintedHeaderState.size()
-                             || ! std::equal (headerState.begin(), headerState.end(), paintedHeaderState.begin(),
-                                              [] (float a, float b) { return std::abs (a - b) < 0.01f; });
+    const auto differs = [] (const std::vector<float>& now, const std::vector<float>& painted)
+    {
+        return now.size() != painted.size()
+            || ! std::equal (now.begin(), now.end(), painted.begin(), [] (float a, float b) { return std::abs (a - b) < 0.01f; });
+    };
+
+    const auto headersChanged = differs (headerState, paintedHeaderState);
+
+    if (headersChanged || differs (meterState, paintedMeterState))
+    {
+        paintedMeterState = std::move (meterState);
+        repaint (headerArea);
+    }
 
     if (headersChanged)
     {
         paintedHeaderState = std::move (headerState);
-        repaint (headerArea);
 
         // Un gruppo chiuso mostra i clip delle sue tracce: la sua corsia può cambiare con loro
         repaint (laneArea);
     }
 
+    // Il cursore: solo la sua striscia, dove era e dove è (ridisegnare tutte le corsie a ogni passo costa, nel visore
+    // soprattutto). Registrando tutto: la ripresa cresce mentre suona
     const auto position = playheadPosition();
 
     if (! juce::exactlyEqual (position, lastPaintedPosition))
     {
+        const auto x = laneArea.getX() + juce::roundToInt (view.beatToX (position));
+        const auto strip = [this] (int atX) { return juce::Rectangle<int> (atX - 4, laneArea.getY(), 9, laneArea.getHeight()); };
+
+        if (engine.isRecording() || lastPaintedPosition < 0.0)
+        {
+            repaint();
+        }
+        else
+        {
+            repaint (strip (lastPaintedX));
+            repaint (strip (x));
+        }
+
         lastPaintedPosition = position;
-        repaint();
+        lastPaintedX = x;
     }
 }
 

@@ -589,8 +589,11 @@ void PianoRoll::mouseUp (const juce::MouseEvent& event)
     dragIndex = -1;
     dragOriginal.clear();
 
+    // Nel visore (Sol DAW VR) un clic singolo scappa facilmente: la nota nuova arriva col doppio clic
+   #if ! SOL_VR
     if (mode == DragMode::pendingClick)
         createNoteAt (dragStart);
+   #endif
 
     // Clic senza trascinare su una nota di una selezione multipla: resta selezionata solo lei
     if (mode == DragMode::move && ! dragChanged && validIndex && ! event.mods.isShiftDown())
@@ -612,6 +615,10 @@ void PianoRoll::mouseDoubleClick (const juce::MouseEvent& event)
 
     if (index >= 0)
         deleteNote (index);
+   #if SOL_VR
+    else
+        createNoteAt (event.position);
+   #endif
 }
 
 void PianoRoll::mouseMove (const juce::MouseEvent& event)

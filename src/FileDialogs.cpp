@@ -10,6 +10,11 @@ namespace FileDialogs
         if (window != nullptr && (window->getWidth() < 640 || window->getHeight() < 520))
             window = nullptr;
 
+       #if SOL_VR
+        if (onOpening != nullptr)
+            juce::MessageManager::callAsync (onOpening);
+       #endif
+
         return std::make_unique<juce::FileChooser> (title, start, patterns, false, false, window);
     }
 

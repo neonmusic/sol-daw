@@ -4,6 +4,7 @@
 #include "InstalledLibrary.h"
 #include "PluginLibrary.h"
 #include "synth/SynthEngine.h"
+#include "drum/DrumEngine.h"
 
 class SolDawApplication final : public juce::JUCEApplication
 {
@@ -152,10 +153,15 @@ private:
     }
 
     // Sol DAW --record <brano.soldaw> <cartella> <secondi> <giro.txt> [larghezza altezza]: il brano suona senza finestra
-    // e ogni fotogramma va in cartella/frame_00001.jpg (2x), con i millisecondi in cartella/times.txt (per montare il
-    // video con FFmpeg). Il giro: una riga per cosa, "secondi cosa nome": track Bass, page mixer, play 9 (dalla battuta 9),
-    // aether 5 (Aether sul Master, con il preset 5), e
-    // "area x y larghezza altezza [scala]" (solo quel pezzo, più veloce; scala 2 se manca)
+    // e ogni fotogramma va in cartella/frame_00001.jpg (2x), con i millisecondi in cartella/times.txt, il suono in
+    // cartella/audio.wav e i clic (dove andrà il puntatore nel video) in cartella/clicks.txt. Il giro: una riga per cosa,
+    // "secondi cosa ...":
+    //   track Bass [click] · page mixer · play 9 (dalla battuta 9) · aether 5 (Aether sul Master, con il preset 5)
+    //   area x y larghezza altezza [scala]   solo quel pezzo, più veloce (scala 2 se manca)
+    //   click GENERATE [2]                   preme il pulsante con quella scritta (il secondo, se ce ne sono due)
+    //   knob Dark 0.8 3                      gira la manopola Dark fino all'80 % in 3 secondi
+    //   mute Bass                            clic sulla M della traccia (muta o riaccende)
+    //   drumengine Drums 0 · synthengine Bass   la finestra ENGINE, disegnata dentro la foto · close: la chiude
     class Recorder final : private juce::Timer
     {
     public:
@@ -168,26 +174,80 @@ private:
 
             for (const auto& line : juce::StringArray::fromLines (juce::File (arguments[4]).loadFileAsString()))
                 if (auto words = juce::StringArray::fromTokens (line.trim(), " ", "\""); words.size() >= 2)
-                    steps.push_back ({ words[0].getDoubleValue(), words[1], words.size() > 2 ? words[2] : juce::String(),
-                                       words.size() > 5 ? juce::Rectangle<int> (words[2].getIntValue(), words[3].getIntValue(),
-                                                                                words[4].getIntValue(), words[5].getIntValue())
-                                                        : juce::Rectangle<int>(),
-                                       words.size() > 6 ? (float) words[6].getDoubleValue() : 2.0f });
+                {
+                    words.trim();
+                    words.removeEmptyStrings();
+                    for (auto& word : words)
+                        word = word.unquoted();
+                    steps.push_back ({ words[0].getDoubleValue(), words });
+                }
 
             folder.createDirectory();
+            folder.getChildFile ("times.txt").deleteFile();
+            folder.getChildFile ("clicks.txt").deleteFile();
             content.setSize (width, height);
             content.setArrangementHeight (height * 45 / 100);
             content.openSong (juce::File (arguments[1]));
 
             juce::Timer::callAfterDelay (1500, [this]
             {
+                content.recordOutputTo (folder.getChildFile ("audio.wav"));
                 start = juce::Time::getMillisecondCounterHiRes();
                 startTimerHz (30);
             });
         }
 
+        ~Recorder() override
+        {
+            while (savers.getNumJobs() > 0) // gli ultimi fotogrammi finiscono di salvarsi
+                juce::Thread::sleep (20);
+
+            window = nullptr; // l'ENGINE guarda uno strumento della traccia: se ne va prima del brano
+        }
+
     private:
-        struct Step { double at; juce::String what, name; juce::Rectangle<int> area; float scale; bool done = false; };
+        struct Step { double at; juce::StringArray words; bool done = false; };
+        struct Turn { juce::Component::SafePointer<juce::Slider> slider; double from, to, at, length; };
+
+        // La finestra ENGINE dentro la foto: la barra del titolo, il bordo rosso e l'alone viola, come sullo schermo
+        class FakeWindow final : public juce::Component
+        {
+        public:
+            FakeWindow (const juce::String& titleToShow, std::unique_ptr<juce::Component> panel)
+                : title (titleToShow), view (std::move (panel))
+            {
+                addAndMakeVisible (*view);
+                setSize (view->getWidth() + glow * 2, view->getHeight() + titleHeight + glow * 2);
+            }
+
+            juce::Point<int> closeButton() const { return { getWidth() - glow - 18, glow + titleHeight / 2 }; }
+
+            void resized() override { view->setBounds (glow, glow + titleHeight, getWidth() - glow * 2, getHeight() - titleHeight - glow * 2); }
+
+            void paint (juce::Graphics& g) override
+            {
+                const auto frame = getLocalBounds().reduced (glow);
+                juce::DropShadow (juce::Colour (0xffb07cff).withAlpha (0.55f), glow, {}).drawForRectangle (g, frame);
+                g.setColour (juce::Colour (0xff1b1d22));
+                g.fillRect (frame.withHeight (titleHeight));
+                g.setColour (juce::Colour (0xffd8dbe0));
+                g.setFont (juce::FontOptions (15.0f));
+                g.drawText (title, frame.withHeight (titleHeight).reduced (12, 0), juce::Justification::centred, false);
+                g.drawText (juce::String::fromUTF8 ("\xc3\x97"), juce::Rectangle<int> (34, titleHeight).withCentre (closeButton()),
+                            juce::Justification::centred, false);
+            }
+
+            void paintOverChildren (juce::Graphics& g) override
+            {
+                g.setColour (juce::Colour (0xffff3b45));
+                g.drawRect (getLocalBounds().reduced (glow), 1);
+            }
+
+        private:
+            static constexpr int glow = 16, titleHeight = 30;
+            juce::String title;
+            std::unique_ptr<juce::Component> view;
+        };
 
         void timerCallback() override
         {
@@ -197,12 +257,15 @@ private:
                 if (! step.done && step.at <= now)
                 {
                     step.done = true;
+                    perform (step.words, now);
+                }
 
-                    if (step.what == "play")       content.playForRecording (std::max (0, step.name.getIntValue() - 1) * 4.0); // dalla battuta (4/4)
-                    else if (step.what == "track") content.chooseTrackNamed (step.name);
-                    else if (step.what == "page")  content.showDetailPage (step.name);
-                    else if (step.what == "aether") content.putAetherOnMaster (step.name.getIntValue());
-                    else if (step.what == "area")  { area = step.area; scale = step.scale; }
+            for (auto& turn : turns)
+                if (turn.slider != nullptr)
+                {
+                    const auto progress = juce::jlimit (0.0, 1.0, (now - turn.at) / turn.length);
+                    const auto eased = progress * progress * (3.0 - 2.0 * progress);
+                    turn.slider->setValue (turn.slider->proportionOfLengthToValue (turn.from + (turn.to - turn.from) * eased));
                 }
 
             if (now >= seconds)
@@ -212,22 +275,179 @@ private:
                 return;
             }
 
-            const auto image = content.createComponentSnapshot (area.isEmpty() ? content.getLocalBounds() : area, true, scale);
+            // Come createComponentSnapshot, che però non ingrandisce se la foto viene grande quanto la finestra
+            const auto grab = area.isEmpty() ? content.getLocalBounds() : area;
+            juce::Image image (juce::Image::RGB, juce::roundToInt ((float) grab.getWidth() * scale),
+                               juce::roundToInt ((float) grab.getHeight() * scale), true);
+            {
+                juce::Graphics g (image);
+                g.addTransform (juce::AffineTransform::scale (scale));
+                g.setOrigin (-grab.getPosition());
+                content.paintEntireComponent (g, true);
+            }
+
             const auto file = folder.getChildFile ("frame_" + juce::String (++frames).paddedLeft ('0', 5) + ".jpg");
-            juce::FileOutputStream out (file);
-            juce::JPEGImageFormat jpeg;
-            jpeg.setQuality (0.92f);
-            jpeg.writeImageToStream (image, out);
+
+            // Il JPEG lo fanno gli altri core: qui si disegna soltanto, così i fotogrammi sono di più
+            savers.addJob ([image, file]
+            {
+                juce::FileOutputStream out (file);
+                juce::JPEGImageFormat jpeg;
+                jpeg.setQuality (0.92f);
+                jpeg.writeImageToStream (image, out);
+            });
+
             folder.getChildFile ("times.txt").appendText (juce::String (juce::roundToInt (now * 1000.0)) + "\n");
+        }
+
+        void perform (const juce::StringArray& words, double now)
+        {
+            const auto& what = words[1];
+            const auto& name = words[2];
+
+            if (what == "play")             content.playForRecording (std::max (0, name.getIntValue() - 1) * 4.0); // dalla battuta (4/4)
+            else if (what == "track")
+            {
+                if (words[3] == "click") // "track Bass click": il puntatore la sceglie con un clic sul nome
+                    logClick (now, "click", content.trackNameArea (name).getCentre());
+
+                content.chooseTrackNamed (name);
+            }
+            else if (what == "page")        content.showDetailPage (name);
+            else if (what == "aether")      content.putAetherOnMaster (name.getIntValue());
+            else if (what == "area")        { area = { words[2].getIntValue(), words[3].getIntValue(), words[4].getIntValue(), words[5].getIntValue() };
+                                              scale = words.size() > 6 ? (float) words[6].getDoubleValue() : 2.0f; }
+            else if (what == "mute")        logClick (now, "click", content.toggleMuteForRecording (name).getCentre());
+            else if (what == "click")
+            {
+                if (auto* button = findButton (content, name, std::max (1, words[3].getIntValue())))
+                {
+                    logClick (now, "click", content.getLocalArea (button, button->getLocalBounds()).getCentre());
+                    button->triggerClick();
+                }
+            }
+            else if (what == "knob")
+            {
+                if (auto* slider = findKnob (name))
+                {
+                    const auto from = slider->valueToProportionOfLength (slider->getValue());
+                    const auto length = std::max (0.1, words[4].getDoubleValue());
+                    turns.push_back ({ slider, from, juce::jlimit (0.0, 1.0, words[3].getDoubleValue()), now, length });
+                    const auto centre = content.getLocalArea (slider, slider->getLocalBounds()).getCentre();
+                    logClick (now, "knob", centre, juce::String (length) + " " + juce::String (words[3].getDoubleValue() - from));
+                }
+            }
+            else if (what == "drumengine" || what == "synthengine")
+            {
+                if (auto* track = content.trackNamed (name))
+                {
+                    std::unique_ptr<juce::Component> view;
+
+                    if (what == "drumengine")
+                    {
+                        view = std::make_unique<DrumEngineView> (track->drum, words[3].getIntValue());
+                        view->setSize (920, 690);
+                    }
+                    else
+                    {
+                        view = std::make_unique<SynthEngineView> (track->synth);
+                        view->setSize (920, 680); // come si aprono le loro finestre
+                    }
+
+                    if (auto* button = findButton (content, "ENGINE", 1))
+                        logClick (now, "click", content.getLocalArea (button, button->getLocalBounds()).getCentre());
+
+                    window = std::make_unique<FakeWindow> (what == "drumengine" ? "Sol Drum ENGINE" : "Sol Synth ENGINE", std::move (view));
+                    window->setTopRightPosition (content.getWidth() - 40, 60);
+                    content.addAndMakeVisible (*window);
+                }
+            }
+            else if (what == "close" && window != nullptr)
+            {
+                logClick (now, "click", window->getPosition() + window->closeButton());
+                window = nullptr;
+            }
+        }
+
+        // Il pulsante con quella scritta (prima la finestra ENGINE, se c'è): il primo, o l'n-esimo
+        juce::Button* findButton (juce::Component& parent, const juce::String& text, int which)
+        {
+            std::vector<juce::Button*> found;
+            collect (window != nullptr ? (juce::Component&) *window : parent, found, text);
+
+            if (found.empty() && window != nullptr)
+                collect (parent, found, text);
+
+            return (int) found.size() >= which ? found[(size_t) which - 1] : nullptr;
+        }
+
+        static void collect (juce::Component& parent, std::vector<juce::Button*>& found, const juce::String& text)
+        {
+            for (auto* child : parent.getChildren())
+                if (child->isVisible())
+                {
+                    if (auto* button = dynamic_cast<juce::Button*> (child))
+                        if (button->getButtonText().trim().equalsIgnoreCase (text) || button->getName().trim().equalsIgnoreCase (text))
+                            found.push_back (button);
+
+                    collect (*child, found, text);
+                }
+        }
+
+        // La manopola con quel nome: la scritta, e la manopola più vicina a lei
+        juce::Slider* findKnob (const juce::String& text)
+        {
+            juce::Slider* best = nullptr;
+            std::function<void (juce::Component&)> search = [&] (juce::Component& parent)
+            {
+                for (auto* child : parent.getChildren())
+                    if (child->isVisible())
+                    {
+                        if (auto* label = dynamic_cast<juce::Label*> (child); label != nullptr && label->getText().trim().equalsIgnoreCase (text))
+                        {
+                            auto nearest = std::numeric_limits<float>::max();
+
+                            for (auto* sibling : parent.getChildren())
+                                if (auto* slider = dynamic_cast<juce::Slider*> (sibling); slider != nullptr && slider->isVisible())
+                                    if (const auto distance = slider->getBounds().getCentre().toFloat().getDistanceFrom (label->getBounds().getCentre().toFloat());
+                                        distance < nearest)
+                                    {
+                                        nearest = distance;
+                                        best = slider;
+                                    }
+                        }
+
+                        if (best == nullptr)
+                            search (*child);
+                    }
+            };
+
+            if (window != nullptr)
+                search (*window);
+
+            if (best == nullptr)
+                search (content);
+
+            return best;
+        }
+
+        void logClick (double now, const juce::String& kind, juce::Point<int> where, const juce::String& extra = {})
+        {
+            folder.getChildFile ("clicks.txt").appendText (juce::String (juce::roundToInt (now * 1000.0)) + " " + kind + " "
+                                                           + juce::String (where.x) + " " + juce::String (where.y)
+                                                           + (extra.isNotEmpty() ? " " + extra : juce::String()) + "\n");
         }
 
         MainComponent content { true };
         juce::File folder;
         double seconds = 0.0, start = 0.0;
         std::vector<Step> steps;
+        std::vector<Turn> turns;
+        std::unique_ptr<FakeWindow> window;
         juce::Rectangle<int> area; // vuoto: tutto
         float scale = 2.0f;
         int frames = 0;
+        juce::ThreadPool savers { juce::ThreadPoolOptions().withNumberOfThreads (6) };
     };
 
     std::unique_ptr<Recorder> recorder;

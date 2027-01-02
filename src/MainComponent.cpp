@@ -2,6 +2,7 @@
 #include "AetherLink.h"
 #include "PluginWindow.h"
 #include "ClipEditing.h"
+#include "ControllerPages.h"
 #include <map>
 #include "RenderPanel.h"
 #include "VideoExport.h"
@@ -47,12 +48,17 @@ namespace
     constexpr int libraryStripWidth = 18;
     constexpr int timerHz = 30; // aggiornamento della posizione
 
-    // Le impostazioni finiscono in ~/.config/SolDaw/SolDaw.settings
+    // Le impostazioni finiscono in ~/.config/SolDaw/SolDaw.settings (Sol DAW VR, provata sul PC, ha le sue: non
+    // tocca quelle della Sol DAW vera)
     juce::PropertiesFile::Options settingsOptions()
     {
         juce::PropertiesFile::Options options;
         options.applicationName = "SolDaw";
+       #if SOL_VR
+        options.folderName      = ".config/SolDawVR";
+       #else
         options.folderName      = ".config/SolDaw";
+       #endif
         options.filenameSuffix  = ".settings";
         return options;
     }
@@ -80,9 +86,22 @@ MainComponent::MainComponent (bool forPicture)
 
     savedAudioState = settings.getUserSettings()->getXmlValue (audioSettingsKey);
     setAudioChannels (0, 2, savedAudioState.get()); // all'inizio nessun ingresso, due uscite
+   #if SOL_VR
+    usingFallbackDevice = false; // nel visore la scheda è sempre "Godot", che Sol DAW VR aggiunge subito dopo
+   #else
     usingFallbackDevice = AppSettings::savedDeviceMissing (savedAudioState.get(), deviceManager.getAudioDeviceSetup().outputDeviceName);
+   #endif
 
     deviceManager.addMidiInputDeviceCallback ({}, this);
+   #if SOL_VR
+    enableNewMidiInputs();
+    midiDevicesChanged = juce::MidiDeviceListConnection::make ([this] { enableNewMidiInputs(); });
+    FileDialogs::onOpening = [safeThis = juce::Component::SafePointer<MainComponent> (this)]
+    {
+        if (safeThis != nullptr)
+            safeThis->showFilesNotice();
+    };
+   #endif
     deviceManager.addChangeListener (this);
 
     // I controlli non prendono il focus, così la barra spaziatrice arriva sempre a Play/Stop
@@ -502,21 +521,68 @@ MainComponent::MainComponent (bool forPicture)
         });
 }
 
-SolSynthProcessor* MainComponent::chooseTrackNamed (const juce::String& name)
+AudioEngine::Track* MainComponent::trackNamed (const juce::String& name)
 {
     for (int i = 0; i < engine.getNumTracks(); ++i)
-    {
-        auto& track = engine.getTrack (i);
-
-        if (track.midi.name.equalsIgnoreCase (name))
-        {
-            arrangement.selectTrack (track.midi.getId());
-            detail.showPage (DetailPanel::Page::instrument);
-            return &track.synth;
-        }
-    }
+        if (engine.getTrack (i).midi.name.equalsIgnoreCase (name))
+            return &engine.getTrack (i);
 
     return nullptr;
+}
+
+SolSynthProcessor* MainComponent::chooseTrackNamed (const juce::String& name)
+{
+    auto* track = trackNamed (name);
+
+    if (track == nullptr)
+        return nullptr;
+
+    arrangement.selectTrack (track->midi.getId());
+    detail.showPage (DetailPanel::Page::instrument);
+    return &track->synth;
+}
+
+juce::Rectangle<int> MainComponent::toggleMuteForRecording (const juce::String& name)
+{
+    for (int i = 0; i < engine.getNumTracks(); ++i)
+        if (engine.getTrack (i).midi.name.equalsIgnoreCase (name))
+            return getLocalArea (&arrangement, arrangement.toggleMute (i));
+
+    return {};
+}
+
+juce::Rectangle<int> MainComponent::trackNameArea (const juce::String& name)
+{
+    for (int i = 0; i < engine.getNumTracks(); ++i)
+        if (engine.getTrack (i).midi.name.equalsIgnoreCase (name))
+            return getLocalArea (&arrangement, arrangement.trackName (i));
+
+    return {};
+}
+
+void MainComponent::recordOutputTo (const juce::File& wav)
+{
+    auto* device = deviceManager.getCurrentAudioDevice();
+
+    if (device == nullptr)
+        return;
+
+    wav.deleteFile();
+    std::unique_ptr<juce::OutputStream> stream = wav.createOutputStream();
+
+    if (stream == nullptr)
+        return;
+
+    juce::WavAudioFormat format;
+    auto writer = format.createWriterFor (stream, juce::AudioFormatWriterOptions().withSampleRate (device->getCurrentSampleRate())
+                                                                                   .withNumChannels (2)
+                                                                                   .withBitsPerSample (24));
+    if (writer == nullptr)
+        return;
+
+    outputRecordingThread.startThread();
+    outputRecording = std::make_unique<juce::AudioFormatWriter::ThreadedWriter> (writer.release(), outputRecordingThread, 1 << 17);
+    outputWriter = outputRecording.get();
 }
 
 void MainComponent::showDetailPage (const juce::String& name)
@@ -557,7 +623,9 @@ MainComponent::~MainComponent()
 
     deviceManager.removeChangeListener (this);
     deviceManager.removeMidiInputDeviceCallback ({}, this);
+    outputWriter = nullptr;
     shutdownAudio();
+    outputRecording = nullptr; // finisce di scrivere il WAV del video
 }
 
 // La scheda audio chiede il suono: lo fa il motore
@@ -578,6 +646,13 @@ void MainComponent::prepareToPlay (int samplesPerBlockExpected, double sampleRat
 void MainComponent::getNextAudioBlock (const juce::AudioSourceChannelInfo& bufferToFill)
 {
     engine.getNextAudioBlock (bufferToFill);
+
+    if (auto* writer = outputWriter.load(); writer != nullptr && bufferToFill.buffer->getNumChannels() >= 2)
+    {
+        const float* channels[] { bufferToFill.buffer->getReadPointer (0, bufferToFill.startSample),
+                                  bufferToFill.buffer->getReadPointer (1, bufferToFill.startSample) };
+        writer->write (channels, bufferToFill.numSamples);
+    }
 }
 
 void MainComponent::releaseResources()
@@ -2096,6 +2171,13 @@ void MainComponent::paintOverChildren (juce::Graphics& g)
     if (intro != nullptr && intro->isVisible())
         return; // i bordi delle parti non si disegnano sopra l'introduzione
 
+    // Né sopra le finestrelle aperte dentro la finestra (domande, avvisi, finestre per i file)
+    auto& modals = *juce::ModalComponentManager::getInstance();
+
+    for (int i = 0; i < modals.getNumModalComponents(); ++i)
+        if (auto* modal = modals.getModalComponent (i); modal != nullptr && modal->getParentComponent() == this)
+            g.excludeClipRegion (modal->getBounds());
+
     const std::array<std::pair<juce::Component*, ActiveView>, 3> views {{
         { &arrangement, ActiveView::arrangement }, { &detail, ActiveView::detail }, { &library, ActiveView::library }
     }};
@@ -2352,6 +2434,16 @@ juce::PopupMenu MainComponent::getMenuForIndex (int topLevelMenuIndex, const juc
             menu.addSeparator();
             menu.addItem (menuItem ("Audio", {}, true, [this] { openSettings (Page::audio); }));
             menu.addItem (menuItem ("MIDI", {}, true, [this] { openSettings (Page::midi); }));
+           #if SOL_VR
+            menu.addItem (menuItem ("Bluetooth MIDI keyboard...", {}, true, [this] { connectBluetoothKeyboard(); }));
+            menu.addItem (menuItem ("File access...", {}, true, [this]
+            {
+                if (filesAllowed)
+                    showWarning ("File access", "Sol DAW VR can already open and save your files.");
+                else
+                    showFilesNotice();
+            }));
+           #endif
             menu.addItem (menuItem ("AI", {}, true, [this] { openSettings (Page::sol); }));
             menu.addItem (menuItem ("General", {}, true, [this] { openSettings (Page::general); }));
             menu.addItem (menuItem ("Plugins", {}, true, [this] { openSettings (Page::plugins); }));
@@ -2394,7 +2486,9 @@ juce::PopupMenu MainComponent::makeFileMenu()
     juce::PopupMenu menu;
     menu.addItem (menuItem ("New", "Ctrl+N", free, [this] { projects.newProject(); }));
 
-    // I template: un brano nuovo per genere, che suona subito
+   #if ! SOL_VR
+    // I template: un brano nuovo per genere, che suona subito (non nel visore: pieni di strumenti ed effetti, il
+    // processore del Quest non ce la fa)
     juce::PopupMenu templates;
 
     for (int i = 0; i < (int) SongTemplates::genres().size(); ++i)
@@ -2407,6 +2501,7 @@ juce::PopupMenu MainComponent::makeFileMenu()
     }
 
     menu.addSubMenu ("New from template", templates, free);
+   #endif
     menu.addItem (menuItem ("Open...", "Ctrl+O", free, [this] { projects.openProject(); }));
     menu.addSubMenu ("Open recent", recent);
     menu.addSeparator();
@@ -2626,9 +2721,201 @@ void MainComponent::openSettings (std::optional<SettingsWindow::Page> page)
     SettingsWindow::show (context, *this, page);
 }
 
+#if SOL_VR
+// Le tastiere Bluetooth il visore non le passa da solo alle app: si cercano e si accoppiano qui (la finestra di JUCE).
+// Serve il permesso "dispositivi nelle vicinanze", che chiede Sol DAW VR (Godot): poi si torna qui
+void MainComponent::connectBluetoothKeyboard()
+{
+    if (! juce::BluetoothMidiDevicePairingDialogue::isAvailable())
+    {
+        showWarning ("Bluetooth MIDI keyboard", "Bluetooth MIDI keyboards can be connected in the headset.");
+        return;
+    }
+
+    if (! juce::RuntimePermissions::isGranted (juce::RuntimePermissions::bluetoothMidi))
+    {
+        if (askForBluetoothPermission != nullptr)
+            askForBluetoothPermission();
+
+        return;
+    }
+
+    auto area = getLocalBounds().withSizeKeepingCentre (640, 460);
+    juce::BluetoothMidiDevicePairingDialogue::open (nullptr, &area);
+}
+
+void MainComponent::bluetoothPermissionAnswered (bool granted)
+{
+    if (granted)
+        connectBluetoothKeyboard();
+    else
+        showWarning ("Bluetooth MIDI keyboard",
+                     "Without the \"Nearby devices\" permission the headset cannot look for Bluetooth keyboards.\n\n"
+                     "You can allow it in the Quest settings: Apps, Sol DAW VR, Permissions.");
+}
+
+// I brani (Music/Sol DAW), i campioni e gli audio stanno nei file del visore: senza "accesso a tutti i file" le
+// cartelle sembrano vuote. Il permesso non si chiede con una finestrella: il Quest apre la sua pagina delle impostazioni
+void MainComponent::filesAccessChanged (bool allowed)
+{
+    const bool gained = allowed && ! filesAllowed, lost = ! allowed && filesAllowed;
+    filesAllowed = allowed;
+
+    if (gained)
+    {
+        // Le cartelle già aperte si rileggono: la Libreria e una finestra per i file rimasta aperta
+        library.loadFolders();
+        std::function<void (juce::Component&)> refresh = [&refresh] (juce::Component& c)
+        {
+            if (auto* browser = dynamic_cast<juce::FileBrowserComponent*> (&c))
+                browser->refresh();
+
+            for (auto* child : c.getChildren())
+                refresh (*child);
+        };
+
+        for (int i = 0; i < juce::Desktop::getInstance().getNumComponents(); ++i)
+            refresh (*juce::Desktop::getInstance().getComponent (i));
+    }
+    else if (lost && startupDone) // solo quando cambia: ogni volta che l'app riprende sarebbe una seccatura
+    {
+        showFilesNotice();
+    }
+}
+
+void MainComponent::showFilesNotice()
+{
+    if (filesAllowed || filesNoticeOpen || askForFilesPermission == nullptr)
+        return;
+
+    filesNoticeOpen = true;
+    juce::AlertWindow::showAsync (juce::MessageBoxOptions()
+                                      .withIconType (juce::MessageBoxIconType::WarningIcon)
+                                      .withTitle ("Sol DAW VR needs your files")
+                                      .withMessage ("To open and save songs and to load samples and audio files, the headset must let "
+                                                    "Sol DAW VR use its files.\n\n"
+                                                    "Press Allow: the Quest opens its settings page. Turn on "
+                                                    "\"Allow access to manage all files\", then come back here.\n\n"
+                                                    "You can do it later from Settings, File access.")
+                                      .withButton ("Allow", 1)
+                                      .withButton ("Later", 0)
+                                      .withAssociatedComponent (this),
+                                  [safeThis = juce::Component::SafePointer<MainComponent> (this)] (int answer)
+    {
+        if (safeThis == nullptr)
+            return;
+
+        safeThis->filesNoticeOpen = false;
+
+        if (answer == 1 && safeThis->askForFilesPermission != nullptr)
+            safeThis->askForFilesPermission();
+    });
+}
+
+void MainComponent::enableNewMidiInputs()
+{
+    juce::StringArray names;
+
+    for (const auto& info : juce::MidiInput::getAvailableDevices())
+    {
+        names.add (info.name);
+
+        if (! deviceManager.isMidiInputDeviceEnabled (info.identifier))
+            deviceManager.setMidiInputDeviceEnabled (info.identifier, true);
+    }
+
+    juce::Logger::writeToLog ("MIDI keyboards: " + (names.isEmpty() ? juce::String ("none") : names.joinIntoString (", ")));
+}
+
+namespace
+{
+    // La pagina che la traccia ricorda (la prima se non c'è più: effetto tolto, strumento cambiato)
+    int deskIndexOf (const std::vector<ControllerPages::Page>& pages, const juce::String& wanted)
+    {
+        const auto found = std::find_if (pages.begin(), pages.end(), [&wanted] (const ControllerPages::Page& p) { return p.name == wanted; });
+        return found != pages.end() ? (int) std::distance (pages.begin(), found) : 0;
+    }
+}
+
+MainComponent::DeskPage MainComponent::deskPage()
+{
+    auto& track = engine.getSelectedTrack();
+    const auto pages = ControllerPages::pagesOf (engine, track);
+    DeskPage result;
+    result.track = track.midi.name + "  -  " + (track.isAudio ? juce::String ("Audio")
+                                              : track.hasInstrument() ? track.instrument().getName() : juce::String ("no instrument"));
+    result.count = (int) pages.size();
+
+    if (pages.empty())
+        return result;
+
+    result.index = deskIndexOf (pages, deskPageOfTrack[track.midi.getId()]);
+    const auto& page = pages[(size_t) result.index];
+    const auto target = Automation::of (engine, track);
+    result.page = page.name;
+
+    for (const auto& knob : page.knobs)
+    {
+        const auto value = Automation::read (target, knob.id).value_or (0.0f);
+        result.knobs.push_back ({ knob.name, Automation::text (target, knob.id, value), value });
+    }
+
+    return result;
+}
+
+void MainComponent::turnDeskKnob (int knob, float value)
+{
+    auto& track = engine.getSelectedTrack();
+    const auto pages = ControllerPages::pagesOf (engine, track);
+
+    if (pages.empty())
+        return;
+
+    const auto& page = pages[(size_t) deskIndexOf (pages, deskPageOfTrack[track.midi.getId()])];
+
+    if (juce::isPositiveAndBelow (knob, (int) page.knobs.size()))
+        Automation::apply (Automation::of (engine, track), page.knobs[(size_t) knob].id, value);
+}
+
+void MainComponent::changeDeskPage (int direction)
+{
+    auto& track = engine.getSelectedTrack();
+    const auto pages = ControllerPages::pagesOf (engine, track);
+
+    if (! pages.empty())
+        deskPageOfTrack[track.midi.getId()] = pages[(size_t) juce::jlimit (0, (int) pages.size() - 1,
+                                                                           deskIndexOf (pages, deskPageOfTrack[track.midi.getId()]) + direction)].name;
+}
+#endif
+
 void MainComponent::restoreAtStartup()
 {
     projects.restoreAtStartup();
+
+   #if SOL_VR
+    // Finché non si preme OK: nel visore i brani devono essere leggeri (se il visore si spegne prima, la volta dopo
+    // ricompare)
+    if (! settings.getUserSettings()->getBoolValue ("vrLightSongsNoticeSeen", false))
+    {
+        juce::AlertWindow::showAsync (juce::MessageBoxOptions()
+                                          .withIconType (juce::MessageBoxIconType::WarningIcon)
+                                          .withTitle ("Keep your songs light")
+                                          .withMessage ("Sol DAW VR runs on the headset's own processor, which is much less powerful than a PC.\n\n"
+                                                        "Use a few instruments and a few effects: big songs made on the PC may crackle here. "
+                                                        "The genre templates are only in Sol DAW for the PC.\n\n"
+                                                        "Watch CPU under the screen: when it turns red, the sound is about to crackle.")
+                                          .withButton ("OK", 0)
+                                          .withAssociatedComponent (this),
+                                      [safeThis = juce::Component::SafePointer<MainComponent> (this)] (int)
+        {
+            if (safeThis != nullptr)
+                safeThis->settings.getUserSettings()->setValue ("vrLightSongsNoticeSeen", true);
+        });
+    }
+
+    startupDone = true;
+    showFilesNotice(); // senza l'accesso ai file: sopra l'avviso dei brani leggeri
+   #endif
 
     if (usingFallbackDevice)
     {

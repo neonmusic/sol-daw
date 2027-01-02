@@ -53,6 +53,7 @@ private:
     SolDrumProcessor& drum;
     int selectedPad = 0;
     juce::String shownPadState; // per accorgersi quando il pad scelto cambia suono
+    juce::String currentPadState() const;
 
     juce::Label titleLabel, kitLabel, padLabel, chokeLabel;
     juce::TextButton loadKitButton { "Load kit" }, savePresetButton { "Save preset" };

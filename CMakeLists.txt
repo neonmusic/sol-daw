@@ -45,6 +45,7 @@ target_sources(SolDaw
         src/AudioTake.cpp
         src/TimeStretch.cpp
         src/Automation.cpp
+        src/ControllerPages.cpp
         src/effects/SolEffect.cpp
         src/effects/EffectChain.cpp
         src/effects/Effects.cpp
@@ -302,6 +303,7 @@ target_sources(SolDawTests
         src/AudioTake.cpp
         src/TimeStretch.cpp
         src/Automation.cpp
+        src/ControllerPages.cpp
         src/effects/SolEffect.cpp
         src/effects/EffectChain.cpp
         src/effects/Effects.cpp

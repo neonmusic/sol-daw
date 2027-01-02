@@ -18,4 +18,10 @@ namespace FileDialogs
     // sposta. Le domande fatte con le MessageBoxOptions ci passano da sole
     // (SolLookAndFeel::createAlertWindowForOptions); quelle fatte a mano la chiamano prima di enterModalState.
     void placeInside (juce::Component& alert, juce::Component* near);
+
+   #if SOL_VR
+    // Nel visore: si sta aprendo una finestra per i file (Sol DAW VR avvisa se manca l'accesso ai file). Arriva subito
+    // dopo, così l'avviso sta sopra la finestra
+    inline std::function<void()> onOpening;
+   #endif
 }

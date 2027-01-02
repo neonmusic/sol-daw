@@ -125,6 +125,9 @@ public:
     void itemDragExit (const SourceDetails& details) override;
     void itemDropped (const SourceDetails& details) override;
 
+    juce::Rectangle<int> toggleMute (int index); // per il video (--record): come un clic sulla M; dov'è la M
+    juce::Rectangle<int> trackName (int index) const { return headerRow (index).withWidth (70); } // per il video: il nome
+
 private:
     void timerCallback() override;
     void scrollBarMoved (juce::ScrollBar* scrollBar, double newRangeStart) override;
@@ -354,7 +357,9 @@ private:
     int scrollY = 0;
     bool editingEnabled = true;
     double lastPaintedPosition = -1.0;
-    std::vector<float> paintedHeaderState; // meter, muto e solo come sono disegnati
+    int lastPaintedX = 0; // dove è stato disegnato il cursore (le corsie)
+    std::vector<float> paintedMeterState; // i meter come sono disegnati nelle intestazioni
+    std::vector<float> paintedHeaderState; // muto, solo, armata... come sono disegnati (i meter a parte)
 
     static constexpr int headerWidth = 180;
     static constexpr int trackHeight = 36;     // la più bassa (e quella di una traccia nuova)

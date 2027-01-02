@@ -3,6 +3,7 @@
 // gruppi, i ritorni e il Master hanno le loro corsie: le manopole giuste, il suono che si muove, salvate, Annulla.
 
 #include "../src/Automation.h"
+#include "../src/ControllerPages.h"
 #include "../src/ProjectFile.h"
 #include "TestCheck.h"
 
@@ -51,6 +52,35 @@ void runAutomationTests()
             return false;
         });
         check (parameters.size() > 4 && synthParameter != parameters.end(), "si possono automatizzare il mixer e le manopole di Sol Synth");
+
+        // Le manopole sul banco del visore: senza strumento solo il mixer; con Sol Synth prima il filtro e gli inviluppi,
+        // pagine da 8 al massimo, ogni manopola una volta sola, il mixer in fondo
+        {
+            const auto empty = ControllerPages::pagesOf (engine, track);
+            const auto withSynth = [&engine, &track]
+            {
+                engine.setInstrument (track.midi.getId(), AudioEngine::InstrumentKind::synth);
+                return ControllerPages::pagesOf (engine, track);
+            }();
+            juce::StringArray seen;
+            bool atMostEight = true, once = true;
+
+            for (const auto& page : withSynth)
+            {
+                atMostEight = atMostEight && ! page.knobs.empty() && page.knobs.size() <= (size_t) ControllerPages::knobsPerPage;
+
+                for (const auto& knob : page.knobs)
+                {
+                    once = once && ! seen.contains (knob.id);
+                    seen.add (knob.id);
+                }
+            }
+
+            check ((track.hasInstrument() || (empty.size() == 1 && empty[0].name == "Mixer"))
+                       && withSynth.size() > 3 && withSynth[0].name == "Filter" && withSynth[0].knobs[0].id == "synth:cutoff"
+                       && withSynth[1].name == "Envelope" && withSynth.back().name == "Mixer" && atMostEight && once,
+                   "il controller del visore: Filter e Envelope di Sol Synth per prime, pagine da 8, il Mixer in fondo");
+        }
 
         // Il volume da 0 dB a -inf in quattro battiti (2 secondi)
         const auto zeroDb = *Automation::read (track, "volume");

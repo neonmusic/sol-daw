@@ -299,6 +299,25 @@ void ProjectManager::requestQuit (std::function<void()> quit)
     });
 }
 
+void ProjectManager::pausedBySystem()
+{
+    const auto state = currentState();
+
+    if (state != savedState)
+        autosave (state); // all'avvio chiede se recuperarle
+    else
+        deleteAutosave();
+
+    settings.getUserSettings()->setValue (runningKey, false);
+    settings.saveIfNeeded();
+}
+
+void ProjectManager::resumedBySystem()
+{
+    settings.getUserSettings()->setValue (runningKey, true);
+    settings.saveIfNeeded();
+}
+
 void ProjectManager::rememberLastProject (const juce::File& file)
 {
     auto* user = settings.getUserSettings();
@@ -394,8 +413,9 @@ void ProjectManager::restoreAtStartup()
     juce::AlertWindow::showAsync (juce::MessageBoxOptions()
                                       .withIconType (juce::MessageBoxIconType::QuestionIcon)
                                       .withTitle ("Recover your work?")
-                                      .withMessage ("Sol DAW didn't close properly.\n"
-                                                    "There is an auto-save of the project \"" + displayName (originalFile) + "\"\n"
+                                      .withMessage (juce::String (crashed ? "Sol DAW didn't close properly.\n"
+                                                                          : "Sol DAW was closed with unsaved changes.\n")
+                                                    + "There is an auto-save of the project \"" + displayName (originalFile) + "\"\n"
                                                     "made on " + autosaveFile.getLastModificationTime().formatted ("%d/%m/%Y at %H:%M") + ".\n\n"
                                                     "Do you want to recover it?")
                                       .withButton ("Recover", 1)

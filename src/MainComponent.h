@@ -3,6 +3,7 @@
 #include "VideoMonitor.h"
 
 #include <juce_audio_utils/juce_audio_utils.h>
+#include <map>
 #include "ArrangementView.h"
 #include "AudioToMidi.h"
 #include "AudioEngine.h"
@@ -40,6 +41,42 @@ class MainComponent final : public juce::AudioAppComponent,
 {
 public:
     explicit MainComponent (bool forPicture = false); // per una foto (--screenshot): niente introduzione né recupero
+
+   #if SOL_VR
+    // Sol DAW VR: la tastiera nello spazio entra come una tastiera MIDI collegata (da qualsiasi thread)
+    void receiveMidi (const juce::MidiMessage& message) { handleIncomingMidiMessage (nullptr, message); }
+
+    // Il Quest mette in pausa l'app (menu, visore tolto) e può chiuderla senza chiedere: vedi ProjectManager
+    void pausedBySystem()  { projects.pausedBySystem(); }
+    void resumedBySystem() { projects.resumedBySystem(); }
+
+    // Nel visore non si apre Settings → MIDI ogni volta: ogni tastiera collegata (USB o Bluetooth) suona subito
+    void enableNewMidiInputs();
+    juce::MidiDeviceListConnection midiDevicesChanged;
+
+    // Settings → Bluetooth MIDI keyboard: la prima volta serve il permesso, che chiede Sol DAW VR (askForBluetoothPermission);
+    // la risposta torna in bluetoothPermissionAnswered
+    void connectBluetoothKeyboard();
+    void bluetoothPermissionAnswered (bool granted);
+    std::function<void()> askForBluetoothPermission;
+
+    // L'accesso ai file del visore (brani, campioni, audio): Sol DAW VR dice se c'è, all'avvio e ogni volta che l'app
+    // riprende. Se manca, un avviso con Allow (askForFilesPermission: il Quest apre la sua pagina) dopo l'avvio,
+    // aprendo una finestra per i file e da Settings → File access
+    void filesAccessChanged (bool allowed);
+    void showFilesNotice();
+    std::function<void()> askForFilesPermission;
+    bool filesAllowed = true, filesNoticeOpen = false, startupDone = false;
+
+    // Le manopole del controller sul banco del visore (ControllerPages): la pagina che mostrano per la traccia
+    // selezionata, girarne una (value da 0 a 1), passare alla pagina dopo (+1) o prima (-1). Ogni traccia ricorda la sua
+    struct DeskKnob { juce::String name, text; float value = 0.0f; };
+    struct DeskPage { juce::String track, page; int index = 0, count = 0; std::vector<DeskKnob> knobs; };
+    DeskPage deskPage();
+    void turnDeskKnob (int knob, float value);
+    void changeDeskPage (int direction);
+    std::map<int, juce::String> deskPageOfTrack;
+   #endif
     ~MainComponent() override;
 
     void openSong (const juce::File& song) { projects.openProjectFile (song); }
@@ -48,6 +85,10 @@ public:
     void playForRecording (double fromBeat) { engine.transport.setCue (fromBeat); if (! engine.transport.isPlaying()) togglePlayStop(); } // per il video (--record)
     void showDetailPage (const juce::String& name); // notes, tracker, instrument, mixer, effects, sequencer, plugins...
     void putAetherOnMaster (int program);           // per il video (--record): Aether sul Master, con quel preset (0 = com'è)
+    AudioEngine::Track* trackNamed (const juce::String& name);       // per il video: la traccia con quel nome
+    juce::Rectangle<int> toggleMuteForRecording (const juce::String& name); // per il video: muta/riaccende; dov'è la M
+    juce::Rectangle<int> trackNameArea (const juce::String& name);          // per il video: dov'è il nome della traccia
+    void recordOutputTo (const juce::File& wav);    // per il video: quello che esce dalle casse va anche in un WAV
 
     void prepareToPlay (int samplesPerBlockExpected, double sampleRate) override;
     void getNextAudioBlock (const juce::AudioSourceChannelInfo& bufferToFill) override;
@@ -150,6 +191,11 @@ private:
     juce::ApplicationProperties settings;
 
     AudioEngine engine;
+
+    // Il suono del video (--record): il thread scrive il WAV, l'audio gli passa i campioni senza aspettare
+    juce::TimeSliceThread outputRecordingThread { "Sol DAW output recording" };
+    std::unique_ptr<juce::AudioFormatWriter::ThreadedWriter> outputRecording;
+    std::atomic<juce::AudioFormatWriter::ThreadedWriter*> outputWriter { nullptr };
     std::map<int, std::unique_ptr<SynthWindow>> synthWindows; // per traccia; dopo engine: chiuse prima dei synth
     std::unique_ptr<TunerWindow> tunerWindow;                 // l'accordatore, quando è aperto
    #if SOL_PERSONAL_VOICE
